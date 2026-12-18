@@ -1,0 +1,3 @@
+node_modules/
+# The built database and seed: they hold the real data, contact details included. Rebuild with `npm run migrate`.
+out/

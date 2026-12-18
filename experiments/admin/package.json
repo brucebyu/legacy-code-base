@@ -1,27 +1,30 @@
 {
   "name": "yuveganlife-admin-trial",
   "private": true,
-  "description": "Trial: admin screens with react-admin over one generic Hono API on a local D1.",
+  "description": "Trial: the Jmix admin screens rebuilt with react-admin over one generic Hono API, on the migrated content database.",
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "seed:make": "tsx tools/make-seed.ts",
-    "db:reset": "node tools/reset-local-db.mjs && wrangler d1 migrations apply yuveganlife-content --local && wrangler d1 execute yuveganlife-content --local --file=seed/vancouver.sql",
-    "dev:api": "wrangler dev --port 8787",
+    "dev:api": "tsx src/api/dev-server.ts",
     "dev:web": "vite",
+    "dev:worker": "wrangler dev --port 8787",
+    "d1:reset": "node tools/reset-local-db.mjs && wrangler d1 migrations apply yuveganlife-content --local && wrangler d1 execute yuveganlife-content --local --file=../database-migrations/out/seed.sql && wrangler d1 execute yuveganlife-content --local --file=tools/local-roles.sql",
     "build:web": "vite build",
-    "test": "tsx --test \"src/test/**/*.test.ts\"",
+    "test": "tsx --test \"../test/admin/**/*.test.ts\"",
     "typecheck": "tsc -p tsconfig.api.json && tsc -p tsconfig.web.json",
     "verify": "npm run typecheck && npm test && npm run build:web"
   },
   "dependencies": {
+    "@hono/node-server": "2.1.13",
+    "@mui/material": "9.6.0",
     "hono": "5.0.3",
     "react": "19.3.1",
     "react-admin": "5.15.9",
     "react-dom": "19.3.1",
-    "zod": "4.6.7"
+    "react-hook-form": "7.93.0",
+    "react-router-dom": "7.18.8"
   },
   "devDependencies": {
     "@types/node": "24.19.5",

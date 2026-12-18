@@ -1,7 +1,7 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// The screens run on Vite (port 5173); /api goes to the Worker on wrangler dev (port 8787).
+// The screens run on Vite (port 5173); /api goes to the API on port 8787 (npm run dev:api, or dev:worker for D1).
 export default defineConfig({
   plugins: [react()],
   server: {

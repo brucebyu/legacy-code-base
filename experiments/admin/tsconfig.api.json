@@ -8,7 +8,14 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["src/api", "src/test", "tools"]
+  "include": [
+    "src/api",
+    "src/shared",
+    "tools",
+    "../test/admin"
+  ]
 }

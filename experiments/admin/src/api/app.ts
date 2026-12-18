@@ -1,26 +1,30 @@
 /**
- * The admin API: /api/<table>, the same routes for every table in TABLES.
+ * The admin API: /api/<resource>, the same routes for every resource in RESOURCES.
  * Every route checks who is asking and what their role allows.
  */
 import { Hono } from "hono";
+import { canRead, canWrite, resourceOf, type Role } from "../shared/schema.ts";
 import type { Db } from "./db.ts";
-import { ApiError, resource, type ListQuery } from "./resource.ts";
-import { TABLES, type Role } from "./tables.ts";
+import { ApiError } from "./errors.ts";
+import { pageInfo, type Fetcher } from "./page-info.ts";
+import { resource, type ListQuery } from "./resource.ts";
 
 export interface ApiOptions {
   db: Db;
   now: () => string;
   /** Local development only: who is signed in when Cloudflare Access isn't there. */
   devUser?: string;
+  /** For reading company home pages (tests pass a fake). */
+  fetcher?: Fetcher;
 }
 
 type Vars = { Variables: { email: string; role: Role } };
 
-export function createApi({ db, now, devUser }: ApiOptions) {
+export function createApi({ db, now, devUser, fetcher = (url, init) => fetch(url, init) }: ApiOptions) {
   const app = new Hono<Vars>().basePath("/api");
 
   // Who is asking. In prod, Cloudflare Access signs people in and adds this header.
-  // Before prod: also verify Access's signed token (Cf-Access-Jwt-Assertion), and turn off workers.dev.
+  // Before prod: also verify Access's signed token (Cf-Access-Jwt-Assertion), and keep workers.dev off.
   app.use("*", async (c, next) => {
     const host = new URL(c.req.url).hostname;
     const local = host === "localhost" || host === "127.0.0.1";
@@ -33,45 +37,65 @@ export function createApi({ db, now, devUser }: ApiOptions) {
     await next();
   });
 
-  const table = (name: string, need: "read" | "write", role: Role) => {
-    const def = TABLES[name];
-    if (!def) throw new ApiError(404, `No table: ${name}`);
-    if (!def[need].includes(role)) throw new ApiError(403, `Your role can't ${need} ${name}`);
-    return def;
+  const allowed = (name: string, need: "read" | "write", role: Role) => {
+    const r = resourceOf(name);
+    if (!r) throw new ApiError(404, `No such list: ${name}`);
+    if (!(need === "read" ? canRead(r, role) : canWrite(r, role))) throw new ApiError(403, `Your role can't ${need === "read" ? "see" : "change"} ${r.label}`);
+    return name;
   };
-  const rs = (c: { get(k: "email"): string }, def: (typeof TABLES)[string]) => resource(db, def, c.get("email"), now);
+  const rs = (c: { get(k: "email"): string }, name: string) => resource(db, name, c.get("email"), now);
 
   app.get("/me", (c) => c.json({ email: c.get("email"), role: c.get("role") }));
 
-  app.get("/:table", async (c) => {
-    const def = table(c.req.param("table"), "read", c.get("role"));
+  /** CompanyEdit: read a company's home page for its name and social links. */
+  app.post("/tools/page-info", async (c) => {
+    if (c.get("role") === "moderator") throw new ApiError(403, "Your role can't change companies");
+    const { url } = (await body(c.req.raw)) as { url?: unknown };
+    return c.json(await pageInfo(url, fetcher));
+  });
+
+  app.get("/:res", async (c) => {
+    const name = allowed(c.req.param("res"), "read", c.get("role"));
     const query: ListQuery = {
       sort: json(c.req.query("sort")) as ListQuery["sort"],
       range: json(c.req.query("range")) as ListQuery["range"],
       filter: json(c.req.query("filter")) as ListQuery["filter"],
     };
-    return c.json(await rs(c, def).list(query));
+    return c.json(await rs(c, name).list(query));
   });
 
-  app.get("/:table/:id", async (c) => {
-    const def = table(c.req.param("table"), "read", c.get("role"));
-    return c.json(await rs(c, def).get(id(c.req.param("id"))));
+  app.get("/:res/:id", async (c) => {
+    const name = allowed(c.req.param("res"), "read", c.get("role"));
+    return c.json(await rs(c, name).get(id(c.req.param("id"))));
   });
 
-  app.put("/:table/:id", async (c) => {
-    const def = table(c.req.param("table"), "write", c.get("role"));
-    return c.json(await rs(c, def).update(id(c.req.param("id")), await body(c.req.raw)));
+  app.post("/:res", async (c) => {
+    const name = allowed(c.req.param("res"), "write", c.get("role"));
+    return c.json(await rs(c, name).create(await body(c.req.raw)), 201);
   });
 
-  app.patch("/:table", async (c) => {
-    const def = table(c.req.param("table"), "write", c.get("role"));
-    return c.json(await rs(c, def).updateMany(await body(c.req.raw)));
+  app.put("/:res/:id", async (c) => {
+    const name = allowed(c.req.param("res"), "write", c.get("role"));
+    return c.json(await rs(c, name).update(id(c.req.param("id")), await body(c.req.raw)));
+  });
+
+  app.patch("/:res", async (c) => {
+    const name = allowed(c.req.param("res"), "write", c.get("role"));
+    return c.json(await rs(c, name).updateMany(await body(c.req.raw)));
+  });
+
+  app.delete("/:res/:id", async (c) => {
+    const name = allowed(c.req.param("res"), "write", c.get("role"));
+    return c.json(await rs(c, name).remove(id(c.req.param("id"))));
+  });
+
+  app.delete("/:res", async (c) => {
+    const name = allowed(c.req.param("res"), "write", c.get("role"));
+    return c.json(await rs(c, name).removeMany(json(c.req.query("ids"))));
   });
 
   app.onError((err, c) => {
-    if (err instanceof ApiError) {
-      return c.json({ error: err.message, details: err.details }, err.status as 400);
-    }
+    if (err instanceof ApiError) return c.json({ error: err.message, errors: err.errors }, err.status as 400);
     console.error(err);
     return c.json({ error: "Something went wrong" }, 500);
   });

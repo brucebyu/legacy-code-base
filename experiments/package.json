@@ -1,7 +1,7 @@
 {
   "name": "yuveganlife-hono-ssg-trial",
   "private": true,
-  "description": "Trial: the new-design Vancouver city page built with Hono SSG and JSX templates in TypeScript.",
+  "description": "Trial: the new-design site built with Hono SSG and JSX templates in TypeScript: the Vancouver city page and the articles.",
   "type": "module",
   "engines": {
     "node": ">=24"
@@ -10,9 +10,12 @@
     "build": "tsx src/build.ts",
     "build:clean": "tsx src/build.ts --clean",
     "dev": "tsx watch src/dev.ts",
-    "test": "tsx --test \"src/test/**/*.test.ts\" \"src/test/**/*.test.tsx\"",
+    "test": "tsx --test \"src/test/**/*.test.ts\" \"src/test/**/*.test.tsx\" \"test/site/**/*.test.ts\" \"test/site/**/*.test.tsx\"",
     "typecheck": "tsc --noEmit",
-    "verify": "npm run typecheck && npm test && npm run build"
+    "verify": "npm run typecheck && npm test && npm run build",
+    "new-post": "tsx tools/new-post.ts",
+    "check-posts": "tsx tools/check-posts.ts",
+    "import-posts": "tsx tools/import-design-posts.ts"
   },
   "dependencies": {
     "@hono/node-server": "2.1.13",

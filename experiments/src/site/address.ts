@@ -42,10 +42,13 @@ export const page = {
 
 /** A link from the page at `from` to the page `to` (both site paths), with an optional #anchor. */
 export function href(from: string, to: string, mode: Mode, anchor?: string): string {
-  const hash = anchor ? `#${anchor}` : "";
-  if (mode === "site") return to + hash;
-  const file = to === "/" ? "index.html" : `${to.slice(1)}.html`;
-  return toRoot(from) + file + hash;
+  // A path may carry its own ?query or #anchor (/search?q=world): the .html goes before them.
+  const cut = to.search(/[?#]/);
+  const path = cut >= 0 ? to.slice(0, cut) : to;
+  const suffix = (cut >= 0 ? to.slice(cut) : "") + (anchor ? `#${anchor}` : "");
+  if (mode === "site") return path + suffix;
+  const file = path === "/" ? "index.html" : `${path.slice(1)}.html`;
+  return toRoot(from) + file + suffix;
 }
 
 /** A file under assets/ (css/site.css, img/brand/…), linked from the page at `from`. */

@@ -1,46 +1,77 @@
-# Trial: admin screens with react-admin
+# Trial: the Jmix admin, rebuilt
 
-The admin app's approach from `architeture design discussion.html` (sections 5.1 and 5.2), tried on a small part of the data: **react-admin** screens over **one generic Hono API**, on a **local D1** database. Uses only react-admin's free edition.
+The Jmix admin screens rebuilt with **react-admin over one generic Hono API**, on the migrated content database. That's every list-and-edit screen pair in `legacy-java-jmix/.../screen`, in the Jmix menu's order. Uses only react-admin's free edition. Local only, never deployed.
 
-## Try it
+## Run it
 
+```sh
+cd ../database-migrations && npm install && npm run migrate   # the local database, once (again for a fresh copy)
+cd ../admin && npm install
+npm run dev:api     # the API on http://127.0.0.1:8787 over that database
+npm run dev:web     # the screens on http://localhost:5173
 ```
-npm install
-copy .dev.vars.example .dev.vars     (who you are locally: owner@localhost, an admin)
-npm run db:reset                     local D1: create the tables, load the Vancouver listings
-npm run dev:api                      the API on http://127.0.0.1:8787 (wrangler dev)
-npm run dev:web                      the screens on http://localhost:5173 (second window)
-```
 
-To try other roles, change `DEV_USER_EMAIL` in `.dev.vars` to `editor@localhost` or `helper@localhost` (moderator) and restart `dev:api`.
+You are signed in as `owner@localhost` (an admin). To try other roles, use `DEV_USER_EMAIL=editor@localhost npm run dev:api`, or `helper@localhost` for a moderator.
 
-## What to try
+Edits are saved in `../database-migrations/out/yuveganlife-content.sqlite` until the next `npm run migrate`.
 
-| Screen | Shows |
+For a local D1 instead (the prod runtime): `npm run d1:reset` once, then `npm run dev:worker` in place of `dev:api`.
+
+## What it keeps from Jmix
+
+| Jmix | Here |
 |---|---|
-| **Businesses** | List with search, filter by status or type, sorting, paging. Tick rows → **Hide** / **Show** (one request, one D1 batch) or **Export** (CSV). Click a row → edit name, page name, fully vegan, status and its **types** (linked rows, saved in the join table). |
-| **Types** | Click a type → its **businesses** (the linked rows Jmix showed on a parent screen). Only admins can save a type. |
-| **Changes** | The change log: every edit, who made it, when (UTC). Admins only. |
+| 30 browse and edit screens, menu with separators | The same 30 lists and forms, the menu in the same order. Labels come from `messages_en.properties`. Users is gone (Cloudflare Access signs people in); the Change log is new |
+| Filter on any property (`include=".*"`) | A search box, plus "Add filter" for every list column (text contains, numbers, yes/no, choices, linked records) |
+| Column settings, paging (500 per page) | Show or hide columns (remembered); 25 to 500 rows per page; CSV export |
+| Create, edit, remove | The same, with Jmix's delete rules (`@OnDeleteInverse`): a company's feature rows go with it; a record still in use can't be removed, and the message says by what |
+| Linked tables in the edit screen (groupBox tables) | The same tables under the form, with Add (the parent is filled in) and remove. After saving a linked record you're back on the parent |
+| entityComboBox, entityPicker | A picker that searches on the server as you type |
+| Country, then state, then city | Each list follows the one above; choosing another country empties the state and city |
+| Page name from the name (`convertNameToPath`) | The same rule; the server works it out, and the form shows it as you type |
+| New-record defaults (`InitEntityEvent`) | The same: status Active, sort orders 100 or 1000, notes "no", company URL "https://"… |
+| Field checks (`@Pattern`, `@Email`, `@Size`) | The same: years are four digits, URLs start with http, emails, lengths. Checked on the server, shown under the field |
+| CompanyEdit years | Vegan, vegan end and closed years can't be before the start year; a closed year sets the status to Closed, clearing it sets Active |
+| CompanyEdit page reading | A new company's URL reads its home page for the name and social links, or "no crawl;" in the notes |
+| StoreCarryProductEdit | A sell URL's domain finds the store and its short name (Etsy with its country: etsy.com/ca) |
+| ProductEdit | Group type options follow the product type's category; required when that category has groups |
+| Company and store product types | Only service types are offered (top-level subject 5) |
+| Notes URL → "Details", a feature's sort order copied | The same |
+| Links (`RelatedInfoUrl…`) | Four screens over one table, split by `dtype`; new links start with the first page sub title and link type |
+| `version` and audit columns | Jmix's optimistic lock: saving over someone else's newer change is refused. The form shows who added or changed a record, and when (BC time) |
 
-Not in this trial: adding and deleting records, import, places, translations, Cloudflare Access itself.
+## Added
+
+- **Change log:** every add, edit and removal, written in the same batch as the change: who, when, old and new values, or the whole removed row. Admins only.
+- **Bulk status:** tick rows and set their status (Active, Inactive, Closed, Do not show) in one batch.
+- **Roles on every route:**
+  - admins: everything;
+  - editors: companies, stores, brands, products, links;
+  - moderators: look only.
+- **Edits send only the changed fields,** so an old bad value elsewhere in a record doesn't block saving.
+
+## Not the same as Jmix
+
+- **Linked rows save when you save them,** not with the parent (Jmix saved compositions together with the parent).
+- **No grouping by column** (Jmix's groupTable).
 
 ## How it fits together
 
 ```
-src/web/       react-admin screens; dataProvider.ts is the only file that knows the API
-src/api/
-  tables.ts    the table list: columns, validation, linked tables, roles. Adding a table = one entry
-  resource.ts  one implementation for every table: list, get, update, batch update, changes rows
-  app.ts       the routes (/api/<table>), and the sign-in and role check on every route
-  db.ts        the database seam: real D1 in wrangler dev and prod, SQLite in the tests
-  worker.ts    the Worker
-src/test/      API tests on Node's built-in SQLite (no browser, no Cloudflare)
-migrations/    numbered SQL migrations for D1
-seed/          trial data, made by tools/make-seed.ts from ../src/data/vancouver.json
+src/shared/resources.ts  every resource: fields, list, form, linked tables, defaults, roles. Generated
+                         once from the Jmix entities, screen XML and labels; edited by hand since
+src/shared/types.ts      what a resource definition holds        src/shared/rules.ts   the screens' rules, pure
+src/api/resource.ts      list, get, create, update, bulk, remove for every resource (SQL from the definitions only)
+src/api/app.ts           routes, sign-in, roles                   src/api/validate.ts   field checks
+src/api/page-info.ts     reading a company's home page            src/api/sqlite-db.ts  local SQLite behind the D1 seam
+src/web/screens.tsx      the generic list, edit and create screens
+src/web/inputs.tsx       one input per field kind                  src/web/behaviours.tsx the controllers' form logic
 ```
 
-## Before this could go to prod
+Tests are in `../test/admin/`. `npm run verify` runs the typecheck, the tests and the screens' build.
 
-- Verify Cloudflare Access's signed token (`Cf-Access-Jwt-Assertion`) in the API, not only the email header.
-- Serve the screens from the same Worker (static assets) behind Access, on the admin address.
-- Add create, soft delete, import (validate → preview → apply) and the other tables.
+## Before prod
+
+- Verify Access's signed token (`Cf-Access-Jwt-Assertion`), not only the email header.
+- Serve the screens from the same Worker, behind Access.
+- Add import, and the batch link tools (architecture file 5.2).

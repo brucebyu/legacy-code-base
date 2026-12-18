@@ -1,4 +1,4 @@
-// Trial only: runs locally with `wrangler dev` and a local D1. Never deployed.
+// Trial only: `npm run dev:worker` runs the API on a local D1 (load it with `npm run d1:reset`). Never deployed.
 {
   "name": "yuveganlife-admin-trial",
   "main": "src/api/worker.ts",
@@ -9,7 +9,7 @@
       "binding": "CONTENT_DB",
       "database_name": "yuveganlife-content",
       "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "migrations"
+      "migrations_dir": "../database-migrations/migrations"
     }
   ]
 }
