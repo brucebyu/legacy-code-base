@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://companyProductFeatureBrowse.caption"
+        focusComponent="companyProductFeaturesTable">
+    <data readOnly="true">
+        <collection id="companyProductFeaturesDc"
+                    class="com.yuveganjmix.entity.CompanyProductFeature">
+            <fetchPlan extends="_base">
+                <property name="company" fetch="JOIN" fetchPlan="_base"/>
+                <property name="productFeature" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="companyProductFeaturesDl">
+                <query>
+                    <![CDATA[select e from CompanyProductFeature e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="lookupSelectAction"
+                caption="msg:///actions.Select"
+                icon="LOOKUP_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="lookupCancelAction"
+                caption="msg:///actions.Cancel"
+                icon="LOOKUP_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="companyProductFeaturesTable" spacing="true">
+        <filter id="filter"
+                dataLoader="companyProductFeaturesDl">
+            <properties include=".*"/>
+        </filter>
+        <groupTable id="companyProductFeaturesTable"
+                    width="100%"
+                    dataContainer="companyProductFeaturesDc"
+                    multiselect="true">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="id"/>
+                <column id="company"/>
+                <column id="productFeature"/>
+                <column id="sortOrder"/>
+                <column id="notes" />
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <button id="createBtn" action="companyProductFeaturesTable.create"/>
+                <button id="editBtn" action="companyProductFeaturesTable.edit"/>
+                <button id="removeBtn" action="companyProductFeaturesTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+</window>

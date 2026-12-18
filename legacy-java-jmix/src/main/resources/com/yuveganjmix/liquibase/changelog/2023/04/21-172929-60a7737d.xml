@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="yuvgenlife-jmix-app">
+        <addColumn tableName="STORE">
+            <column name="BOUGHT_BY_COMPANY_ID" type="INT"/>
+            <column name="BOUGHT_YEAR" type="VARCHAR(4)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="2" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_STORE_BOUGHT_BY_COMPANY" tableName="STORE">
+            <column name="BOUGHT_BY_COMPANY_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="BOUGHT_BY_COMPANY_ID" baseTableName="STORE"
+                                 constraintName="FK_STORE_ON_BOUGHT_BY_COMPANY" referencedColumnNames="ID"
+                                 referencedTableName="STORE"/>
+    </changeSet>
+</databaseChangeLog>

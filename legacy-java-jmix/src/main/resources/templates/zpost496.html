@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+<body>
+<th:block  th:fragment="content">
+    <div class="section-container-post">
+        <div class="home-max-width max-content-container-post">
+            <span class="home-text51"></span>
+
+            <span class="home-text54-post">
+
+                Here are some highlights of the initial release:
+                <br/><br/>
+                <ul class="home-text55">
+                    <li>271 companies and organizations (<a th:href="@{|${rootPath}/resource-cats/vegan-organizations|}">202 of which are vegan</a>)</li>
+                    <li>55 stores (<a th:href="@{|${rootPath}/resources/vegan-stores|}">29 of which are vegan</a>)</li>
+                    <li><a th:href="@{|${rootPath}/resources/vegan-recipes|}">116 high quality vegan recipe sites and blogs</a></li>
+                    <li><a th:href="@{|${rootPath}/resource-cats/vegan-media|}">28 vegan news and magazines</a></li>
+                    <li>317 vegan products from 198 distinct brands</li>
+                    <li><a th:href="@{|${rootPath}/product-types/vegan-protein-powder|}">23 vegan protein powder products</a></li>
+                    <li><a th:href="@{|${rootPath}/product-types/vegan-b12|}">15 vegan b12 products</a></li>
+                    <li>And more!</li>
+                </ul>
+            </span>
+        </div>
+    </div>
+
+
+</th:block>
+
+</body>
+</html>

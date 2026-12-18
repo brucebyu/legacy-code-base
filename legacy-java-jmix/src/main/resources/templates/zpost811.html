@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+<body>
+<th:block  th:fragment="content">
+    <div class="section-container-post">
+        <div class="home-max-width max-content-container-post">
+            <span class="home-text51"></span>
+
+            <span class="home-text54-post">
+
+                Here are some highlights of the January updates:
+                <br/><br/>
+                <ul class="home-text55">
+                    <li>627 companies and organizations (<a th:href="@{|${rootPath}/resource-cats/vegan-organizations|}">517 of which are vegan</a>)</li>
+                    <li>75 stores (<a th:href="@{|${rootPath}/resources/vegan-stores|}">43 of which are vegan</a>)</li>
+                    <li>644 vegan products from 333 distinct brands</li>
+                    <li><a th:href="@{|${rootPath}/resources/vegan-recipes|}">230+ high-quality vegan recipe sites and blogs</a></li>
+                    <li>New resources added: <a th:href="@{|${rootPath}/resources/pet-food-news-and-vegan-pet-nutrition-research-info|}">Pet Food News and Vegan Pet Nutrition Research Info</a></li>
+                    <li>And more!</li>
+                </ul>
+            </span>
+        </div>
+    </div>
+
+
+</th:block>
+
+</body>
+</html>

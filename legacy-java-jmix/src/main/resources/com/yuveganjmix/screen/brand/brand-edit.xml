@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        caption="msg://brandEdit.caption"
+        focusComponent="form">
+    <data>
+        <instance id="brandDc"
+                  class="com.yuveganjmix.entity.Brand">
+            <fetchPlan extends="_base">
+                <property name="belongedCompany" fetchPlan="_base"/>
+                <property name="productFeatures" fetchPlan="_base"/>
+                <property name="products" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+            <collection id="productFeaturesDc" property="productFeatures"/>
+            <collection id="productsDc" property="products"/>
+        </instance>
+        <collection id="companiesDc" class="com.yuveganjmix.entity.Company">
+            <fetchPlan extends="_base">
+                <property name="brands" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="companiesDl">
+                <query>
+                    <![CDATA[select e from Company e]]>
+                </query>
+            </loader>
+            <collection id="brandsDc" property="brands"/>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="windowCommitAndClose" caption="msg:///actions.Ok"
+                icon="EDITOR_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="windowClose"
+                caption="msg:///actions.Close"
+                icon="EDITOR_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout spacing="true" expand="editActions">
+        <form id="form" dataContainer="brandDc">
+            <column width="350px">
+                <textField id="brandNameField" property="brandName" required="true"/>
+                <textField id="pageUrlField" property="pageUrl" required="true" editable="false"/>
+                <entityComboBox id="belongedCompanyField" property="belongedCompany" optionsContainer="companiesDc" required="true"/>
+                <textField id="sortOrderField" property="sortOrder"/>
+                <checkBox id="ifVeganBrandField" property="ifVeganBrand"/>
+                <checkBox id="ifAffliateProgramField" property="ifAffliateProgram"
+                          caption="msg://ifAffliateProgramField.caption"/>
+                <textField id="affliateProgramUrlField" property="affliateProgramUrl"
+                           caption="msg://affliateProgramUrlField.caption"/>
+                <textField id="brandStartYearField" property="brandStartYear"/>
+                <textField id="directDescUrlField" property="directDescUrl"/>
+                <textField id="notesField" property="notes"/>
+                <textField id="directSellUrlField" property="directSellUrl"/>
+                <textField id="directSellToRegionsField" property="directSellToRegions" required="true"/>
+
+                <textField id="amazonProgramUrlField" property="amazonProgramUrl"
+                           caption="msg://amazonProgramUrlField.caption"/>
+                <textField id="amazonCaProgramUrlField" property="amazonCaProgramUrl"/>
+                <textField id="amazonUkProgramUrlField" property="amazonUkProgramUrl"/>
+                <textField id="amazonAuProgramUrlField" property="amazonAuProgramUrl"/>
+                <textField id="couponCodeField" property="couponCode"/>
+
+
+                <textField id="brandDescField" property="brandDesc"/>
+                <textField id="abillionReviewUrlField" property="abillionReviewUrl"/>
+                <textField id="openFoodFactsUrlField" property="openFoodFactsUrl"
+                           caption="msg://openFoodFactsUrl.caption"/>
+
+            </column>
+        </form>
+        <groupBox id="productFeaturesBox" caption="msg://com.yuveganjmix.entity/Brand.productFeatures">
+            <table id="productFeaturesTable" dataContainer="productFeaturesDc" width="100%" height="100%">
+                <actions>
+                    <action id="create" type="create"/>
+                    <action id="edit" type="edit"/>
+                    <action id="remove" type="remove"/>
+                </actions>
+                <columns>
+                    <column id="brand"/>
+                    <column id="productFeature"/>
+                    <column id="sortOrder"/>
+                    <column id="version"/>
+                    <column id="createdBy"/>
+                    <column id="createdDate"/>
+                    <column id="lastModifiedBy"/>
+                    <column id="lastModifiedDate"/>
+                </columns>
+                <buttonsPanel>
+                    <button action="productFeaturesTable.create"/>
+                    <button action="productFeaturesTable.edit"/>
+                    <button action="productFeaturesTable.remove"/>
+                </buttonsPanel>
+            </table>
+        </groupBox>
+        <!--        <groupBox id="brandsBox" caption="msg://com.yuveganjmix.entity/Company.brands">-->
+        <!--            <table id="brandsTable" dataContainer="brandsDc" width="100%" height="100%">-->
+        <!--                <actions>-->
+        <!--                    <action id="create" type="create"/>-->
+        <!--                    <action id="edit" type="edit"/>-->
+        <!--                    <action id="remove" type="remove"/>-->
+        <!--                </actions>-->
+        <!--                <columns>-->
+        <!--                    <column id="brandName"/>-->
+        <!--                    <column id="brandStartYear"/>-->
+        <!--                    <column id="directSellUrl"/>-->
+        <!--                    <column id="directSellToRegions"/>-->
+        <!--                    <column id="brandDesc"/>-->
+        <!--                    <column id="abillionReviewUrl"/>-->
+        <!--                    <column id="openFoodFactsUrl"/>-->
+        <!--                    <column id="sortOrder"/>-->
+        <!--                    <column id="ifAffliateProgram"/>-->
+        <!--                    <column id="affliateProgramUrl"/>-->
+        <!--                    <column id="amazonProgramUrl"/>-->
+        <!--                    <column id="couponCode"/>-->
+        <!--                    <column id="version"/>-->
+        <!--                    <column id="lastModifiedBy"/>-->
+        <!--                    <column id="lastModifiedDate"/>-->
+        <!--                    <column id="deletedBy"/>-->
+        <!--                    <column id="deletedDate"/>-->
+        <!--                    <column id="createdBy"/>-->
+        <!--                    <column id="createdDate"/>-->
+        <!--                </columns>-->
+        <!--                <buttonsPanel>-->
+        <!--                    <button action="brandsTable.create"/>-->
+        <!--                    <button action="brandsTable.edit"/>-->
+        <!--                    <button action="brandsTable.remove"/>-->
+        <!--                </buttonsPanel>-->
+        <!--            </table>-->
+        <!--        </groupBox>-->
+        <groupBox id="productsBox" caption="msg://com.yuveganjmix.entity/Brand.products">
+            <table id="productsTable" dataContainer="productsDc" width="100%" height="100%">
+                <actions>
+                    <action id="create" type="create"/>
+                    <action id="edit" type="edit"/>
+                    <action id="remove" type="remove"/>
+                </actions>
+                <columns>
+                    <column id="productName"/>
+                    <column id="directDescUrl"/>
+                    <column id="directSellUrl"/>
+                    <column id="directSellUrl2"/>
+                    <column id="openFoodFactsUrl"/>
+                    <column id="abillionReviewUrl"/>
+                    <column id="amazonUrl"/>
+                    <column id="amazonCaUrl"/>
+                    <column id="amazonUkUrl"/>
+                    <column id="amazonAusUrl"/>
+                    <column id="sortOrder"/>
+                    <column id="notes"/>
+                    <column id="version"/>
+                    <column id="createdBy"/>
+                    <column id="createdDate"/>
+                    <column id="lastModifiedBy"/>
+                    <column id="lastModifiedDate"/>
+                </columns>
+                <buttonsPanel>
+                    <button action="productsTable.create"/>
+                    <button action="productsTable.edit"/>
+                    <button action="productsTable.remove"/>
+                </buttonsPanel>
+            </table>
+        </groupBox>
+        <hbox id="editActions" spacing="true">
+            <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
+            <button id="closeBtn" action="windowClose"/>
+        </hbox>
+    </layout>
+</window>

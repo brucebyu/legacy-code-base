@@ -1,0 +1,8 @@
+@import "yuvegantheme-defaults";
+@import "addons";
+@import "yuvegantheme";
+
+.yuvegantheme {
+  @include addons;
+  @include yuvegantheme;
+}

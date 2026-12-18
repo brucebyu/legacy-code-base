@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JmixDataStoreSettingsManager">
+    <moduleSettings>
+      <entry key="com.yuvgenlife-jmix-app.main">
+        <ModuleSettings>
+          <option name="dataStoreOptionsV2">
+            <map>
+              <entry key="main">
+                <value>
+                  <DataStoreSettingsV2>
+                    <option name="generateDdlType" value="CREATE_AND_UPDATE" />
+                    <option name="supportedTypes">
+                      <option value="mysql" />
+                    </option>
+                  </DataStoreSettingsV2>
+                </value>
+              </entry>
+            </map>
+          </option>
+        </ModuleSettings>
+      </entry>
+    </moduleSettings>
+  </component>
+  <component name="JmixLiquibaseChangesConfig">
+    <exclude-change idName="countries#capital" tagName="dropColumn" />
+    <exclude-change idName="countries#created_at" tagName="dropColumn" />
+    <exclude-change idName="countries#currency" tagName="dropColumn" />
+    <exclude-change idName="countries#currency_name" tagName="dropColumn" />
+    <exclude-change idName="countries#currency_symbol" tagName="dropColumn" />
+    <exclude-change idName="countries#flag" tagName="dropColumn" />
+    <exclude-change idName="countries#iso3" tagName="dropColumn" />
+    <exclude-change idName="countries#latitude" tagName="dropColumn" />
+    <exclude-change idName="countries#longitude" tagName="dropColumn" />
+    <exclude-change idName="countries#native" tagName="dropColumn" />
+    <exclude-change idName="countries#numeric_code" tagName="dropColumn" />
+    <exclude-change idName="countries#timezones" tagName="dropColumn" />
+    <exclude-change idName="countries#tld" tagName="dropColumn" />
+    <exclude-change idName="countries#translations" tagName="dropColumn" />
+    <exclude-change idName="countries#updated_at" tagName="dropColumn" />
+    <exclude-change idName="countries#wikiDataId" tagName="dropColumn" />
+    <exclude-change idName="cities#country_code" tagName="dropColumn" />
+    <exclude-change idName="cities#country_id" tagName="dropColumn" />
+    <exclude-change idName="cities#created_at" tagName="dropColumn" />
+    <exclude-change idName="cities#flag" tagName="dropColumn" />
+    <exclude-change idName="cities#latitude" tagName="dropColumn" />
+    <exclude-change idName="cities#longitude" tagName="dropColumn" />
+    <exclude-change idName="cities#state_code" tagName="dropColumn" />
+    <exclude-change idName="cities#updated_at" tagName="dropColumn" />
+    <exclude-change idName="cities#wikiDataId" tagName="dropColumn" />
+    <exclude-change idName="states#country_code" tagName="dropColumn" />
+    <exclude-change idName="states#created_at" tagName="dropColumn" />
+    <exclude-change idName="states#fips_code" tagName="dropColumn" />
+    <exclude-change idName="states#flag" tagName="dropColumn" />
+    <exclude-change idName="states#iso2" tagName="dropColumn" />
+    <exclude-change idName="states#latitude" tagName="dropColumn" />
+    <exclude-change idName="states#longitude" tagName="dropColumn" />
+    <exclude-change idName="states#type" tagName="dropColumn" />
+    <exclude-change idName="states#updated_at" tagName="dropColumn" />
+    <exclude-change idName="states#wikiDataId" tagName="dropColumn" />
+    <exclude-change idName="cities_ibfk_2" tagName="dropForeignKeyConstraint" />
+  </component>
+  <component name="JmixPluginProjectSettings">
+    <option name="savedDbProperties">
+      <list>
+        <SavedDbProperties>
+          <option name="databaseName" value="yuvgenlifejmixapp" />
+          <option name="dbType" value="hsqlfile" />
+          <option name="dbmsVersion" />
+          <option name="host" value=".jmix/hsqldb" />
+          <option name="url" value="jdbc:hsqldb:file:.jmix/hsqldb/yuvgenlifejmixapp" />
+          <option name="user" value="sa" />
+        </SavedDbProperties>
+      </list>
+    </option>
+  </component>
+  <component name="JmixStudioVersionUpdateSettings">
+    <option name="doNotShowAgain" value="true" />
+  </component>
+  <component name="VersionUpdateSettings">
+    <option name="ignoredVersions">
+      <set>
+        <option value="1.5.2" />
+        <option value="1.5.3" />
+        <option value="1.5.4" />
+        <option value="1.5.5" />
+      </set>
+    </option>
+  </component>
+</project>

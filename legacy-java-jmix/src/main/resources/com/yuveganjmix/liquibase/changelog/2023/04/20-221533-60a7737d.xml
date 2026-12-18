@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="yuvgenlife-jmix-app">
+        <createTable tableName="PRODUCT_HAS_PRODUCT_FEATURE">
+            <column autoIncrement="true" name="ID" startWith="1" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_PRODUCT_HAS_PRODUCT_FEATURE"/>
+            </column>
+            <column name="PRODUCT_ID" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="PRODUCT_FEATURE_ID" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="DATETIME"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="yuvgenlife-jmix-app">
+        <createTable tableName="STORE">
+            <column autoIncrement="true" name="ID" startWith="1" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_STORE"/>
+            </column>
+            <column name="STORE_NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="STORE_DESC" type="VARCHAR(455)"/>
+            <column name="IF_VEGAN_STORE" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="STORE_URL" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LOCATION_COUNTRY_ID" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LOCATION_STATE_ID" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LOCATION_CITY" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="DATETIME"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="yuvgenlife-jmix-app">
+        <createTable tableName="STORE_CARRY_BRAND">
+            <column autoIncrement="true" name="ID" startWith="1" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_STORE_CARRY_BRAND"/>
+            </column>
+            <column name="STORE_ID" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="BRAND_ID" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="DATETIME"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="4" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_PRODUCT_HAS_PRODUCT_FEATURE_PRODUCT" tableName="PRODUCT_HAS_PRODUCT_FEATURE">
+            <column name="PRODUCT_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="PRODUCT_ID" baseTableName="PRODUCT_HAS_PRODUCT_FEATURE"
+                                 constraintName="FK_PRODUCT_HAS_PRODUCT_FEATURE_ON_PRODUCT" referencedColumnNames="ID"
+                                 referencedTableName="PRODUCT"/>
+    </changeSet>
+    <changeSet id="5" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_PRODUCT_HAS_PRODUCT_FEATURE_PRODUCT_FEATURE"
+                     tableName="PRODUCT_HAS_PRODUCT_FEATURE">
+            <column name="PRODUCT_FEATURE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="PRODUCT_FEATURE_ID" baseTableName="PRODUCT_HAS_PRODUCT_FEATURE"
+                                 constraintName="FK_PRODUCT_HAS_PRODUCT_FEATURE_ON_PRODUCT_FEATURE"
+                                 referencedColumnNames="ID" referencedTableName="PRODUCT_FEATURE"/>
+    </changeSet>
+    <changeSet id="6" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_STORE_CARRY_BRAND_BRAND" tableName="STORE_CARRY_BRAND">
+            <column name="BRAND_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="BRAND_ID" baseTableName="STORE_CARRY_BRAND"
+                                 constraintName="FK_STORE_CARRY_BRAND_ON_BRAND" referencedColumnNames="ID"
+                                 referencedTableName="BRAND"/>
+    </changeSet>
+    <changeSet id="7" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_STORE_CARRY_BRAND_STORE" tableName="STORE_CARRY_BRAND">
+            <column name="STORE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="STORE_ID" baseTableName="STORE_CARRY_BRAND"
+                                 constraintName="FK_STORE_CARRY_BRAND_ON_STORE" onDelete="CASCADE"
+                                 referencedColumnNames="ID" referencedTableName="STORE"/>
+    </changeSet>
+    <changeSet id="8" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_STORE_LOCATION_CITY" tableName="STORE">
+            <column name="LOCATION_CITY"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="LOCATION_CITY" baseTableName="STORE"
+                                 constraintName="FK_STORE_ON_LOCATION_CITY" referencedColumnNames="id"
+                                 referencedTableName="cities"/>
+    </changeSet>
+    <changeSet id="9" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_STORE_LOCATION_COUNTRY" tableName="STORE">
+            <column name="LOCATION_COUNTRY_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="LOCATION_COUNTRY_ID" baseTableName="STORE"
+                                 constraintName="FK_STORE_ON_LOCATION_COUNTRY" referencedColumnNames="id"
+                                 referencedTableName="countries"/>
+    </changeSet>
+    <changeSet id="10" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_STORE_LOCATION_STATE" tableName="STORE">
+            <column name="LOCATION_STATE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="LOCATION_STATE_ID" baseTableName="STORE"
+                                 constraintName="FK_STORE_ON_LOCATION_STATE" referencedColumnNames="id"
+                                 referencedTableName="states"/>
+    </changeSet>
+</databaseChangeLog>

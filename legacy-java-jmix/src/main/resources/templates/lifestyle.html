@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+
+<body>
+<div>
+    <div class="home-container">
+        <header th:replace="fragments :: header(headerClass='white-color')"></header>
+
+        <main class="home-main">
+            <div class="lifestyle-hero section-container-new1">
+                <div class="home-max-width max-content-container-new">
+                    <div class="home-heading-container-new-top-center">
+                        <h1 class="home-text1-white Heading1-new" data-pagefind-weight="9">
+                            <span>Vegan Lifestyle</span>
+                        </h1>
+                        <span class="home-text03">
+                              <span>
+                              </span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container white-bkg-directory" id="cat">
+                <div class="home-max-width5 max-content-container">
+                    <span class="home-text51"></span>
+                    <h2 class="home-text52-new Heading2 hide-the-home">
+                        <span>Vegan Lifestyle Product Categories</span>
+                    </h2>
+
+                    <div class="home-text54-new home-showcase-container">
+                        <div class="home-tab-selector-header-new">
+                            <span th:each="item: ${productCatsCol1}" class="home-text19 tab-selector-btn" >
+                                <a th:href="${rootPath+productCatPath +item.url}">
+                                    <span th:text="${item.productCategoryName}">mock item col1</span>
+                                </a>
+                            </span>
+                        </div>
+
+                        <div class="home-tab-selector-header-new" >
+                            <span th:each="item: ${productCatsCol3}" class="home-text19 tab-selector-btn" >
+                                <a th:href="${rootPath+productCatPath + item.url}">
+                                    <span th:text="${item.productCategoryName}">mock item col3</span>
+                                </a>
+                            </span>
+                        </div>
+
+                        <div class="home-tab-selector-header-new" >
+                            <span th:each="item: ${productCatsCol2}" class="home-text19 tab-selector-btn" >
+                                <a th:href="${rootPath+productCatPath +item.url}">
+                                    <span th:text="${item.productCategoryName}">mock item col2</span>
+                                </a>
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+<div data-filter-tag-1="Lifestyle products" data-pagefind-filter="tag[data-filter-tag-1]"></div>
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+</body>
+</html>

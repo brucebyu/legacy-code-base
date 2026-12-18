@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://storeBrowse.caption"
+        focusComponent="storesTable">
+    <data readOnly="true">
+        <collection id="storesDc"
+                    class="com.yuveganjmix.entity.Store">
+            <fetchPlan extends="_base">
+                <property name="locationCountry" fetchPlan="_base"/>
+                <property name="locationState" fetchPlan="_base"/>
+                <property name="locationCity" fetchPlan="_base"/>
+                <property name="boughtByCompany" fetchPlan="_base"/>
+                <property name="belongedOrgCat" fetchPlan="_base"/>
+                <property name="productFeatures" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="storesDl">
+                <query>
+                    <![CDATA[select e from Store e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="lookupSelectAction"
+                caption="msg:///actions.Select"
+                icon="LOOKUP_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="lookupCancelAction"
+                caption="msg:///actions.Cancel"
+                icon="LOOKUP_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="storesTable" spacing="true">
+        <filter id="filter"
+                dataLoader="storesDl">
+            <properties include=".*"/>
+        </filter>
+        <groupTable id="storesTable"
+                    width="100%"
+                    dataContainer="storesDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="id"/>
+                <column id="storeName"/>
+                <column id="companyNameLocal"/>
+                <column id="pageUrl"/>
+                <column id="sortOrder"/>
+                <column id="belongedOrgCat"/>
+                <column id="ifVeganStore"/>
+                <column id="storeUrl"/>
+                <column id="locationCountry"/>
+                <column id="locationState"/>
+                <column id="locationCity"/>
+                <column id="storeStatus"/>
+                <column id="storeFormat"/>
+                <column id="startYear"/>
+                <column id="storeDesc"/>
+                <column id="generalContactEmail"/>
+                <column id="contactPersonName"/>
+                <column id="contactPersonPosition"/>
+                <column id="contactPersonEmail"/>
+                <column id="contactPesonLinkedIn"/>
+                <column id="contactPersonTwitter"/>
+                <column id="boughtByCompany"/>
+                <column id="boughYear"/>
+                <column id="publicStockInfo"/>
+                <column id="affiliateProgramInfo"/>
+                <column id="saleToRegions"/>
+                <column id="notes"/>
+                <column id="ifWomanOwned"/>
+                <column id="storeAmazonUrl"/>
+                <column id="ifIncludeWholesale"/>
+                <column id="parentCompany"/>
+                <column id="productFeatures"/>
+            </columns>
+            <simplePagination itemsPerPageDefaultValue="500" itemsPerPageVisible="true"/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <button id="createBtn" action="storesTable.create"/>
+                <button id="editBtn" action="storesTable.edit"/>
+                <button id="removeBtn" action="storesTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+</window>

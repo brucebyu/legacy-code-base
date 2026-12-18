@@ -1,0 +1,16 @@
+[mysqld]
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+init-connect='SET NAMES utf8mb4'
+max_connections=50
+
+#default-time-zone = "America/Los_Angeles"
+default-time-zone = "+00:00"
+explicit_defaults_for_timestamp = 1
+
+# Timestamp time zone of log files from UTC (default) to SYSTEM
+log_timestamps = SYSTEM
+#bind-address            = 127.0.0.1
+bind-address            = 0.0.0.0
+#0.0.0 == Access from anywhere in the world ; 127.0.0.1  Access Allowed from the self server (Safer)
+user=mysql

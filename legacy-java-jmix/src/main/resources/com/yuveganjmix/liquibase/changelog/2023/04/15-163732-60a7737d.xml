@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="yuvgenlife-jmix-app">
+        <createTable tableName="PRODUCT_TYPE">
+            <column name="ID" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_PRODUCT_TYPE"/>
+            </column>
+            <column name="PRODUCT_TYPE_NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="BELONGED_PRODUCT_CATEGORY" type="INT"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="DATETIME"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_PRODUCT_TYPE_BELONGED_PRODUCT_CATEGORY" tableName="PRODUCT_TYPE">
+            <column name="BELONGED_PRODUCT_CATEGORY"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="BELONGED_PRODUCT_CATEGORY" baseTableName="PRODUCT_TYPE"
+                                 constraintName="FK_PRODUCT_TYPE_ON_BELONGED_PRODUCT_CATEGORY"
+                                 referencedColumnNames="ID" referencedTableName="PRODUCT_CATEGORY"/>
+    </changeSet>
+</databaseChangeLog>

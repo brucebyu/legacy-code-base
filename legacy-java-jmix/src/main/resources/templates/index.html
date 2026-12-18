@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head">
+    <title>Yuveganlife | Vegan Products Brands Companies Directory and Vegan Resources</title>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+    <link href="../static/images/favicon.png" rel="icon" th:href="@{/images/favicon.png}" type="image/png"/>
+
+    <link
+            rel="preload"
+            as="image"
+            href="../images/index-mobile.webp"
+            th:href="@{/images/index-mobile.webp}"
+            media="(max-width: 767px)"
+            type="image/jpeg"
+            fetchpriority="high"
+    >
+
+    <style data-tag="reset-style-sheet">
+        html {  line-height: 1.15;}
+        body {  margin: 0;}* {  box-sizing: border-box;  border-width: 0;  border-style: solid;}
+        p,li,ul,pre,div,h1,h2,h3,h4,h5,h6,figure,blockquote,figcaption {  margin: 0;  padding: 0;}
+
+        button {  background-color: transparent;}
+        button,input,optgroup,select,textarea {  font-family: inherit;  font-size: 100%;  line-height: 1.15;  margin: 0;}
+        button,select {  text-transform: none;}
+        button,[type="button"],[type="reset"],[type="submit"] {  -webkit-appearance: button;}
+        button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner {  border-style: none;  padding: 0;}
+        button:-moz-focus,[type="button"]:-moz-focus,[type="reset"]:-moz-focus,[type="submit"]:-moz-focus {  outline: 1px dotted ButtonText;}
+        a {  color: inherit;  text-decoration: inherit;}
+        input {  padding: 2px 4px;}
+        img {  display: block;}
+        html { scroll-behavior: smooth  }
+
+    </style>
+
+    <style data-tag="default-style-sheet">
+      html {
+        font-family: DM Sans;
+        font-size: 16px;
+      }
+
+      body {
+        font-weight: 400;
+        font-style:normal;
+        text-decoration: none;
+        text-transform: undefined;
+        letter-spacing: normal;
+        line-height: 1.3;
+        color: var(--dl-color-scheme-darkblue);
+        background-color: var(--dl-color-scheme-white);
+
+      }
+
+    </style>
+
+    <link
+            data-tag="font"
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;display=swap"
+            rel="stylesheet"
+    />
+
+    <link
+            data-tag="font"
+            href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital,wght@0,400;1,400&amp;display=swap"
+            rel="stylesheet"
+    />
+
+
+    <link href="../static/css/style.css" media="all" rel="stylesheet"
+          th:href="@{/css/style.css}" type="text/css"/>
+
+    <link href="../static/css/home.css" media="all" rel="stylesheet"
+          th:href="@{/css/home.css}" type="text/css"/>
+
+</head>
+<body>
+<div>
+    <div class="home-container">
+        <header class="navigation-header" data-role="Header"  th:replace="fragments :: header(headerClass='white-color')">
+            <div class="navigation-max-width">
+                <a href="/index.html" th:href="@{|${rootPath}/index|}"><img alt="logo" id="logo-name" src="../static/images/logo-with-name-green.png" th:src="@{/images/logo-with-name-green.png}"/></a>
+                <div class="navigation-nav">
+                    <nav
+                            class="navigation-links-nav navigation-links-root-class-name17"
+                    >
+                        <span class="navigation-links-text1 Navigation-Link">
+                             <span><a href="food.html" th:href="@{|${rootPath}/food|}">FOOD</a></span>
+                        </span>
+                        <span class="navigation-links-text2 Navigation-Link">
+                            <span><a href="lifestyle.html"  th:href="@{|${rootPath}/lifestyle|}">LIFESTYLE</a></span>
+                        </span>
+                        <span class="navigation-links-text3 Navigation-Link">
+                            <span><a href="resources.html"  th:href="@{|${rootPath}/resources|}">RESOURCES</a></span>
+                         </span>
+                        <span class="navigation-links-text3 Navigation-Link">
+                            <span><a href="posts.html"  th:href="@{|${rootPath}/posts|}">POSTS</a></span>
+                         </span>
+                        <span class="navigation-links-text3 Navigation-Link">
+                            <span><a href="about.html"  th:href="@{|${rootPath}/about|}">ABOUT</a></span>
+                         </span>
+                    </nav>
+
+                </div>
+                <div class="navigation-burger-menu" data-role="BurgerMenu">
+                    <svg class="navigation-icon" viewBox="0 0 1024 1024">
+                        <path
+                                d="M128 554.667h768c23.552 0 42.667-19.115 42.667-42.667s-19.115-42.667-42.667-42.667h-768c-23.552 0-42.667 19.115-42.667 42.667s19.115 42.667 42.667 42.667zM128 298.667h768c23.552 0 42.667-19.115 42.667-42.667s-19.115-42.667-42.667-42.667h-768c-23.552 0-42.667 19.115-42.667 42.667s19.115 42.667 42.667 42.667zM128 810.667h768c23.552 0 42.667-19.115 42.667-42.667s-19.115-42.667-42.667-42.667h-768c-23.552 0-42.667 19.115-42.667 42.667s19.115 42.667 42.667 42.667z"
+                        ></path>
+                    </svg>
+                </div>
+                <div class="mobile-menu" data-role="MobileMenu">
+                    <div class="navigation-nav1">
+                        <div class="navigation-container">
+                            <img alt="image"  id="logo-name-2" src="../static/images/logo-with-name-green.png" th:src="@{/images/logo-with-name-green.png}"/>
+                            <div
+                                    class="navigation-close-mobile-menu"
+                                    data-role="CloseMobileMenu"
+                            >
+                                <svg class="navigation-icon2" viewBox="0 0 1024 1024">
+                                    <path
+                                            d="M810 274l-238 238 238 238-60 60-238-238-238 238-60-60 238-238-238-238 60-60 238 238 238-238z"
+                                    ></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <nav
+                                class="navigation-links-nav navigation-links-root-class-name18"
+                        >
+                      <span class="navigation-links-text Navigation-Link">
+                          <span><a href="index.html"  th:href="@{|${rootPath}/index|}">HOME</a></span>
+                      </span>
+                            <span class="navigation-links-text1 Navigation-Link">
+                                <span><a href="food.html"  th:href="@{|${rootPath}/food|}">FOOD</a></span>
+                            </span>
+                            <span class="navigation-links-text2 Navigation-Link">
+                                <span><a href="lifestyle.html"  th:href="@{|${rootPath}/lifestyle|}">LIFESTYLE</a></span>
+                            </span>
+                            <span class="navigation-links-text3 Navigation-Link">
+                                <span><a href="resources.html"  th:href="@{|${rootPath}/resources|}">RESOURCES</a></span>
+                            </span>
+                            <span class="navigation-links-text3 Navigation-Link">
+                                <span><a href="posts.html"  th:href="@{|${rootPath}/posts|}">POSTS</a></span>
+                            </span>
+                            <span class="navigation-links-text3 Navigation-Link">
+                                <span><a href="about.html"  th:href="@{|${rootPath}/about|}">ABOUT</a></span>
+                            </span>
+                        </nav>
+
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="home-main">
+            <div class="home-hero section-container-new">
+                <div class="home-max-width max-content-container">
+                    <div class="home-heading-container-new">
+                        <h1 class="home-text1 Heading1-new">
+                            More options and preferences for a vegan lifestyle
+                        </h1>
+                        <span class="home-text03">
+                            <span>From global brands to local gems, explore everything vegan near and far</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <div class="home-max-width max-content-container">
+                    <span class="home-text-intro">
+                        Yuveganlife.com is a vegan directory and resources hub website to help you easily compare vegan alternatives and find your preferred products,
+                        businesses and services, with nutritional, ethical, and eco-friendly values
+                        at the core; and to find vegan related information at ease.
+                       Together we can create a sustainable and peaceful world where compassion thrives!
+                    </span>
+                    <button class="home-primary2-new button-secondary button-lg button"><a href="about.html"  th:href="@{/public/about}">Read more</a></button>
+                </div>
+            </div>
+
+            <div class="home-resources section-container">
+                <div class="home-max-width2 max-content-container">
+                    <div class="home-text-container1-new">
+                        <span class="home-text12">our directory</span>
+                        <h2 class="home-text13 Heading2-new">
+                            <span>Explore vegan products and services</span>
+                        </h2>
+                        <span class="home-text15">
+                          <span>
+                              Get inspired by a few popular vegan products and services with many options and preferences!
+                          </span>
+                        </span>
+                    </div>
+                    <div class="home-showcase-container">
+                        <div class="home-tab-selector-header-new">
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/product-types/vegan-b12|}">Vegan B12</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/product-types/vegan-dhaepa|}">Vegan DHA+EPA</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/product-types/vegan-protein-powder|}">Vegan Protein Powder</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/product-cats/pet-food|}">Vegan Pet Food</a></span>
+                        </div>
+                        <div class="home-tab-selector-header-new">
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/product-cats/egg-alternatives|}">Egg alternatives</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/product-cats/meat-alternatives|}">Meat alternatives</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/product-cats/dairy-alternatives|}">Dairy alternatives</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/product-cats/seafood-alternative|}">Seafood alternative</a></span>
+                        </div>
+                        <div class="home-tab-selector-header-new">
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/product-cats/shoes|}">Vegan Shoes</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/product-types/handbags|}">Vegan Hand Bag</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/services/vegan-grant-and-funding|}">Vegan Grant and Funding Services</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/service-cats/vegan-business-services|}">Vegan Business Services</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="home-posts section-container">
+                <div class="home-max-width5 max-content-container header2-max-width">
+                    <span class="home-text51">from posts</span>
+                    <h2 class="home-text52 Heading2-new">
+                        <span>Our latest articles</span>
+                    </h2>
+                    <span class="home-text54">
+                    <span>
+                      Read the latest articles and site updates on 100% plant-based diet, healthy vegan lifestyle and more.
+                    </span>
+                    <br />
+                    <span>
+                      Keep up to date with the latest trends in ethical, eco-friendly and sustainable living.
+                    </span>
+                </span>
+
+                    <button class="home-primary2 button-secondary button-lg button">
+                        <a href="/public/posts">Explore the posts</a>
+                    </button>
+
+                    <div class="home-blog-cards-container">
+                        <div class="blog-card-blog-card blog-card-root-class-name" th:each="item: ${posts}" >
+                            <a th:href="${rootPath+postTypePath+item.pageUrl}" >
+                                <img
+                                        alt="image"
+                                        th:src="@{'/images/post' + ${item.id} + 's.webp'}"
+                                        class="blog-card-image"   loading="lazy" decoding="async"
+                                />
+                            </a>
+
+                            <div class="blog-card-container">
+                                <button class="blog-card-button button-secondary button">
+                                    <a th:href="${rootPath+postsCatPath +item.productCategoryUrl}">
+                                        <span th:text="${item.belongedProductCategoryName}">Mock Post Cat Name</span>
+                                    </a>
+                                </button>
+                                <span class="blog-card-text"><span th:text="${item.publishDate}">Mock date</span></span>
+                            </div>
+
+                            <span class="blog-card-text1">
+                                <a th:href="${rootPath+postTypePath+item.pageUrl}" >
+                                    <span th:text="${item.productTypeName}">Mock post name</span>
+                                </a>
+                            </span>
+                            <span class="blog-card-text4">
+                                <a th:href="${rootPath+postTypePath+item.pageUrl}" ><span>Read more</span></a>
+                            </span>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-resources section-container">
+                <div class="home-max-width1 max-content-container">
+                    <div class="home-heading-container1-new">
+                        <div class="home-text-container">
+                            <span class="home-text07">vegan resources</span>
+                            <h2 class="Heading2-new">
+                                <span>Global Vegan Information</span>
+                            </h2>
+                        </div>
+                        <div class="home-resources-button-container">
+                            <button class="button-secondary button-lg button">
+                                <a th:href="@{|${rootPath}/resources|}">See all resources</a>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="home-showcase-container">
+                        <div class="home-tab-selector-header-new">
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/resource-cats/vegan-topics-and-how-to-start|}">Vegan Topics and How to Start</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/resource-cats/vegan-nutrition-and-health|}">Plant-Based Nutrition and Health</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/resource-cats/vegan-organizations|}">Vegan Organizations Around the World</a></span>
+                        </div>
+                        <div class="home-tab-selector-header-new">
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/resource-cats/vegan-media|}">Vegan News and Magazines</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/resources/vegan-recipes|}">Vegan Recipes Sites and Blogs</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/resource-cats/vegan-business-resources|}">Vegan Business Resources</a></span>
+                        </div>
+                        <div class="home-tab-selector-header-new">
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/resource-cats/vegan-events-and-conferences|}">Vegan Events and Conferences</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/resources/vegan-recipes|}">Vegan Recipe Websites and Blogs</a></span>
+                            <span class="home-text19 tab-selector-btn"><a th:href="@{|${rootPath}/resource-cats/vegan-world|}">Vegan World</a></span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </main>
+
+        <div class="section-container footer-container" th:replace="fragments :: footer">
+            <div class="max-content-container">
+                <div class="home-top-part">
+                    <div class="home-links-container">
+                        <div class="home-product-container">
+                            <span class="home-text65" >Navigate</span>
+                            <span class="home-text66 footer-link" ><a href="index.html"    th:href="@{|${rootPath}/index|}">Home</a></span>
+                            <span class="home-text67 footer-link" ><a href="food.html"    th:href="@{|${rootPath}/food|}">Food</a></span>
+                            <span class="home-text67 footer-link" ><a href="lifestyle.html"    th:href="@{|${rootPath}/lifestyle|}">Lifestyle</a></span>
+                            <span class="home-text67 footer-link" ><a href="resources.html"  th:href="@{|${rootPath}/resources|}">Resources</a></span>
+                            <span class="home-text67 footer-link" ><a href="posts.html"  th:href="@{|${rootPath}/posts|}">Posts</a></span>
+                            <span><a href="about.html" class=" footer-link" th:href="@{|${rootPath}/about|}">About</a></span>
+                        </div>
+                        <div class="home-navigate-container">
+                            <span class="home-text69">Policies</span>
+                            <span class="home-text70 footer-link"><a href="statements.html" th:href="@{|${rootPath}/statements|}">Statements</a></span>
+                            <span class="home-text71 footer-link"><a href="disclaimer.html" th:href="@{|${rootPath}/disclaimer|}">Disclaimer</a></span>
+                            <span class=" footer-link"><a href="privacy.html" th:href="@{|${rootPath}/privacy|}">Privacy and Cookies</a></span>
+                        </div>
+                        <div class="home-navigate-container">
+                            <span class="home-text69">Social</span>
+                            <span class="home-text71"><img alt="facebook icon" height="24"
+                                                           src="../static/images/icon-facebook.svg" th:src="@{/images/icon-facebook.svg}" /></span>
+                            <span class="home-text70"><img alt="twitter icon" height="24"
+                                                           src="../static/images/icon-twitter.svg" th:src="@{/images/icon-twitter.svg}" /></span>
+                            <span class="home-text71"><img alt="linkedin icon" height="24px"
+                                                           src="../static/images/icon-linkedin.svg" th:src="@{/images/icon-linkedin.svg}" /></span>
+                        </div>
+                    </div>
+                    <div class="home-subscribe-container">
+                        <span class="home-text82">Subscribe to our newsletter</span>
+                        <input
+                                class="home-textinput input"
+                                placeholder="Enter your e-mail address"
+                                type="text"
+                        />
+                        <button class="button-primary button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-separator"></div>
+
+            <footer class="home-max-width8 max-content-container">
+                <div>
+                    <a href="index.html" th:href="@{|${rootPath}/index|}"> <img alt="yuveganlife-icon" id="logo-name-3"
+                                          src="../static/images/logo-with-name-brown-2.png" th:src="@{/images/logo-with-name-brown-2.png}"/></a>
+                </div>
+                <div>
+                    <span class="home-text83">
+                        <span>© Copyright 2023</span>
+                        <span class="home-text83">Yuveganlife.com</span>
+                        <span></span>
+                    </span>
+                </div>
+            </footer>
+        </div>
+    </div>
+</div>
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+</body>
+</html>

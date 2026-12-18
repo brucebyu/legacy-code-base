@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+
+<body>
+<div>
+    <div class="home-container">
+        <header th:replace="fragments :: header('black-color')"></header>
+
+        <main class="home-main">
+            <div class="section-container-new3">
+                <div class="home-max-width5 max-content-container">
+                    <div class="home-text-nav-container home-showcase-container">
+                        <span class="home-text-nav-line">
+                            <span class="hide-the-home"><a href="/" th:href="@{|${rootPath}/index|}">Home</a> /</span>
+                            <h1 class="home-text-nav-line-h1"><a href="/public/search">Search</a></h1>
+                        </span>
+                    </div>
+
+                    <div>
+                        <link href="../static/css/pagefind-ui.css" th:href="@{/css/pagefind-ui.css}" rel="stylesheet">
+                        <script src="/pagefind/pagefind-ui.js"></script>
+
+                        <div id="search"></div>
+                        <script>
+                            window.addEventListener('DOMContentLoaded', (event) => {
+                                new PagefindUI({
+                                    element: "#search",
+                                    showSubResults: false,
+                                    showEmptyFilters:false,
+                                    showImages: false,
+                                    excerptLength: 15,
+                                    pageSize: 10,
+                                    processResult: function (result) {
+                                        result.meta.url= getLastQueryStr(result.meta.url);
+                                        return result;
+                                    }
+                                });
+                            });
+
+                             window.onload = function() {
+                                var searchInput = document.getElementsByClassName('pagefind-ui__search-input');
+                                searchInput[0].focus();
+                            };
+
+                            function getLastQueryStr(url){
+                                var result;
+                                const pos = url.lastIndexOf("?q=");
+                                if (pos !== -1) {
+                                    result = url.substring(0, pos);
+                                }else{
+                                    result  = url;
+                                }
+
+                                const queryStr = document.getElementsByClassName("pagefind-ui__search-input")[0].value.substring(0, 50);
+                                return result + "?q="+ queryStr;
+
+                            }
+                        </script>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+</body>
+</html>

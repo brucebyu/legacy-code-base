@@ -1,0 +1,16 @@
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: DataForSeoBot
+User-agent: IonCrawl
+User-agent: serpstatbot
+Disallow: /
+
+User-agent: *
+Crawl-delay: 3
+Disallow:
+
+# Host
+Host: https://yuveganlife.com/
+
+# Sitemap files
+Sitemap: https://yuveganlife.com/sitemap-index.xml

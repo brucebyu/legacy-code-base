@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+<body>
+
+<div>
+    <div class="home-container">
+        <header th:replace="fragments :: header('black-color')"></header>
+
+        <main class="home-main">
+            <div class="section-container-image">
+                <picture>
+                    <source media="(max-width: 767px)" th:srcset="@{|/images/post${post.id}m.webp|}" />
+                    <source media="(min-width: 768px)" th:srcset="@{|/images/post${post.id}.webp|}" />
+                    <img th:src="@{|/images/post${post.id}.webp|}" th:alt="${post.productTypeName}" width="1575" height="500"/>
+                </picture>
+                <div class="color-white overlay-text  Heading1-new">Yuveganlife Post</div>
+
+            </div>
+
+            <div class="section-container-below-image">
+                <div class="home-max-width5 max-content-container">
+                    <div class="home-text-nav-container home-showcase-container" data-pagefind-ignore>
+                        <span class="home-text-nav-line">
+                            <span class="hide-the-home"><a href="/index.html" th:href="@{|${rootPath}/index|}">Home</a> /</span>
+                            <a href="#" th:href="@{|${rootPath}/${subject}#cat|}"><span th:text="${#strings.capitalize(subject)}"></span></a>
+                            / <a th:href="${rootPath+postsCatPath +post.productCategoryUrl}"> <span th:text="${postsCatName}">mock post cat name</span></a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container-post">
+                <div class="home-max-width max-content-container-post">
+                    <div class="home-heading-container-post">
+                        <h1 class="home-text1-post Heading1-new" data-pagefind-weight="8">
+                            <span th:text="${post.productTypeName}">Mock Post Title</span>
+                        </h1>
+
+                        <span class="home-text-post-subtitle">
+                              <span>
+                                  &nbsp;by Yuveganlife,
+                                      <span th:text="${post.publishDate}"></span>
+
+                              </span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div th:replace="'zpost' + ${post.id} :: content"></div>
+
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+<div data-filter-tag-1="Posts" data-pagefind-filter="tag[data-filter-tag-1]"></div>
+</body>
+</html>

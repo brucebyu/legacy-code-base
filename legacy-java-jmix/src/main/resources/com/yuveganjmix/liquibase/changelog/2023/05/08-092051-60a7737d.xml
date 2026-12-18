@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="yuvgenlife-jmix-app">
+        <createTable tableName="PAGE_SUB_TITLE">
+            <column autoIncrement="true" name="ID" startWith="1" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_PAGE_SUB_TITLE"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="DATETIME"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="DATETIME"/>
+            <column name="NAME" type="VARCHAR(125)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="SORT_ORDER" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="yuvgenlife-jmix-app">
+        <createTable tableName="RELATED_INFO_URL_TYPE">
+            <column autoIncrement="true" name="ID" startWith="1" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_RELATED_INFO_URL_TYPE"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="DATETIME"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="DATETIME"/>
+            <column name="NAME" type="VARCHAR(75)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="SORT_ORDER" type="SMALLINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="yuvgenlife-jmix-app">
+        <addColumn tableName="RELATED_INFO_URL">
+            <column name="PAGE_SUB_TITLE_ID" type="INT"/>
+            <column name="RELATED_INFO_URL_TYPE_ID" type="INT"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="4" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_RELATED_INFO_URL_PAGE_SUB_TITLE" tableName="RELATED_INFO_URL">
+            <column name="PAGE_SUB_TITLE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="PAGE_SUB_TITLE_ID" baseTableName="RELATED_INFO_URL"
+                                 constraintName="FK_RELATED_INFO_URL_ON_PAGE_SUB_TITLE" referencedColumnNames="ID"
+                                 referencedTableName="PAGE_SUB_TITLE"/>
+    </changeSet>
+    <changeSet id="5" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_RELATED_INFO_URL_RELATED_INFO_URL_TYPE" tableName="RELATED_INFO_URL">
+            <column name="RELATED_INFO_URL_TYPE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="RELATED_INFO_URL_TYPE_ID" baseTableName="RELATED_INFO_URL"
+                                 constraintName="FK_RELATED_INFO_URL_ON_RELATED_INFO_URL_TYPE"
+                                 referencedColumnNames="ID" referencedTableName="RELATED_INFO_URL_TYPE"/>
+    </changeSet>
+</databaseChangeLog>

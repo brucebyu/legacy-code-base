@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        caption="msg://orgEdit.caption"
+        focusComponent="form">
+    <data>
+        <instance id="orgDc"
+                  class="com.yuveganjmix.entity.Org">
+            <fetchPlan extends="_base">
+                <property name="locationCountry" fetchPlan="_base"/>
+                <property name="locationState" fetchPlan="_base"/>
+                <property name="locationCity" fetchPlan="_base"/>
+                <property name="belongedOrgCat" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+        <collection id="countriesDc" class="com.yuveganjmix.entity.Country">
+            <fetchPlan extends="_base"/>
+            <loader id="countriesDl">
+                <query>
+                    <![CDATA[select e from Country e]]>
+                </query>
+            </loader>
+        </collection>
+        <collection id="orgCatsDc" class="com.yuveganjmix.entity.OrgCat">
+            <fetchPlan extends="_base"/>
+            <loader id="orgCatsDl">
+                <query>
+                    <![CDATA[select e from OrgCat e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="windowCommitAndClose" caption="msg:///actions.Ok"
+                icon="EDITOR_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="windowClose"
+                caption="msg:///actions.Close"
+                icon="EDITOR_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout spacing="true" expand="scrollBox">
+        <scrollBox id="scrollBox" spacing="true">
+            <form id="form" dataContainer="orgDc">
+                <column width="350px">
+                    <textField id="nameField" property="name"/>
+                    <textField id="orgUrlField" property="orgUrl" required="true"/>
+                    <textField id="orgUrl2Field" property="orgUrl2"/>
+                    <textField id="sortOrderField" property="sortOrder"/>
+                    <textField id="orgDescField" property="orgDesc" maxLength="355"/>
+                    <textField id="notesField" property="notes"/>
+                    <entityComboBox id="locationCountryField" property="locationCountry"
+                                    optionsContainer="countriesDc"/>
+                    <entityComboBox id="locationStateField" property="locationState"/>
+                    <entityComboBox id="locationCityField" property="locationCity"/>
+                    <checkBox id="ifVeganOrgField" property="ifVeganOrg"/>
+                    <textField id="startYearField" property="startYear"/>
+                    <textField id="generalContactEmailField" property="generalContactEmail"/>
+                    <comboBox id="contactPersonPositionField" property="contactPersonPosition"/>
+                    <textField id="contactPersonNameField" property="contactPersonName"/>
+                    <textField id="contactPersonLinkedInField" property="contactPersonLinkedIn"/>
+                    <comboBox id="orgStatusField" property="orgStatus"/>
+                    <entityComboBox id="belongedOrgCatField" property="belongedOrgCat" optionsContainer="orgCatsDc"
+                                    required="true"/>
+                    <textField id="affiliateProgramUrlField" property="affiliateProgramUrl"/>
+                    <checkBox id="ifWomanOwnedField" property="ifWomanOwned"/>
+                    <textField id="parentCompanyField" property="parentCompany"/>
+                    <textField id="boughtYearField" property="boughtYear"/>
+                    <textField id="boughtByCompanyField" property="boughtByCompany"/>
+                    <textField id="serviceToRegionsField" property="serviceToRegions"/>
+                    <textField id="publicStockInfoField" property="publicStockInfo"/>
+                </column>
+            </form>
+        </scrollBox>
+        <hbox id="editActions" spacing="true">
+            <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
+            <button id="closeBtn" action="windowClose"/>
+        </hbox>
+    </layout>
+</window>

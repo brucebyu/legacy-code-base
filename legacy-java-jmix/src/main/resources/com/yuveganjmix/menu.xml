@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/ui/menu">
+
+    <menu id="application" caption="msg://com.yuveganjmix/menu.application" insertBefore="administration">
+        <item screen="TopLevelSubject.browse"
+              caption="msg://com.yuveganjmix.screen.toplevelsubject/topLevelSubjectBrowse.menu"/>
+        <item screen="RelatedInfoUrlTopSubject.browse"
+              caption="msg://com.yuveganjmix.screen.relatedinfourltopsubject/relatedInfoUrlTopSubjectBrowse.menu"/>
+        <separator/>
+        <item screen="ProductCategory.browse"
+              caption="msg://com.yuveganjmix.screen.productcategory/productCategoryBrowse.menu"/>
+        <item screen="RelatedInfoUrlProdCat.browse"
+              caption="msg://com.yuveganjmix.screen.relatedinfourlprodcat/relatedInfoUrlProdCatBrowse.menu"/>
+        <separator/>
+        <item screen="ProdCatGroupName.browse"
+              caption="msg://com.yuveganjmix.screen.prodcatgroupname/prodCatGroupNameBrowse.menu"/>
+        <item screen="ProdCatGroupType.browse"
+              caption="msg://com.yuveganjmix.screen.prodcatgrouptype/prodCatGroupTypeBrowse.menu"/>
+        <separator/>
+        <item screen="ProductType.browse" caption="msg://com.yuveganjmix.screen.producttype/productTypeBrowse.menu"/>
+        <item screen="RelatedInfoUrlProdType.browse"
+              caption="msg://com.yuveganjmix.screen.relatedinfourlprodtype/relatedInfoUrlProdTypeBrowse.menu"/>
+        <separator/>
+        <item screen="ProductFeature.browse"
+              caption="msg://com.yuveganjmix.screen.productfeature/productFeatureBrowse.menu"/>
+        <item screen="RelatedInfoUrlProdFeature.browse"
+              caption="msg://com.yuveganjmix.screen.relatedinfourlprodfeature/relatedInfoUrlProdFeatureBrowse.menu"/>
+        <separator/>
+        <item screen="Product.browse" caption="msg://com.yuveganjmix.screen.product/productBrowse.menu"/>
+        <item screen="ProductHasProductFeature.browse"
+              caption="msg://com.yuveganjmix.screen.producthasproductfeature/productHasProductFeatureBrowse.menu"/>
+        <separator/>
+
+        <item screen="Brand.browse" caption="msg://com.yuveganjmix.screen.brand/brandBrowse.menu"/>
+        <item screen="BrandProductFeature.browse"
+              caption="msg://com.yuveganjmix.screen.brandproductfeature/brandProductFeatureBrowse.menu"/>
+
+        <item screen="Company.browse" caption="msg://com.yuveganjmix.screen.company/companyBrowse.menu"/>
+        <item screen="CompanyProductFeature.browse"
+              caption="msg://com.yuveganjmix.screen.companyproductfeature/companyProductFeatureBrowse.menu"/>
+        <item screen="CompanyProductType.browse"
+              caption="msg://com.yuveganjmix.screen.companyproducttype/companyProductTypeBrowse.menu"/>
+        <item screen="Store.browse" caption="msg://com.yuveganjmix.screen.store/storeBrowse.menu"/>
+        <item screen="StoreProductFeature.browse"
+              caption="msg://com.yuveganjmix.screen.storeproductfeature/storeProductFeatureBrowse.menu"/>
+        <item screen="StoreProductType.browse"
+              caption="msg://com.yuveganjmix.screen.storeproducttype/storeProductTypeBrowse.menu"/>
+
+        <item screen="OrgCat.browse" caption="msg://com.yuveganjmix.screen.orgcat/orgCatBrowse.menu"/>
+
+        <item screen="StoreMultiUrlAndShortName.browse"
+              caption="msg://com.yuveganjmix.screen.storemultiurlandshortname/storeMultiUrlAndShortNameBrowse.menu"/>
+        <item screen="StoreCarryProduct.browse"
+              caption="msg://com.yuveganjmix.screen.storecarryproduct/storeCarryProductBrowse.menu"/>
+        <item screen="User.browse" caption="msg://com.yuveganjmix.screen.user/UserBrowse.caption"/>
+        <item screen="themeSettingsScreen" caption="msg://io.jmix.ui.app.themesettings/themeSettings.caption"/>
+        <item screen="PageSubTitle.browse" caption="msg://com.yuveganjmix.screen.pagesubtitle/pageSubTitleBrowse.menu"/>
+        <item screen="RelatedInfoUrlType.browse"
+              caption="msg://com.yuveganjmix.screen.relatedinfourltype/relatedInfoUrlTypeBrowse.menu"/>
+        <item screen="SiteGenLog.browse" caption="msg://com.yuveganjmix.screen.sitegenlog/siteGenLogBrowse.menu"/>
+        <item screen="City.browse" caption="Cities"/>
+
+    </menu>
+
+</menu-config>

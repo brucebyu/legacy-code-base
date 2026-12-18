@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        caption="msg://companyEdit.caption"
+        focusComponent="form">
+    <data>
+        <instance id="companyDc"
+                  class="com.yuveganjmix.entity.Company">
+            <fetchPlan extends="_base">
+                <property name="locationCountry" fetchPlan="_base"/>
+                <property name="locationState" fetchPlan="_base"/>
+                <property name="locationCity" fetchPlan="_base"/>
+                <property name="boughtByCompany" fetchPlan="_base"/>
+                <property name="brands" fetchPlan="_base"/>
+                <property name="belongedOrgCat" fetchPlan="_base"/>
+                <property name="productFeatures" fetchPlan="_base"/>
+                <property name="productTypes" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+            <collection id="brandsDc" property="brands"/>
+            <collection id="productFeaturesDc" property="productFeatures"/>
+            <collection id="productTypesDc" property="productTypes"/>
+        </instance>
+        <collection id="countriesDc" class="com.yuveganjmix.entity.Country">
+            <fetchPlan extends="_base"/>
+            <loader id="countriesDl">
+                <query>
+                    <![CDATA[select e from Country e]]>
+                </query>
+            </loader>
+        </collection>
+        <collection id="orgCatsDc" class="com.yuveganjmix.entity.OrgCat">
+            <fetchPlan extends="_base"/>
+            <loader id="orgCatsDl">
+                <query>
+                    <![CDATA[select e from OrgCat e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="windowCommitAndClose" caption="msg:///actions.Ok"
+                icon="EDITOR_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="windowClose"
+                caption="msg:///actions.Close"
+                icon="EDITOR_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout spacing="true" expand="editActions">
+        <form id="form" dataContainer="companyDc">
+            <column width="350px">
+                <textField id="companyNameField" property="companyName"/>
+                <textField id="companyUrlField" property="companyUrl" />
+                <textField id="companyJobUrlField" property="companyJobUrl" />
+                <textField id="companyNameLocal" property="companyNameLocal"/>
+                <textField id="previousNamesField" property="previousNames"/>
+                <textField id="pageUrlField" property="pageUrl" required="true" editable="false"/>
+                <textField id="companyDescField" property="companyDesc"/>
+                <checkBox id="ifVeganCompanyField" property="ifVeganCompany"/>
+                <checkBox id="ifWomanOwnedField" property="ifWomanOwned"/>
+                <checkBox id="ifContactedField" property="ifContacted"/>
+                <textField id="sortOrderField" property="sortOrder"/>
+                <entityComboBox id="locationCountryField" property="locationCountry" optionsContainer="countriesDc" required="true"/>
+                <entityComboBox id="locationStateField" property="locationState"/>
+                <entityComboBox id="locationCityField" property="locationCity"/>
+                <textField id="addressField" property="address"/>
+                <comboBox id="companyStatusField" property="companyStatus"/>
+                <entityComboBox id="belongedOrgCatField" property="belongedOrgCat" optionsContainer="orgCatsDc" required="true"/>
+                <textField id="startYearField" property="startYear" width="AUTO"/>
+                <textField id="veganYearField" property="veganYear" width="AUTO"/>
+                <textField id="veganEndYearField" property="veganEndYear" width="AUTO"/>
+                <textField id="closedYearField" property="closedYear" width="AUTO"/>
+                <textField id="companySocial1Field" property="companySocial1"/>
+                <textField id="companySocial2Field" property="companySocial2"/>
+                <textField id="companySocial3Field" property="companySocial3"/>
+                <textField id="companyReviewUrl1Field" property="companyReviewUrl1"/>
+                <textField id="companyReviewUrl2Field" property="companyReviewUrl2"/>
+                <textField id="generalContactEmailField" property="generalContactEmail"/>
+                <comboBox id="contactPersonPositionField" property="contactPersonPosition"/>
+                <textField id="contactPersonNameField" property="contactPersonName"/>
+                <textField id="contactPersonEmailField" property="contactPersonEmail"/>
+                <textField id="contactPersonLinkedinField" property="contactPersonLinkedin"/>
+                <entityPicker id="boughtByCompanyField" property="boughtByCompany"/>
+                <textField id="boughtByYearField" property="boughtByYear"/>
+                <textField id="parentCompanyField" property="parentCompany"/>
+                <textField id="parentCompanyUrlField" property="parentCompanyUrl"/>
+                <textField id="contactHistoryField" property="contactHistory"/>
+                <textField id="notesField" property="notes"/>
+                <textField id="publicStockInfoField" property="publicStockInfo" inputPrompt="For Event, this is Month Date"/>
+                <textField id="saleToRegionsField" property="saleToRegions" inputPrompt="For Event, this is During Days"/>
+                <textField id="extraField1Field" property="extraField1" inputPrompt="For event, this is if Free or Paid Event"/>
+                <textField id="contactPersonTwitterField" property="contactPersonTwitter" inputPrompt="Online or In Person"/>
+            </column>
+        </form>
+        <groupBox id="productFeaturesBox" caption="msg://com.yuveganjmix.entity/Company.productFeatures">
+            <table id="productFeaturesTable" dataContainer="productFeaturesDc" width="100%" height="100%">
+                <actions>
+                    <action id="create" type="create"/>
+                    <action id="edit" type="edit"/>
+                    <action id="remove" type="remove"/>
+                </actions>
+                <columns>
+                    <column id="company"/>
+                    <column id="productFeature"/>
+                    <column id="sortOrder"/>
+                    <column id="version"/>
+                    <column id="createdBy"/>
+                    <column id="createdDate"/>
+                    <column id="lastModifiedBy"/>
+                    <column id="lastModifiedDate"/>
+                </columns>
+                <buttonsPanel>
+                    <button action="productFeaturesTable.create"/>
+                    <button action="productFeaturesTable.edit"/>
+                    <button action="productFeaturesTable.remove"/>
+                </buttonsPanel>
+            </table>
+        </groupBox>
+
+        <groupBox id="productTypesBox" caption="msg://com.yuveganjmix.entity/Company.productTypes">
+            <table id="productTypesTable" dataContainer="productTypesDc" width="100%" height="100%">
+                <actions>
+                    <action id="create" type="create"/>
+                    <action id="edit" type="edit"/>
+                    <action id="remove" type="remove"/>
+                </actions>
+                <columns>
+                    <column id="company"/>
+                    <column id="productType"/>
+                    <column id="sortOrder"/>
+                    <column id="version"/>
+                    <column id="createdBy"/>
+                    <column id="createdDate"/>
+                    <column id="lastModifiedBy"/>
+                    <column id="lastModifiedDate"/>
+                </columns>
+                <buttonsPanel>
+                    <button action="productTypesTable.create"/>
+                    <button action="productTypesTable.edit"/>
+                    <button action="productTypesTable.remove"/>
+                </buttonsPanel>
+            </table>
+        </groupBox>
+
+        <groupBox id="brandsBox" caption="msg://com.yuveganjmix.entity/Company.brands">
+            <table id="brandsTable" dataContainer="brandsDc" width="100%" height="100%">
+                <actions>
+                    <action id="create" type="create"/>
+                    <action id="edit" type="edit"/>
+                    <action id="remove" type="remove"/>
+                </actions>
+                <columns>
+                    <column id="brandName"/>
+                    <column id="pageUrl"/>
+                    <column id="brandStartYear"/>
+                    <column id="directSellUrl"/>
+                    <column id="directSellToRegions"/>
+                    <column id="brandDesc"/>
+                    <column id="abillionReviewUrl"/>
+                    <column id="openFoodFactsUrl"/>
+                    <column id="sortOrder"/>
+                    <column id="ifAffliateProgram"/>
+                    <column id="affliateProgramUrl"/>
+                    <column id="amazonProgramUrl"/>
+                    <column id="couponCode"/>
+                    <column id="version"/>
+                    <column id="lastModifiedBy"/>
+                    <column id="lastModifiedDate"/>
+                    <column id="createdBy"/>
+                    <column id="createdDate"/>
+                </columns>
+                <buttonsPanel>
+                    <button action="brandsTable.create"/>
+                    <button action="brandsTable.edit"/>
+                    <button action="brandsTable.remove"/>
+                </buttonsPanel>
+            </table>
+        </groupBox>
+        <hbox id="editActions" spacing="true">
+            <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
+            <button id="closeBtn" action="windowClose"/>
+        </hbox>
+    </layout>
+</window>

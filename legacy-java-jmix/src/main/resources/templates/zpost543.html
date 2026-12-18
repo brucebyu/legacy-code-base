@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+<body>
+<th:block  th:fragment="content">
+    <div class="section-container-post">
+        <div class="home-max-width max-content-container-post">
+            <span class="home-text51"></span>
+
+            <span class="home-text54-post">
+
+                Here are some highlights of the fall updates:
+                <br/><br/>
+                <ul class="home-text55">
+                    <li>356 companies and organizations (<a th:href="@{|${rootPath}/resource-cats/vegan-organizations|}">283 of which are vegan</a>)</li>
+                    <li>56 stores (<a th:href="@{|${rootPath}/resources/vegan-stores|}">30 of which are vegan</a>)</li>
+                    <li><a th:href="@{|${rootPath}/resources/vegan-recipes|}">180+ high-quality vegan recipe sites and blogs</a></li>
+                    <li>422 vegan products from 238 distinct brands</li>
+                    <li>New resources added: <a th:href="@{|${rootPath}/resources/vegan-starter-info-events-and-programs|}">Vegan Starter Info, Events and Programs</a></li>
+                    <li>New resources added: <a th:href="@{|${rootPath}/resources/vegan-businesses-and-orgs-in-greater-vancouver-area-canada|}">Vegan Businesses and Orgs in Greater Vancouver Area, Canada</a></li>
+                    <li>And more!</li>
+                </ul>
+            </span>
+        </div>
+    </div>
+
+
+</th:block>
+
+</body>
+</html>

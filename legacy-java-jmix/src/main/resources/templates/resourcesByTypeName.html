@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+
+<body>
+<div>
+    <div class="home-container-resource">
+        <header th:replace="fragments :: header('black-color')"></header>
+
+        <main class="home-main-resource">
+            <div class="section-container-new3">
+                <div class="home-max-width5 max-content-container">
+                    <div class="home-text-nav-container home-showcase-container">
+                        <span class="home-text-nav-line">
+                            <span class="hide-the-home" data-pagefind-ignore><a href="/index.html" th:href="@{|${rootPath}/index|}">Home</a> / </span><a href="#" th:href="@{|${rootPath}/${subject}#cat|}"><span th:text="${#strings.capitalize(subject)}" data-pagefind-ignore></span></a> /
+                            <a href="#" th:href="${rootPath+resourcesCatPath +resourcesCatUrl}"><span th:text="${resourcesCatName}" data-pagefind-ignore>resource cat name</span></a> /
+                            <h1 class="home-text-nav-line-h1" th:text="${resourceTypeName}" data-pagefind-weight="8">resource type name</h1>
+                        </span>
+                    </div>
+
+
+                        <th:block th:if="${resourceLinks !=null }">
+                            <div class="home-text54-new  home-showcase-container-resource">
+                                <nav class="sidebar-nav">
+                                    <h3>Quick Navigation</h3>
+                                    <ul>
+                                        <li th:each="data: ${resourceLinks}">
+                                            <a th:with="sectionId=${T(com.yuveganjmix.app.utils.AppUtils).convertNameToPath(data.key.name)}"
+                                               th:href="${'#' + sectionId}"
+                                               th:text="${data.key.name}"
+                                               th:classappend="${#strings.length(data.key.name) > 30} ? 'truncate' : ''"
+                                               th:title="${data.key.name}">
+                                                Sub Title
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </nav>
+
+                                <!-- Main Content with Detailed Links (Right Side) -->
+                                <main class="main-content-with-sidebar">
+                                    <div class="home-text54-new">
+                                        <div th:each="data, iStat: ${resourceLinks}" class="section-with-sidebar">
+                                            <span
+                                                  th:id="${T(com.yuveganjmix.app.utils.AppUtils).convertNameToPath(data.key.name)}">
+                                            </span>
+
+                                            <h2 class="home-text53 Heading3">
+                                                <span th:text="${data.key.name}">Sub Title</span>
+                                            </h2>
+
+                                            <div class="resource-links">
+                                                    <span th:each="item: ${data.value}" class="resource-link">
+                                                        <a th:href="${item.url}" rel="noopener nofollow" target="_blank"  >
+                                                            <span th:text="${item.name}">mock item col1</span>
+                                                        </a>
+                                                    </span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </main>
+
+                            </div>
+                        </th:block>
+
+                    <th:block th:if="${resourceEntities !=null }">
+                        <div class="home-text54-new  home-showcase-container">
+                        <div class="home-text54-new sortable-container home-showcase-container">
+                            <table class="sortable">
+                                <caption>Tap the table headers to sort columns<span id="mobile-text"><br/> Swipe left for more content</span></caption>
+                                <thead>
+                                <tr>
+                                    <th:block th:each="header: ${entityTableHeaders}">
+                                        <th th:text="${header}">header</th>
+                                    </th:block>
+                                </tr>
+                                </thead>
+
+                                <tbody>
+                                <tr th:each="map: ${resourceEntities}" th:if="${!map.isEmpty()}">
+
+                                    <td th:each="entry : ${map}"   th:unless="${entry.key == 'InnerUrl'}" >
+                                        <span th:if="${entry.key == 'Name'}">
+                                            <a th:href="${map.get('InnerUrl')}" ><span class=" vegan-symbol" th:text="${entry.value}">name</span></a>
+                                        </span>
+                                        <span th:unless="${entry.key == 'Name'}" th:text="${entry.value}">
+                                            general item
+                                        </span>
+
+                                    </td>
+                                </tr>
+                                </tbody>
+                                <tfoot>
+
+                                </tfoot>
+                            </table>
+
+                            <script type="text/javascript" src="../static/js/sortable.js"  th:src="@{/js/sortable.js}"></script>
+                        </div>
+                        <div  class="home-text-small" data-pagefind-ignore >
+                            <br/>
+                            Disclaimer:
+                            <br/>
+                            <span th:text="${disclaimer}">disclaimer</span>
+                        </div>
+                        </div>
+                    </th:block>
+
+
+                </div>
+            </div>
+
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+<div data-filter-tag-1="Resources" data-pagefind-filter="tag[data-filter-tag-1]"></div>
+
+    <!-- Add this JavaScript before closing </body> tag -->
+<!--    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('.section-with-sidebar');
+    const navLinks = document.querySelectorAll('.sidebar-nav a');
+    const mainContent = document.querySelector('.main-content-with-sidebar');
+    let isUserClicking = false;
+
+    // Smooth scrolling for sidebar links within the container
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            isUserClicking = true;
+
+            const targetId = this.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+
+            if (targetSection && mainContent) {
+                const offsetPosition = targetSection.offsetTop - mainContent.offsetTop;
+
+                mainContent.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                setTimeout(() => {
+                    isUserClicking = false;
+                }, 1000);
+            }
+        });
+    });
+});-->
+
+    <script>
+         const sections = document.querySelectorAll('.section');
+         const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+         function setActiveLink() {
+             let currentSection = '';
+
+             sections.forEach(section => {
+                 const sectionTop = section.offsetTop - 100;
+                 const sectionHeight = section.offsetHeight;
+
+                 if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                     currentSection = section.getAttribute('id');
+                 }
+             });
+
+             navLinks.forEach(link => {
+                 link.classList.remove('active');
+                 if (link.getAttribute('href') === `#${currentSection}`) {
+                     link.classList.add('active');
+                 }
+             });
+         }
+
+         window.addEventListener('scroll', setActiveLink);
+         setActiveLink(); // Initialize on load
+
+         // Smooth scrolling
+         navLinks.forEach(link => {
+             link.addEventListener('click', (e) => {
+                 e.preventDefault();
+                 const targetId = link.getAttribute('href').substring(1);
+                 const targetSection = document.getElementById(targetId);
+
+                 if (targetSection) {
+                     window.scrollTo({
+                         top: targetSection.offsetTop - 20,
+                         behavior: 'smooth'
+                     });
+                 }
+             });
+         });
+    </script>
+</th:block>
+
+
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+</body>
+</html>

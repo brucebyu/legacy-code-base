@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="byu">
+        <addColumn tableName="STORE">
+            <column name="SORT_ORDER" type="SMALLINT"/>
+        </addColumn>
+
+        <addNotNullConstraint columnDataType="SMALLINT" columnName="SORT_ORDER" defaultNullValue="1000"
+                              tableName="STORE"/>
+    </changeSet>
+    <changeSet id="2" author="byu">
+        <addColumn tableName="cities">
+            <column name="SORT_ORDER" type="SMALLINT"/>
+        </addColumn>
+
+        <addNotNullConstraint columnDataType="SMALLINT" columnName="SORT_ORDER" defaultNullValue="1000"
+                              tableName="cities"/>
+    </changeSet>
+    <changeSet id="3" author="byu">
+        <addColumn tableName="states">
+            <column name="SORT_ORDER" type="SMALLINT"/>
+        </addColumn>
+
+        <addNotNullConstraint columnDataType="SMALLINT" columnName="SORT_ORDER" defaultNullValue="1000"
+                              tableName="states"/>
+    </changeSet>
+    <changeSet id="4" author="byu">
+        <addColumn tableName="countries">
+            <column name="SORT_ORDER" type="SMALLINT"/>
+        </addColumn>
+
+        <addNotNullConstraint columnDataType="SMALLINT" columnName="SORT_ORDER" defaultNullValue="1000"
+                              tableName="countries"/>
+    </changeSet>
+</databaseChangeLog>

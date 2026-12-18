@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        caption="msg://storeEdit.caption"
+        focusComponent="form">
+    <data>
+        <instance id="storeDc"
+                  class="com.yuveganjmix.entity.Store">
+            <fetchPlan extends="_base">
+                <property name="locationCountry" fetchPlan="_base"/>
+                <property name="locationState" fetchPlan="_base"/>
+                <property name="locationCity" fetchPlan="_base"/>
+                <property name="boughtByCompany" fetchPlan="_base"/>
+                <property name="belongedOrgCat" fetchPlan="_base"/>
+                <property name="productFeatures" fetchPlan="_base"/>
+                <property name="productTypes" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+            <collection id="productFeaturesDc" property="productFeatures"/>
+            <collection id="productTypesDc" property="productTypes"/>
+        </instance>
+        <collection id="countriesDc" class="com.yuveganjmix.entity.Country">
+            <fetchPlan extends="_base"/>
+            <loader id="countriesDl">
+                <query>
+                    <![CDATA[select e from Country e]]>
+                </query>
+            </loader>
+        </collection>
+        <collection id="orgCatsDc" class="com.yuveganjmix.entity.OrgCat">
+            <fetchPlan extends="_base"/>
+            <loader id="orgCatsDl">
+                <query>
+                    <![CDATA[select e from OrgCat e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="windowCommitAndClose" caption="msg:///actions.Ok"
+                icon="EDITOR_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="windowClose"
+                caption="msg:///actions.Close"
+                icon="EDITOR_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout spacing="true" expand="editActions">
+        <form id="form" dataContainer="storeDc">
+            <column width="350px">
+                <textField id="storeNameField" property="storeName"/>
+                <textField id="companyNameLocal" property="companyNameLocal"/>
+                <textField id="pageUrlField" property="pageUrl" required="true" editable="false"/>
+                <textField id="storeDescField" property="storeDesc"/>
+                <checkBox id="ifVeganStoreField" property="ifVeganStore"/>
+                <checkBox id="ifWomanOwnedField" property="ifWomanOwned"/>
+                <textField id="storeUrlField" property="storeUrl"/>
+                <textField id="companyJobUrlField" property="companyJobUrl" />
+                <textField id="storeAmazonUrlField" property="storeAmazonUrl"/>
+                <entityComboBox id="locationCountryField" property="locationCountry" optionsContainer="countriesDc"/>
+                <entityComboBox id="locationStateField" property="locationState"/>
+                <entityComboBox id="locationCityField" property="locationCity"/>
+                <textField id="addressField" property="address"/>
+                <comboBox id="storeStatusField" property="storeStatus"/>
+                <comboBox id="storeFormatField" property="storeFormat"/>
+                <textField id="startYearField" property="startYear"/>
+                <textField id="veganYearField" property="veganYear"/>
+                <textField id="closedYearField" property="closedYear" />
+                <textField id="companySocial1Field" property="companySocial1"/>
+                <textField id="companySocial2Field" property="companySocial2"/>
+                <textField id="companySocial3Field" property="companySocial3"/>
+                <textField id="companyReviewUrl1Field" property="companyReviewUrl1"/>
+                <textField id="companyReviewUrl2Field" property="companyReviewUrl2"/>
+                <textField id="generalContactEmailField" property="generalContactEmail"/>
+                <checkBox id="ifContactedField" property="ifContacted"/>
+                <comboBox id="contactPersonPositionField" property="contactPersonPosition"/>
+                <textField id="contactPersonNameField" property="contactPersonName"/>
+                <textField id="contactPersonEmailField" property="contactPersonEmail"/>
+                <textField id="contactPesonLinkedInField" property="contactPesonLinkedIn"/>
+                <textField id="contactPersonTwitterField" property="contactPersonTwitter"/>
+                <entityPicker id="boughtByCompanyField" property="boughtByCompany"/>
+                <textField id="boughYearField" property="boughYear"/>
+                <textField id="parentCompanyField" property="parentCompany"/>
+                <textField id="parentCompanyUrlField" property="parentCompanyUrl"/>
+                <textField id="publicStockInfoField" property="publicStockInfo"/>
+                <textField id="affiliateProgramInfoField" property="affiliateProgramInfo"/>
+                <entityComboBox id="belongedOrgCatField" property="belongedOrgCat" optionsContainer="orgCatsDc" required="true"/>
+                <textField id="saleToRegionsField" property="saleToRegions"/>
+                <textField id="notesField" property="notes"/>
+
+                <checkBox id="ifIncludeWholesaleField" property="ifIncludeWholesale"/>
+                <textField id="extraField1Field" property="extraField1"/>
+                <textField id="sortOrderField" property="sortOrder"/>
+            </column>
+        </form>
+        <groupBox id="productFeaturesBox" caption="msg://com.yuveganjmix.entity/Company.productFeatures">
+            <table id="productFeaturesTable" dataContainer="productFeaturesDc" width="100%" height="100%">
+                <actions>
+                    <action id="create" type="create"/>
+                    <action id="edit" type="edit"/>
+                    <action id="remove" type="remove"/>
+                </actions>
+                <columns>
+                    <column id="store"/>
+                    <column id="productFeature"/>
+                    <column id="sortOrder"/>
+                    <column id="version"/>
+                    <column id="createdBy"/>
+                    <column id="createdDate"/>
+                    <column id="lastModifiedBy"/>
+                    <column id="lastModifiedDate"/>
+                </columns>
+                <buttonsPanel>
+                    <button action="productFeaturesTable.create"/>
+                    <button action="productFeaturesTable.edit"/>
+                    <button action="productFeaturesTable.remove"/>
+                </buttonsPanel>
+            </table>
+        </groupBox>
+
+        <groupBox id="productTypesBox" caption="msg://com.yuveganjmix.entity/Store.productTypes">
+            <table id="productTypesTable" dataContainer="productTypesDc" width="100%" height="100%">
+                <actions>
+                    <action id="create" type="create"/>
+                    <action id="edit" type="edit"/>
+                    <action id="remove" type="remove"/>
+                </actions>
+                <columns>
+                    <column id="store"/>
+                    <column id="productType"/>
+                    <column id="sortOrder"/>
+                    <column id="version"/>
+                    <column id="createdBy"/>
+                    <column id="createdDate"/>
+                    <column id="lastModifiedBy"/>
+                    <column id="lastModifiedDate"/>
+                </columns>
+                <buttonsPanel>
+                    <button action="productTypesTable.create"/>
+                    <button action="productTypesTable.edit"/>
+                    <button action="productTypesTable.remove"/>
+                </buttonsPanel>
+            </table>
+        </groupBox>
+
+        <hbox id="editActions" spacing="true">
+            <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
+            <button id="closeBtn" action="windowClose"/>
+        </hbox>
+    </layout>
+</window>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="yuvgenlife-jmix-app" dbms="mysql">
+        <createIndex indexName="IDX_STORE_CARRY_PRODUCT_UNQ_1" tableName="STORE_CARRY_PRODUCT" unique="true">
+            <column name="STORE_MULITI_URL_AND_SHORT_NAME_ID"/>
+            <column name="PRODUCT_ID"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

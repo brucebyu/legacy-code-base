@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        caption="msg://storeMultiUrlAndShortNameEdit.caption"
+        focusComponent="form">
+    <data>
+        <instance id="storeMultiUrlAndShortNameDc"
+                  class="com.yuveganjmix.entity.StoreMultiUrlAndShortName">
+            <fetchPlan extends="_base">
+                <property name="store" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+        <collection id="storesDc" class="com.yuveganjmix.entity.Store">
+            <fetchPlan extends="_base"/>
+            <loader id="storesDl">
+                <query>
+                    <![CDATA[select e from Store e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="windowCommitAndClose" caption="msg:///actions.Ok"
+                icon="EDITOR_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="windowClose"
+                caption="msg:///actions.Close"
+                icon="EDITOR_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout spacing="true" expand="editActions">
+        <form id="form" dataContainer="storeMultiUrlAndShortNameDc">
+            <column width="350px">
+                <textField id="shortNameField" property="shortName"/>
+                <textField id="urlDomainField" property="urlDomain"/>
+                <entityComboBox id="storeField" property="store" optionsContainer="storesDc"/>
+                <textField id="defaultSortOrderField" property="defaultSortOrder"/>
+            </column>
+        </form>
+        <hbox id="editActions" spacing="true">
+            <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
+            <button id="closeBtn" action="windowClose"/>
+        </hbox>
+    </layout>
+</window>

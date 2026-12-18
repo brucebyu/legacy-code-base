@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        caption="msg://productFeatureEdit.caption"
+        focusComponent="form">
+    <data>
+        <instance id="productFeatureDc"
+                  class="com.yuveganjmix.entity.ProductFeature">
+            <fetchPlan extends="_base">
+                <property name="relatedInfoUrlProdFeature" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+            <collection id="relatedInfoUrlProdFeatureDc" property="relatedInfoUrlProdFeature"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="windowCommitAndClose" caption="msg:///actions.Ok"
+                icon="EDITOR_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="windowClose"
+                caption="msg:///actions.Close"
+                icon="EDITOR_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout spacing="true" expand="editActions">
+        <form id="form" dataContainer="productFeatureDc">
+            <column width="350px">
+                <textField id="featureNameField" property="featureName"/>
+                <textField id="sortOrderField" property="sortOrder" required="true"/>
+                <comboBox id="featureTypeField" property="featureType"/>
+            </column>
+        </form>
+        <groupBox id="relatedInfoUrlProdFeatureBox"
+                  caption="msg://com.yuveganjmix.entity/ProductFeature.relatedInfoUrlProdFeature">
+            <table id="relatedInfoUrlProdFeatureTable" dataContainer="relatedInfoUrlProdFeatureDc" width="100%"
+                   height="100%">
+                <actions>
+                    <action id="create" type="create"/>
+                    <action id="edit" type="edit"/>
+                    <action id="remove" type="remove"/>
+                </actions>
+                <columns>
+                    <column id="name"/>
+                    <column id="url"/>
+                    <column id="webSite"/>
+                    <column id="author"/>
+                    <column id="desc"/>
+                    <column id="notes"/>
+                    <column id="version"/>
+                    <column id="createdBy"/>
+                    <column id="createdDate"/>
+                    <column id="lastModifiedBy"/>
+                    <column id="lastModifiedDate"/>
+                    <column id="publishDateTime"/>
+                    <column id="sorOrder"/>
+                </columns>
+                <buttonsPanel>
+                    <button action="relatedInfoUrlProdFeatureTable.create"/>
+                    <button action="relatedInfoUrlProdFeatureTable.edit"/>
+                    <button action="relatedInfoUrlProdFeatureTable.remove"/>
+                </buttonsPanel>
+            </table>
+        </groupBox>
+        <hbox id="editActions" spacing="true">
+            <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
+            <button id="closeBtn" action="windowClose"/>
+        </hbox>
+    </layout>
+</window>

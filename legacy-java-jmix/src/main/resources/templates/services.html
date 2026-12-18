@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+<body>
+<div>
+    <div class="home-container">
+        <header th:replace="fragments :: header(headerClass='gray-color')"></header>
+
+        <main class="home-main">
+
+            <div class="services-hero section-container-new">
+                <div class="home-max-width max-content-container-new">
+                    <div class="home-heading-container-new-right ">
+                        <h1 class="home-text1-gray Heading1-new">
+                            <span>Vegan Services</span>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+
+<!--            <div class="section-container-image">-->
+<!--                <picture>-->
+<!--                    <source media="(max-width: 767px)" th:srcset="@{/images/services-mobile.webp}" />-->
+<!--                    <source media="(min-width: 768px)" th:srcset="@{/images/services.webp}" />-->
+<!--                    <img th:src="@{/images/services.webp}" alt="Vegan Services image" data-pagefind-meta="image[src], image_alt[alt]"/>-->
+<!--                </picture>-->
+<!--                <div class="color-dark-grey overlay-text  Heading1-new">Vegan Services</div>-->
+<!--            </div>-->
+
+            <div class="section-container white-bkg-directory" id="cat" data-pagefind-weight="10">
+                <div class="home-max-width5 max-content-container">
+                    <span class="home-text51"></span>
+                    <h1 class="home-text52-new Heading2 hide-the-home">
+                        <span>Vegan Services Categories</span>
+                    </h1>
+
+                    <div class="home-text54-new home-showcase-container">
+                        <div class="home-tab-selector-header-new">
+                            <span th:each="item: ${productCatsCol1}" class="home-text19 tab-selector-btn" >
+                                <a th:href="${rootPath+servicesCatPath +item.url}">
+                                    <span th:text="${item.productCategoryName}">mock item col1</span>
+                                </a>
+                            </span>
+                        </div>
+
+                        <div class="home-tab-selector-header-new" >
+                            <span th:each="item: ${productCatsCol2}" class="home-text19 tab-selector-btn" >
+                                <a th:href="${rootPath+servicesCatPath + item.url}">
+                                    <span th:text="${item.productCategoryName}">mock item col2</span>
+                                </a>
+                            </span>
+                        </div>
+
+                        <div class="home-tab-selector-header-new" >
+                            <span th:each="item: ${productCatsCol3}" class="home-text19 tab-selector-btn" >
+                                <a th:href="${rootPath+servicesCatPath +item.url}">
+                                    <span th:text="${item.productCategoryName}">mock item col3</span>
+                                </a>
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+<div data-filter-tag-1="Services" data-pagefind-filter="tag[data-filter-tag-1]"></div>
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+</body>
+</html>

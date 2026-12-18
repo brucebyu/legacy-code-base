@@ -1,0 +1,22 @@
+# pagefind.yml
+#run npx pagefind
+# linux: PAGEFIND_SITE=$HOME/data/temp
+#need run every time after restart machine
+#windows: $env:PAGEFIND_SITE="$env:USERPROFILE/data/temp"
+
+#win perm
+#setx PAGEFIND_SITE "C:\Users\bruce\data\temp"
+#linux perm
+# export PAGEFIND_SITE="$HOME/data/temp"
+#source ~/.bashrc
+
+#npm install -g pagefind for new version
+#npx pagefind --version
+
+#site: /home/bruce/temp
+site: ${PAGEFIND_SITE}
+output_subdir: pagefind
+
+#no-search class does not work
+exclude_selectors:
+  - "[class='no-search']"

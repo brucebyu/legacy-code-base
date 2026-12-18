@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="">
+        <createIndex indexName="IDX_RELATED_INFO_URL_URL"  tableName="RELATED_INFO_URL" >
+            <column name="URL"/>
+        </createIndex>
+    </changeSet>
+    
+    <changeSet id="2" author="byu">
+        <createIndex indexName="IDX_RELATED_INFO_URL_UNQ" tableName="RELATED_INFO_URL" unique="true">
+            <column name="PAGE_SUB_TITLE_ID"/>
+            <column name="URL"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

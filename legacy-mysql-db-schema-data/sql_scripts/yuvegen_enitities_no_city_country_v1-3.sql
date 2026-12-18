@@ -1,0 +1,1008 @@
+CREATE DATABASE  IF NOT EXISTS `yuvegandb1` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci */;
+USE `yuvegandb1`;
+-- MySQL dump 10.13  Distrib 8.0.32, for Linux (x86_64)
+--
+-- Host: localhost    Database: yuvegandb1
+-- ------------------------------------------------------
+-- Server version	5.7.40-log
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `BRAND`
+--
+
+DROP TABLE IF EXISTS `BRAND`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `BRAND` (
+  `ID` bigint(20) NOT NULL AUTO_INCREMENT,
+  `BRAND_NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `BELONGED_COMPANY_ID` bigint(20) DEFAULT NULL,
+  `VERSION` int(11) NOT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `SORT_ORDER` smallint(6) DEFAULT NULL,
+  `AFFLIATE_PROGRAM_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `AMAZON_PROGRAM_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `COUPON_CODE` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `IF_AFFLIATE_PROGRAM` bit(1) NOT NULL,
+  `BRAND_START_YEAR` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ABILLION_REVIEW_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `BRAND_DESC` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DIRECT_SELL_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `OPEN_FOOD_FACTS_URL` varchar(355) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DIRECT_SELL_TO_REGIONS` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `AMAZON_AU_PROGRAM_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `AMAZON_CA_PROGRAM_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `AMAZON_UK_PROGRAM_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `IF_VEGAN_BRAND` bit(1) NOT NULL,
+  `DIRECT_DESC_URL` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `NOTES` varchar(350) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `PAGE_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_BRAND_UNQ` (`BRAND_NAME`,`BELONGED_COMPANY_ID`),
+  KEY `IDX_BRAND_BELONGED_COMPANY` (`BELONGED_COMPANY_ID`),
+  CONSTRAINT `FK_BRAND_ON_BELONGED_COMPANY` FOREIGN KEY (`BELONGED_COMPANY_ID`) REFERENCES `COMPANY` (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=218 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `BRAND_PRODUCT_FEATURE`
+--
+
+DROP TABLE IF EXISTS `BRAND_PRODUCT_FEATURE`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `BRAND_PRODUCT_FEATURE` (
+  `ID` int(11) NOT NULL,
+  `BRAND_ID` bigint(20) NOT NULL,
+  `PRODUCT_FEATURE_ID` int(11) NOT NULL,
+  `SORT_ORDER` int(11) NOT NULL,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_BRAND_PRODUCT_FEATURE_UNQ` (`BRAND_ID`,`PRODUCT_FEATURE_ID`),
+  KEY `IDX_BRAND_PRODUCT_FEATURE_BRAND` (`BRAND_ID`),
+  KEY `IDX_BRAND_PRODUCT_FEATURE_PRODUCT_FEATURE` (`PRODUCT_FEATURE_ID`),
+  CONSTRAINT `FK_BRAND_PRODUCT_FEATURE_ON_BRAND` FOREIGN KEY (`BRAND_ID`) REFERENCES `BRAND` (`ID`),
+  CONSTRAINT `FK_BRAND_PRODUCT_FEATURE_ON_PRODUCT_FEATURE` FOREIGN KEY (`PRODUCT_FEATURE_ID`) REFERENCES `PRODUCT_FEATURE` (`ID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `COMPANY`
+--
+
+DROP TABLE IF EXISTS `COMPANY`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `COMPANY` (
+  `ID` bigint(20) NOT NULL AUTO_INCREMENT,
+  `COMPANY_NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `SORT_ORDER` smallint(6) DEFAULT NULL,
+  `COMPANY_STATUS` int(11) DEFAULT NULL,
+  `LOCATION_CITY_ID` int(11) DEFAULT NULL,
+  `LOCATION_COUNTRY_ID` int(11) DEFAULT NULL,
+  `LOCATION_STATE_ID` int(11) DEFAULT NULL,
+  `COMPANY_URL` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `START_DATE` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `GENERAL_CONTACT_EMAIL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `IF_VEGAN_COMPANY` bit(1) NOT NULL,
+  `BOUGHT_BY_COMPANY_ID` bigint(20) DEFAULT NULL,
+  `BOUGHT_BY_YEAR` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `COMPANY_DESC` varchar(455) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CONTACT_PERSON_EMAIL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CONTACT_PERSON_NAME` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CONTACT_PERSON_POSITION` int(11) DEFAULT NULL,
+  `IF_WOMAN_OWNED` bit(1) NOT NULL,
+  `PUBLIC_STOCK_INFO` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CONTACT_PERSON_LINKEDIN` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CONTACT_PERSON_TWITTER` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CONTACT_HISTORY` varchar(455) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `SALE_TO_REGIONS` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `NOTES` varchar(455) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `PARENT_COMPANY` varchar(75) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `BELONGED_ORG_CAT_ID` int(11) DEFAULT NULL,
+  `PAGE_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `PREVIOUS_NAMES` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `IF_CONTACTED` bit(1) DEFAULT NULL,
+  `COMPANY_SOCIAL1` varchar(155) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `COMPANY_SOCIAL2` varchar(155) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `COMPANY_SOCIAL3` varchar(155) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `COMPANY_REVIEW_URL1` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `COMPANY_REVIEW_URL2` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_COMPANY_UNQ` (`COMPANY_NAME`,`LOCATION_COUNTRY_ID`),
+  KEY `IDX_COMPANY_LOCATION_CITY` (`LOCATION_CITY_ID`),
+  KEY `IDX_COMPANY_LOCATION_COUNTRY` (`LOCATION_COUNTRY_ID`),
+  KEY `IDX_COMPANY_LOCATION_STATE` (`LOCATION_STATE_ID`),
+  KEY `IDX_COMPANY_BOUGHT_BY_COMPANY` (`BOUGHT_BY_COMPANY_ID`),
+  KEY `IDX_COMPANY_BELONGED_ORG_CAT` (`BELONGED_ORG_CAT_ID`),
+  CONSTRAINT `FK_COMPANY_ON_BELONGED_ORG_CAT` FOREIGN KEY (`BELONGED_ORG_CAT_ID`) REFERENCES `ORG_CAT` (`ID`),
+  CONSTRAINT `FK_COMPANY_ON_BOUGHT_BY_COMPANY` FOREIGN KEY (`BOUGHT_BY_COMPANY_ID`) REFERENCES `COMPANY` (`ID`),
+  CONSTRAINT `FK_COMPANY_ON_LOCATION_CITY` FOREIGN KEY (`LOCATION_CITY_ID`) REFERENCES `cities` (`id`),
+  CONSTRAINT `FK_COMPANY_ON_LOCATION_COUNTRY` FOREIGN KEY (`LOCATION_COUNTRY_ID`) REFERENCES `countries` (`id`),
+  CONSTRAINT `FK_COMPANY_ON_LOCATION_STATE` FOREIGN KEY (`LOCATION_STATE_ID`) REFERENCES `states` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=311 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `CONTINENTS`
+--
+
+DROP TABLE IF EXISTS `CONTINENTS`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `CONTINENTS` (
+  `code` varchar(2) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `DATABASECHANGELOG`
+--
+
+DROP TABLE IF EXISTS `DATABASECHANGELOG`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `DATABASECHANGELOG` (
+  `ID` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `AUTHOR` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `FILENAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `DATEEXECUTED` datetime NOT NULL,
+  `ORDEREXECUTED` int(11) NOT NULL,
+  `EXECTYPE` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `MD5SUM` varchar(35) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DESCRIPTION` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `COMMENTS` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `TAG` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LIQUIBASE` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CONTEXTS` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LABELS` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DEPLOYMENT_ID` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `DATABASECHANGELOGLOCK`
+--
+
+DROP TABLE IF EXISTS `DATABASECHANGELOGLOCK`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `DATABASECHANGELOGLOCK` (
+  `ID` int(11) NOT NULL,
+  `LOCKED` bit(1) NOT NULL,
+  `LOCKGRANTED` datetime DEFAULT NULL,
+  `LOCKEDBY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `ORG`
+--
+
+DROP TABLE IF EXISTS `ORG`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ORG` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ORG_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `SORT_ORDER` smallint(6) DEFAULT NULL,
+  `NOTES` varchar(455) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LOCATION_COUNTRY_ID` int(11) NOT NULL,
+  `LOCATION_STATE_ID` int(11) DEFAULT NULL,
+  `LOCATION_CITY_ID` int(11) DEFAULT NULL,
+  `IF_VEGAN_ORG` bit(1) NOT NULL,
+  `START_YEAR` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `GENERAL_CONTACT_EMAIL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CONTACT_PERSON_NAME` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CONTACT_PERSON_POSITION` int(11) DEFAULT NULL,
+  `CONTACT_PERSON_LINKED_IN` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ORG_STATUS` int(11) DEFAULT NULL,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `AFFILIATE_PROGRAM_URL` varchar(355) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ORG_DESC` varchar(355) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `IF_WOMAN_OWNED` bit(1) DEFAULT NULL,
+  `ORG_URL_2` varchar(355) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `BOUGHT_BY_COMPANY` varchar(75) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `BOUGHT_YEAR` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `PARENT_COMPANY` varchar(75) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `BELONGED_ORG_CAT_ID` int(11) DEFAULT NULL,
+  `SERVICE_TO_REGIONS` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `PUBLIC_STOCK_INFO` varchar(155) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `IDX_ORG_LOCATION_CITY` (`LOCATION_CITY_ID`),
+  KEY `IDX_ORG_LOCATION_COUNTRY` (`LOCATION_COUNTRY_ID`),
+  KEY `IDX_ORG_LOCATION_STATE` (`LOCATION_STATE_ID`),
+  KEY `IDX_ORG_BELONGED_ORG_CAT` (`BELONGED_ORG_CAT_ID`),
+  CONSTRAINT `FK_ORG_ON_BELONGED_ORG_CAT` FOREIGN KEY (`BELONGED_ORG_CAT_ID`) REFERENCES `ORG_CAT` (`ID`),
+  CONSTRAINT `FK_ORG_ON_LOCATION_CITY` FOREIGN KEY (`LOCATION_CITY_ID`) REFERENCES `cities` (`id`),
+  CONSTRAINT `FK_ORG_ON_LOCATION_COUNTRY` FOREIGN KEY (`LOCATION_COUNTRY_ID`) REFERENCES `countries` (`id`),
+  CONSTRAINT `FK_ORG_ON_LOCATION_STATE` FOREIGN KEY (`LOCATION_STATE_ID`) REFERENCES `states` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `ORG_CAT`
+--
+
+DROP TABLE IF EXISTS `ORG_CAT`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ORG_CAT` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `NAME` varchar(75) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `SORT_ORDER` smallint(6) DEFAULT NULL,
+  `ENTITY_TYPE` int(11) NOT NULL,
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_ORG_CAT_UNQ` (`NAME`)
+) ENGINE=InnoDB AUTO_INCREMENT=56 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `PAGE_SUB_TITLE`
+--
+
+DROP TABLE IF EXISTS `PAGE_SUB_TITLE`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `PAGE_SUB_TITLE` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `NAME` varchar(125) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `SORT_ORDER` int(11) NOT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=45 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `PRODUCT`
+--
+
+DROP TABLE IF EXISTS `PRODUCT`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `PRODUCT` (
+  `ID` bigint(20) NOT NULL AUTO_INCREMENT,
+  `PRODUCT_NAME` varchar(355) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `BELONGED_BRAND_ID` bigint(20) DEFAULT NULL,
+  `BELONGED_PRODUCT_TYPE_ID` int(11) NOT NULL,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `SORT_ORDER` smallint(6) DEFAULT NULL,
+  `AMAZON_URL` varchar(767) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DIRECT_SELL_URL` varchar(655) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `OPEN_FOOD_FACTS_URL` varchar(355) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `AMAZON_AUS_URL` varchar(767) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `AMAZON_CA_URL` varchar(767) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `AMAZON_UK_URL` varchar(767) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ABILLION_REVIEW_URL` varchar(355) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DIRECT_DESC_URL` varchar(455) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DIRECT_SELL_URL_2` varchar(455) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `NOTES` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `PROD_CAT_GROUP_TYPE_ID` int(11) DEFAULT NULL,
+  `PAGE_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_PRODUCT_UNQ` (`PRODUCT_NAME`,`BELONGED_BRAND_ID`),
+  KEY `IDX_PRODUCT_BELONGED_BRAND` (`BELONGED_BRAND_ID`),
+  KEY `IDX_PRODUCT_BELONGED_PRODUCT_TYPE` (`BELONGED_PRODUCT_TYPE_ID`),
+  KEY `IDX_PRODUCT_PROD_CAT_GROUP_TYPE` (`PROD_CAT_GROUP_TYPE_ID`),
+  CONSTRAINT `FK_PRODUCT_ON_BELONGED_BRAND` FOREIGN KEY (`BELONGED_BRAND_ID`) REFERENCES `BRAND` (`ID`),
+  CONSTRAINT `FK_PRODUCT_ON_BELONGED_PRODUCT_TYPE` FOREIGN KEY (`BELONGED_PRODUCT_TYPE_ID`) REFERENCES `PRODUCT_TYPE` (`ID`),
+  CONSTRAINT `FK_PRODUCT_ON_PROD_CAT_GROUP_TYPE` FOREIGN KEY (`PROD_CAT_GROUP_TYPE_ID`) REFERENCES `PROD_CAT_GROUP_TYPE` (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=364 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `PRODUCT_CATEGORY`
+--
+
+DROP TABLE IF EXISTS `PRODUCT_CATEGORY`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `PRODUCT_CATEGORY` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `SORT_ORDER` smallint(6) DEFAULT NULL,
+  `PRODUCT_CATEGORY_NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `BELONGED_SUBJECT_ID` int(11) DEFAULT NULL,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `PROD_CAT_GROUP_NAME_ID` int(11) DEFAULT NULL,
+  `PAGE_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_PRODUCT_CATEGORY_UNQ` (`PRODUCT_CATEGORY_NAME`),
+  KEY `IDX_PRODUCT_CATEGORY_BELONGED_SUBJECT` (`BELONGED_SUBJECT_ID`),
+  KEY `IDX_PRODUCT_CATEGORY_PROD_CAT_GROUP_NAME` (`PROD_CAT_GROUP_NAME_ID`),
+  CONSTRAINT `FK_PRODUCT_CATEGORY_ON_BELONGED_SUBJECT` FOREIGN KEY (`BELONGED_SUBJECT_ID`) REFERENCES `TOP_LEVEL_SUBJECT` (`ID`) ON DELETE SET NULL,
+  CONSTRAINT `FK_PRODUCT_CATEGORY_ON_PROD_CAT_GROUP_NAME` FOREIGN KEY (`PROD_CAT_GROUP_NAME_ID`) REFERENCES `PROD_CAT_GROUP_NAME` (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=635 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `PRODUCT_FEATURE`
+--
+
+DROP TABLE IF EXISTS `PRODUCT_FEATURE`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `PRODUCT_FEATURE` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `FEATURE_NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `SORT_ORDER` smallint(6) DEFAULT NULL,
+  `FEATURE_TYPE` int(11) NOT NULL,
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_PRODUCT_FEATURE_UNQ` (`FEATURE_NAME`)
+) ENGINE=InnoDB AUTO_INCREMENT=221 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `PRODUCT_HAS_PRODUCT_FEATURE`
+--
+
+DROP TABLE IF EXISTS `PRODUCT_HAS_PRODUCT_FEATURE`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `PRODUCT_HAS_PRODUCT_FEATURE` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `PRODUCT_ID` bigint(20) NOT NULL,
+  `PRODUCT_FEATURE_ID` int(11) NOT NULL,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `SORT_ORDER` int(11) NOT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `IDX_PRODUCT_HAS_PRODUCT_FEATURE_PRODUCT` (`PRODUCT_ID`),
+  KEY `IDX_PRODUCT_HAS_PRODUCT_FEATURE_PRODUCT_FEATURE` (`PRODUCT_FEATURE_ID`),
+  CONSTRAINT `FK_PRODUCT_HAS_PRODUCT_FEATURE_ON_PRODUCT` FOREIGN KEY (`PRODUCT_ID`) REFERENCES `PRODUCT` (`ID`),
+  CONSTRAINT `FK_PRODUCT_HAS_PRODUCT_FEATURE_ON_PRODUCT_FEATURE` FOREIGN KEY (`PRODUCT_FEATURE_ID`) REFERENCES `PRODUCT_FEATURE` (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=1007 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `PRODUCT_TYPE`
+--
+
+DROP TABLE IF EXISTS `PRODUCT_TYPE`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `PRODUCT_TYPE` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `PRODUCT_TYPE_NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `BELONGED_PRODUCT_CATEGORY` int(11) NOT NULL,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `SORT_ORDER` smallint(6) DEFAULT NULL,
+  `PROD_TYPE_USE` int(11) DEFAULT '10',
+  `PAGE_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `TYPE_DESC` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_PRODUCT_TYPE_UNQ` (`PRODUCT_TYPE_NAME`),
+  KEY `IDX_PRODUCT_TYPE_BELONGED_PRODUCT_CATEGORY` (`BELONGED_PRODUCT_CATEGORY`),
+  CONSTRAINT `FK_PRODUCT_TYPE_ON_BELONGED_PRODUCT_CATEGORY` FOREIGN KEY (`BELONGED_PRODUCT_CATEGORY`) REFERENCES `PRODUCT_CATEGORY` (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=519 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `PROD_CAT_GROUP_NAME`
+--
+
+DROP TABLE IF EXISTS `PROD_CAT_GROUP_NAME`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `PROD_CAT_GROUP_NAME` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `SORT_ORDER` smallint(6) DEFAULT NULL,
+  `NOTES` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_PROD_CAT_GROUP_NAME_UNQ` (`NAME`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `PROD_CAT_GROUP_TYPE`
+--
+
+DROP TABLE IF EXISTS `PROD_CAT_GROUP_TYPE`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `PROD_CAT_GROUP_TYPE` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `SORT_ORDER` smallint(6) DEFAULT NULL,
+  `BELONGED_GROUP_NAME_ID` int(11) NOT NULL,
+  `NOTES` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `IDX_PROD_CAT_GROUP_TYPE_BELONGED_GROUP_NAME` (`BELONGED_GROUP_NAME_ID`),
+  CONSTRAINT `FK_PROD_CAT_GROUP_TYPE_ON_BELONGED_GROUP_NAME` FOREIGN KEY (`BELONGED_GROUP_NAME_ID`) REFERENCES `PROD_CAT_GROUP_NAME` (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `RELATED_INFO_URL`
+--
+
+DROP TABLE IF EXISTS `RELATED_INFO_URL`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `RELATED_INFO_URL` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `DTYPE` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `URL` varchar(355) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `WEB_SITE` varchar(75) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `PUBLISH_DATE_TIME` datetime DEFAULT NULL,
+  `NOTES` varchar(355) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `SOR_ORDER` int(11) DEFAULT NULL,
+  `BELONGED_PRODUCT_TYPE_ID` int(11) DEFAULT NULL,
+  `BELONGED_PROD_CATE_ID` int(11) DEFAULT NULL,
+  `BELONGED_TOP_SUBJECT_ID` int(11) DEFAULT NULL,
+  `AUTHOR` varchar(75) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DESC_` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `BELONGED_PRODUCT_FEATURE_ID` int(11) DEFAULT NULL,
+  `PAGE_SUB_TITLE_ID` int(11) DEFAULT NULL,
+  `RELATED_INFO_URL_TYPE_ID` int(11) DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `IDX_RELATED_INFO_URL_BELONGED_PRODUCT_TYPE` (`BELONGED_PRODUCT_TYPE_ID`),
+  KEY `IDX_RELATED_INFO_URL_BELONGED_PROD_CATE` (`BELONGED_PROD_CATE_ID`),
+  KEY `IDX_RELATED_INFO_URL_BELONGED_TOP_SUBJECT` (`BELONGED_TOP_SUBJECT_ID`),
+  KEY `IDX_RELATED_INFO_URL_BELONGED_PRODUCT_FEATURE` (`BELONGED_PRODUCT_FEATURE_ID`),
+  KEY `IDX_RELATED_INFO_URL_PAGE_SUB_TITLE` (`PAGE_SUB_TITLE_ID`),
+  KEY `IDX_RELATED_INFO_URL_RELATED_INFO_URL_TYPE` (`RELATED_INFO_URL_TYPE_ID`),
+  CONSTRAINT `FK_RELATED_INFO_URL_ON_BELONGED_PRODUCT_FEATURE` FOREIGN KEY (`BELONGED_PRODUCT_FEATURE_ID`) REFERENCES `PRODUCT_FEATURE` (`ID`),
+  CONSTRAINT `FK_RELATED_INFO_URL_ON_BELONGED_PRODUCT_TYPE` FOREIGN KEY (`BELONGED_PRODUCT_TYPE_ID`) REFERENCES `PRODUCT_TYPE` (`ID`),
+  CONSTRAINT `FK_RELATED_INFO_URL_ON_BELONGED_PROD_CATE` FOREIGN KEY (`BELONGED_PROD_CATE_ID`) REFERENCES `PRODUCT_CATEGORY` (`ID`),
+  CONSTRAINT `FK_RELATED_INFO_URL_ON_BELONGED_TOP_SUBJECT` FOREIGN KEY (`BELONGED_TOP_SUBJECT_ID`) REFERENCES `TOP_LEVEL_SUBJECT` (`ID`),
+  CONSTRAINT `FK_RELATED_INFO_URL_ON_PAGE_SUB_TITLE` FOREIGN KEY (`PAGE_SUB_TITLE_ID`) REFERENCES `PAGE_SUB_TITLE` (`ID`),
+  CONSTRAINT `FK_RELATED_INFO_URL_ON_RELATED_INFO_URL_TYPE` FOREIGN KEY (`RELATED_INFO_URL_TYPE_ID`) REFERENCES `RELATED_INFO_URL_TYPE` (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=380 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `RELATED_INFO_URL_TYPE`
+--
+
+DROP TABLE IF EXISTS `RELATED_INFO_URL_TYPE`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `RELATED_INFO_URL_TYPE` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `NAME` varchar(75) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `SORT_ORDER` smallint(6) NOT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `SEC_RESOURCE_POLICY`
+--
+
+DROP TABLE IF EXISTS `SEC_RESOURCE_POLICY`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SEC_RESOURCE_POLICY` (
+  `ID` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `VERSION` int(11) NOT NULL DEFAULT '1',
+  `CREATE_TS` datetime DEFAULT NULL,
+  `CREATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `UPDATE_TS` datetime DEFAULT NULL,
+  `UPDATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DELETE_TS` datetime DEFAULT NULL,
+  `DELETED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `TYPE_` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `POLICY_GROUP` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `RESOURCE_` varchar(1000) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ACTION_` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `EFFECT` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ROLE_ID` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `FK_RES_POLICY_ROLE` (`ROLE_ID`),
+  CONSTRAINT `FK_RES_POLICY_ROLE` FOREIGN KEY (`ROLE_ID`) REFERENCES `SEC_RESOURCE_ROLE` (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `SEC_RESOURCE_ROLE`
+--
+
+DROP TABLE IF EXISTS `SEC_RESOURCE_ROLE`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SEC_RESOURCE_ROLE` (
+  `ID` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `VERSION` int(11) NOT NULL DEFAULT '1',
+  `CREATE_TS` datetime DEFAULT NULL,
+  `CREATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `UPDATE_TS` datetime DEFAULT NULL,
+  `UPDATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DELETE_TS` datetime DEFAULT NULL,
+  `DELETED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `CODE` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `CHILD_ROLES` longtext COLLATE utf8mb4_unicode_ci,
+  `SYS_TENANT_ID` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DELETE_TS_NN` datetime NOT NULL DEFAULT '1000-01-01 00:00:00',
+  `DESCRIPTION` text COLLATE utf8mb4_unicode_ci,
+  `SCOPES` varchar(1000) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `IDX_RESOURCE_ROLE_UN_C` (`CODE`,`DELETE_TS_NN`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `SEC_ROLE_ASSIGNMENT`
+--
+
+DROP TABLE IF EXISTS `SEC_ROLE_ASSIGNMENT`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SEC_ROLE_ASSIGNMENT` (
+  `ID` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `VERSION` int(11) NOT NULL DEFAULT '1',
+  `CREATE_TS` datetime DEFAULT NULL,
+  `CREATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `UPDATE_TS` datetime DEFAULT NULL,
+  `UPDATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DELETE_TS` datetime DEFAULT NULL,
+  `DELETED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `USERNAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ROLE_CODE` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ROLE_TYPE` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `SEC_ROW_LEVEL_POLICY`
+--
+
+DROP TABLE IF EXISTS `SEC_ROW_LEVEL_POLICY`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SEC_ROW_LEVEL_POLICY` (
+  `ID` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `VERSION` int(11) NOT NULL DEFAULT '1',
+  `CREATE_TS` datetime DEFAULT NULL,
+  `CREATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `UPDATE_TS` datetime DEFAULT NULL,
+  `UPDATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DELETE_TS` datetime DEFAULT NULL,
+  `DELETED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `TYPE_` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ACTION_` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ENTITY_NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `WHERE_CLAUSE` longtext COLLATE utf8mb4_unicode_ci,
+  `JOIN_CLAUSE` longtext COLLATE utf8mb4_unicode_ci,
+  `SCRIPT_` longtext COLLATE utf8mb4_unicode_ci,
+  `ROLE_ID` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `FK_ROW_LEVEL_POLICY_ROLE` (`ROLE_ID`),
+  CONSTRAINT `FK_ROW_LEVEL_POLICY_ROLE` FOREIGN KEY (`ROLE_ID`) REFERENCES `SEC_ROW_LEVEL_ROLE` (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `SEC_ROW_LEVEL_ROLE`
+--
+
+DROP TABLE IF EXISTS `SEC_ROW_LEVEL_ROLE`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SEC_ROW_LEVEL_ROLE` (
+  `ID` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `VERSION` int(11) NOT NULL DEFAULT '1',
+  `CREATE_TS` datetime DEFAULT NULL,
+  `CREATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `UPDATE_TS` datetime DEFAULT NULL,
+  `UPDATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DELETE_TS` datetime DEFAULT NULL,
+  `DELETED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `CODE` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `CHILD_ROLES` longtext COLLATE utf8mb4_unicode_ci,
+  `SYS_TENANT_ID` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DELETE_TS_NN` datetime NOT NULL DEFAULT '1000-01-01 00:00:00',
+  `DESCRIPTION` text COLLATE utf8mb4_unicode_ci,
+  PRIMARY KEY (`ID`),
+  KEY `IDX_ROW_LEVEL_ROLE_UN_C` (`CODE`,`DELETE_TS_NN`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `SEC_USER_SUBSTITUTION`
+--
+
+DROP TABLE IF EXISTS `SEC_USER_SUBSTITUTION`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SEC_USER_SUBSTITUTION` (
+  `ID` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `VERSION` int(11) NOT NULL DEFAULT '1',
+  `CREATE_TS` datetime DEFAULT NULL,
+  `CREATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `UPDATE_TS` datetime DEFAULT NULL,
+  `UPDATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DELETE_TS` datetime DEFAULT NULL,
+  `DELETED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `USERNAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `SUBSTITUTED_USERNAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `START_DATE` datetime DEFAULT NULL,
+  `END_DATE` datetime DEFAULT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `SITE_GEN_LOG`
+--
+
+DROP TABLE IF EXISTS `SITE_GEN_LOG`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SITE_GEN_LOG` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `URL_NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `PAGE_TYPE` int(11) NOT NULL,
+  `LAST_MOD_DATE` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_VERIFIED_DATE` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `STORE`
+--
+
+DROP TABLE IF EXISTS `STORE`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `STORE` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `STORE_NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `STORE_DESC` varchar(455) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `IF_VEGAN_STORE` bit(1) NOT NULL,
+  `STORE_URL` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `LOCATION_COUNTRY_ID` int(11) NOT NULL,
+  `LOCATION_STATE_ID` int(11) DEFAULT NULL,
+  `LOCATION_CITY` int(11) DEFAULT NULL,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `STORE_STATUS` int(11) NOT NULL,
+  `CONTACT_PERSON_EMAIL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CONTACT_PERSON_LINKED_IN` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CONTACT_PERSON_NAME` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CONTACT_PERSON_POSITION` int(11) DEFAULT NULL,
+  `CONTACT_PERSON_TWITTER` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `FOUND_YEAR` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `GENERAL_CONTACT_EMAIL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `STORE_FORMAT` int(11) NOT NULL,
+  `BOUGHT_BY_COMPANY_ID` int(11) DEFAULT NULL,
+  `BOUGHT_YEAR` varchar(4) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `PUBLIC_STOCK_INFO` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `AFFILIATE_PROGRAM_INFO` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `SALE_TO_REGIONS` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `NOTES` varchar(455) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `IF_WOMAN_OWNED` bit(1) DEFAULT NULL,
+  `STORE_AMAZON_URL` varchar(355) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `IF_INCLUDE_WHOLESALE` bit(1) DEFAULT NULL,
+  `PARENT_COMPANY` varchar(75) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `BELONGED_ORG_CAT_ID` int(11) DEFAULT NULL,
+  `PAGE_URL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `PREVIOUS_NAMES` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `IF_CONTACTED` bit(1) DEFAULT NULL,
+  `COMPANY_SOCIAL1` varchar(155) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `COMPANY_SOCIAL2` varchar(155) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `COMPANY_SOCIAL3` varchar(155) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `COMPANY_REVIEW_URL1` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `COMPANY_REVIEW_URL2` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  PRIMARY KEY (`ID`),
+  KEY `IDX_STORE_LOCATION_CITY` (`LOCATION_CITY`),
+  KEY `IDX_STORE_LOCATION_COUNTRY` (`LOCATION_COUNTRY_ID`),
+  KEY `IDX_STORE_LOCATION_STATE` (`LOCATION_STATE_ID`),
+  KEY `IDX_STORE_BOUGHT_BY_COMPANY` (`BOUGHT_BY_COMPANY_ID`),
+  KEY `IDX_STORE_BELONGED_ORG_CAT` (`BELONGED_ORG_CAT_ID`),
+  CONSTRAINT `FK_STORE_ON_BELONGED_ORG_CAT` FOREIGN KEY (`BELONGED_ORG_CAT_ID`) REFERENCES `ORG_CAT` (`ID`),
+  CONSTRAINT `FK_STORE_ON_BOUGHT_BY_COMPANY` FOREIGN KEY (`BOUGHT_BY_COMPANY_ID`) REFERENCES `STORE` (`ID`),
+  CONSTRAINT `FK_STORE_ON_LOCATION_CITY` FOREIGN KEY (`LOCATION_CITY`) REFERENCES `cities` (`id`),
+  CONSTRAINT `FK_STORE_ON_LOCATION_COUNTRY` FOREIGN KEY (`LOCATION_COUNTRY_ID`) REFERENCES `countries` (`id`),
+  CONSTRAINT `FK_STORE_ON_LOCATION_STATE` FOREIGN KEY (`LOCATION_STATE_ID`) REFERENCES `states` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=59 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `STORE_CARRY_BRAND`
+--
+
+DROP TABLE IF EXISTS `STORE_CARRY_BRAND`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `STORE_CARRY_BRAND` (
+  `ID` bigint(20) NOT NULL AUTO_INCREMENT,
+  `STORE_ID` int(11) NOT NULL,
+  `BRAND_ID` bigint(20) NOT NULL,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `IDX_STORE_CARRY_BRAND_BRAND` (`BRAND_ID`),
+  KEY `IDX_STORE_CARRY_BRAND_STORE` (`STORE_ID`),
+  CONSTRAINT `FK_STORE_CARRY_BRAND_ON_BRAND` FOREIGN KEY (`BRAND_ID`) REFERENCES `BRAND` (`ID`),
+  CONSTRAINT `FK_STORE_CARRY_BRAND_ON_STORE` FOREIGN KEY (`STORE_ID`) REFERENCES `STORE` (`ID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `STORE_CARRY_PRODUCT`
+--
+
+DROP TABLE IF EXISTS `STORE_CARRY_PRODUCT`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `STORE_CARRY_PRODUCT` (
+  `ID` bigint(20) NOT NULL AUTO_INCREMENT,
+  `STORE_ID` int(11) NOT NULL,
+  `PRODUCT_ID` bigint(20) NOT NULL,
+  `STORE_SELL_URL_ORDER` int(11) DEFAULT NULL,
+  `VERSION` int(11) NOT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `STORE_SELL_URL` varchar(767) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `STORE_MULITI_URL_AND_SHORT_NAME_ID` int(11) DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_STORE_CARRY_PRODUCT_UNQ` (`STORE_SELL_URL`),
+  UNIQUE KEY `IDX_STORE_CARRY_PRODUCT_UNQ_1` (`STORE_MULITI_URL_AND_SHORT_NAME_ID`,`PRODUCT_ID`),
+  KEY `IDX_STORE_CARRY_PRODUCT_PRODUCT` (`PRODUCT_ID`),
+  KEY `IDX_STORE_CARRY_PRODUCT_STORE` (`STORE_ID`),
+  KEY `IDX_STORE_CARRY_PRODUCT_STORE_MULITI_URL_AND_SHORT_NAME` (`STORE_MULITI_URL_AND_SHORT_NAME_ID`),
+  CONSTRAINT `FK_STORE_CARRY_PRODUCT_ON_PRODUCT` FOREIGN KEY (`PRODUCT_ID`) REFERENCES `PRODUCT` (`ID`),
+  CONSTRAINT `FK_STORE_CARRY_PRODUCT_ON_STORE` FOREIGN KEY (`STORE_ID`) REFERENCES `STORE` (`ID`),
+  CONSTRAINT `FK_STORE_CARRY_PRODUCT_ON_STORE_MULITI_URL_AND_SHORT_NAME` FOREIGN KEY (`STORE_MULITI_URL_AND_SHORT_NAME_ID`) REFERENCES `STORE_MULTI_URL_AND_SHORT_NAME` (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=503 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `STORE_MULTI_URL_AND_SHORT_NAME`
+--
+
+DROP TABLE IF EXISTS `STORE_MULTI_URL_AND_SHORT_NAME`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `STORE_MULTI_URL_AND_SHORT_NAME` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `SHORT_NAME` varchar(155) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `URL_DOMAIN` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `DEFAULT_SORT_ORDER` int(11) DEFAULT NULL,
+  `STORE_ID` int(11) NOT NULL,
+  `VERSION` int(11) NOT NULL,
+  `CREATED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `CREATED_DATE` datetime DEFAULT NULL,
+  `LAST_MODIFIED_BY` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_MODIFIED_DATE` datetime DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_STORE_MULTI_URL_AND_SHORT_NAME_UNQ` (`SHORT_NAME`,`URL_DOMAIN`,`STORE_ID`),
+  KEY `IDX_STORE_MULTI_URL_AND_SHORT_NAME_STORE` (`STORE_ID`),
+  CONSTRAINT `FK_STORE_MULTI_URL_AND_SHORT_NAME_ON_STORE` FOREIGN KEY (`STORE_ID`) REFERENCES `STORE` (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=64 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `SYS_SEQUENCE`
+--
+
+DROP TABLE IF EXISTS `SYS_SEQUENCE`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SYS_SEQUENCE` (
+  `NAME` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `INCREMENT` int(11) DEFAULT '1',
+  `CURR_VALUE` bigint(20) DEFAULT '0',
+  PRIMARY KEY (`NAME`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `TOP_LEVEL_SUBJECT`
+--
+
+DROP TABLE IF EXISTS `TOP_LEVEL_SUBJECT`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `TOP_LEVEL_SUBJECT` (
+  `ID` int(11) NOT NULL,
+  `SUBJECT_NAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `VERSION` int(11) NOT NULL,
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_TOP_LEVEL_SUBJECT_UNQ` (`SUBJECT_NAME`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `UI_FILTER_CONFIGURATION`
+--
+
+DROP TABLE IF EXISTS `UI_FILTER_CONFIGURATION`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `UI_FILTER_CONFIGURATION` (
+  `ID` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `COMPONENT_ID` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `CONFIGURATION_ID` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `USERNAME` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ROOT_CONDITION` longtext COLLATE utf8mb4_unicode_ci,
+  `SYS_TENANT_ID` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `NAME` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DEFAULT_FOR_ALL` bit(1) DEFAULT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `UI_SETTING`
+--
+
+DROP TABLE IF EXISTS `UI_SETTING`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `UI_SETTING` (
+  `ID` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `CREATE_TS` datetime DEFAULT NULL,
+  `CREATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `USERNAME` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `NAME` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `VALUE_` longtext COLLATE utf8mb4_unicode_ci,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `UI_TABLE_PRESENTATION`
+--
+
+DROP TABLE IF EXISTS `UI_TABLE_PRESENTATION`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `UI_TABLE_PRESENTATION` (
+  `ID` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `CREATE_TS` datetime DEFAULT NULL,
+  `CREATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `COMPONENT` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `NAME` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `SETTINGS` varchar(4000) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `USERNAME` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `IS_AUTO_SAVE` bit(1) DEFAULT NULL,
+  `UPDATE_TS` datetime DEFAULT NULL,
+  `UPDATED_BY` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `SYS_TENANT_ID` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `IS_DEFAULT` bit(1) DEFAULT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `USER_`
+--
+
+DROP TABLE IF EXISTS `USER_`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `USER_` (
+  `ID` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `VERSION` int(11) NOT NULL,
+  `USERNAME` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `FIRST_NAME` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `LAST_NAME` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `PASSWORD` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `EMAIL` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ACTIVE` bit(1) DEFAULT NULL,
+  `TIME_ZONE_ID` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `IDX_USER__ON_USERNAME` (`USERNAME`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `persistent_logins`
+--
+
+DROP TABLE IF EXISTS `persistent_logins`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `persistent_logins` (
+  `series` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `username` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `last_used` timestamp NOT NULL,
+  PRIMARY KEY (`series`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2023-08-23 17:30:29

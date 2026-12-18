@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        caption="msg://productTypeEdit.caption"
+        focusComponent="form">
+    <data>
+        <instance id="productTypeDc"
+                  class="com.yuveganjmix.entity.ProductType">
+            <fetchPlan extends="_base">
+                <property name="belongedProductCategory" fetchPlan="_base"/>
+                <property name="products" fetchPlan="_base"/>
+                <property name="relatedInfoUrlProdTypes" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+            <collection id="productsDc" property="products"/>
+            <collection id="relatedInfoUrlProdTypesDc" property="relatedInfoUrlProdTypes"/>
+        </instance>
+        <collection id="productCategoriesDc" class="com.yuveganjmix.entity.ProductCategory">
+            <fetchPlan extends="_base">
+                <property name="relatedInfoUrlProdCats" fetchPlan="_base"/>
+                <property name="productTypes" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="productCategoriesDl">
+                <query>
+                    <![CDATA[select e from ProductCategory e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="windowCommitAndClose" caption="msg:///actions.Ok"
+                icon="EDITOR_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="windowClose"
+                caption="msg:///actions.Close"
+                icon="EDITOR_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout spacing="true" expand="editActions">
+        <form id="form" dataContainer="productTypeDc">
+            <column width="350px">
+                <textField id="productTypeNameField" property="productTypeName"/>
+                <textField id="pageUrlField" property="pageUrl" required="true" editable="false"/>
+                <textField id="descField" property="typeDesc" required="false"/>
+                <entityComboBox id="belongedProductCategoryField" property="belongedProductCategory"
+                                optionsContainer="productCategoriesDc" pageLength="100"/>
+                <comboBox id="prodTypeField" property="prodTypeUse"/>
+                <textField id="sortOrderField" property="sortOrder"/>
+            </column>
+        </form>
+        <groupBox id="productsBox" caption="msg://com.yuveganjmix.entity/ProductType.products">
+            <table id="productsTable" dataContainer="productsDc" width="100%" height="100%">
+                <actions>
+                    <action id="create" type="create"/>
+                    <action id="edit" type="edit"/>
+                    <action id="remove" type="remove"/>
+                </actions>
+                <columns>
+                    <column id="id"/>
+                    <column id="productName"/>
+                    <column id="pageUrl"/>
+                    <column id="belongedProductType"/>
+                    <column id="openFoodFactsUrl"/>
+                    <column id="abillionReviewUrl"/>
+                    <column id="directDescUrl"/>
+                    <column id="directSellUrl"/>
+                    <column id="directSellUrl2"/>
+                    <column id="amazonUrl"/>
+                    <column id="amazonCaUrl"/>
+                    <column id="amazonUkUrl"/>
+                    <column id="amazonAusUrl"/>
+                    <column id="sortOrder"/>
+                    <column id="notes"/>
+                </columns>
+                <buttonsPanel>
+                    <button action="productsTable.create"/>
+                    <button action="productsTable.edit"/>
+                    <button action="productsTable.remove"/>
+                </buttonsPanel>
+            </table>
+        </groupBox>
+        <groupBox id="relatedInfoUrlProdTypesBox"
+                  caption="msg://com.yuveganjmix.entity/ProductType.relatedInfoUrlProdTypes">
+            <table id="relatedInfoUrlProdTypesTable" dataContainer="relatedInfoUrlProdTypesDc" width="100%"
+                   height="100%">
+                <actions>
+                    <action id="create" type="create"/>
+                    <action id="edit" type="edit"/>
+                    <action id="remove" type="remove"/>
+                </actions>
+                <columns>
+                    <column id="id" />
+                    <column id="name"/>
+                    <column id="url"/>
+                    <column id="webSite"/>
+                    <column id="publishDateTime"/>
+                    <column id="notes"/>
+                    <column id="sorOrder"/>
+                    <column id="version"/>
+                    <column id="createdBy"/>
+                    <column id="createdDate"/>
+                    <column id="lastModifiedBy"/>
+                    <column id="lastModifiedDate"/>
+                </columns>
+                <buttonsPanel>
+                    <button action="relatedInfoUrlProdTypesTable.create"/>
+                    <button action="relatedInfoUrlProdTypesTable.edit"/>
+                    <button action="relatedInfoUrlProdTypesTable.remove"/>
+                </buttonsPanel>
+            </table>
+        </groupBox>
+        <hbox id="editActions" spacing="true">
+            <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
+            <button id="closeBtn" action="windowClose"/>
+        </hbox>
+    </layout>
+</window>

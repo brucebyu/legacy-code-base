@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+
+<body>
+<div>
+    <div class="home-container">
+        <header th:replace="fragments :: header('black-color')"></header>
+
+        <main class="home-main">
+            <div class="section-container-new3">
+                <div class="home-max-width5 max-content-container">
+                    <div class="home-text-nav-container home-showcase-container">
+                        <span class="home-text-nav-line">
+                            <span class="hide-the-home"><a href="/index.html" th:href="@{|${rootPath}/index|}">Home</a> /</span>
+                            <h1 class="home-text-nav-line-h1">Disclaimer</h1>
+                        </span>
+                    </div>
+
+                    <div class="home-max-width max-content-container-post">
+                        <b>Last Updated Date: July 12, 2025</b>
+                    <div  class="home-text54-post">
+                        <h3>
+                            <span>Website Disclaimer</span>
+                        </h3>
+                        <span>
+                            All the information on this website (yuveganlife.com) - is published in good faith and for general information purpose only.
+                            Yuveganlife.com does not make any warranties about the completeness, reliability and accuracy of this information.
+                            Any action you take upon the information you find on this website, is strictly at your own risk.
+                            Yuveganlife.com will not be liable for any losses and/or damages in connection with the use of our website.
+                        </span>
+
+                        <h3>
+                            <span>External Links Disclaimer</span>
+                        </h3>
+                        <span>
+                            This website (yuveganlife.com) contains links to external websites.
+                            While we strive to provide only quality links to useful and ethical websites, we have no control over the content and nature of these sites.
+                            These links to other websites do not imply a recommendation for all the content found on these sites.
+                        </span>
+
+                        <h3>
+                            <span>Professional Disclaimer</span>
+                        </h3>
+                        <span>
+                            This website (yuveganlife.com) provides products, health, fitness, and nutritional information and is provided for general informational and educational purposes only.
+                            The information is not a substitute for professional, medical advice or treatment, nor is it necessarily accurate.
+                            The use of any information on this website is solely at your own risk.
+                            Yuveganlife.com assumes no responsibility for any errors or omissions in the contents on the website.
+                        </span>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+</body>
+</html>

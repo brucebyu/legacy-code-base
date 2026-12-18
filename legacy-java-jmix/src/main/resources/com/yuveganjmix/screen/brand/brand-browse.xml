@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://brandBrowse.caption"
+        focusComponent="brandsTable">
+    <data readOnly="true">
+        <collection id="brandsDc"
+                    class="com.yuveganjmix.entity.Brand">
+            <fetchPlan extends="_base">
+                <property name="belongedCompany" fetchPlan="_base"/>
+                <property name="productFeatures" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="brandsDl">
+                <query>
+                    <![CDATA[select e from Brand e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="lookupSelectAction"
+                caption="msg:///actions.Select"
+                icon="LOOKUP_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="lookupCancelAction"
+                caption="msg:///actions.Cancel"
+                icon="LOOKUP_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="brandsTable" spacing="true">
+        <filter id="filter"
+                dataLoader="brandsDl">
+            <properties include=".*"/>
+        </filter>
+        <groupTable id="brandsTable"
+                    width="100%"
+                    dataContainer="brandsDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="id"/>
+                <column id="brandName"/>
+                <column id="pageUrl"/>
+                <column id="belongedCompany"/>
+                <column id="sortOrder"/>
+                <column id="ifVeganBrand"/>
+                <column id="ifAffliateProgram" caption="msg://ifAffliateProgram.caption"/>
+                <column id="affliateProgramUrl" caption="msg://affliateProgramUrl.caption"/>
+                <column id="amazonProgramUrl" caption="msg://amazonProgramUrl.caption"/>
+                <column id="amazonCaProgramUrl"/>
+                <column id="amazonUkProgramUrl"/>
+                <column id="amazonAuProgramUrl"/>
+                <column id="couponCode"/>
+                <column id="brandStartYear"/>
+                <column id="directSellUrl"/>
+                <column id="brandDesc"/>
+                <column id="abillionReviewUrl"/>
+                <column id="openFoodFactsUrl" caption="msg://openFoodFactsUrl.caption"/>
+                <column id="directSellToRegions"/>
+                <column id="productFeatures"/>
+            </columns>
+            <simplePagination itemsPerPageDefaultValue="300"/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <button id="createBtn" action="brandsTable.create"/>
+                <button id="editBtn" action="brandsTable.edit"/>
+                <button id="removeBtn" action="brandsTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+</window>

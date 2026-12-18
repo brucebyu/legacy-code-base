@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+<body>
+<th:block  th:fragment="content">
+    <div class="section-container-post">
+        <div class="home-max-width max-content-container-post">
+            <span class="home-text51"></span>
+
+            <span class="home-text54-post">
+                After enduring fluctuating temperatures ranging from extreme cold to heat throughout the winter and into the spring (for example,
+                <a href="https://vancouver.citynews.ca/2024/01/12/bc-temperature-records-cold/" rel="noopener" target="_blank">it was reported</a>
+                that the morning lows in metro Vancouver on January 12, 2024 were between -11°C and -16°C; and
+                <a href="https://www.mapleridgenews.com/news/bc-cities-break-hot-weather-records-including-3-from-124-years-ago-7330670" rel="noopener" target="_blank">it was reported</a>
+                that "B.C. cities break hot weather records" on March 17th, 2024),
+                cherry trees in Metro Vancouver began blooming in March this year as spring arrived.
+                <br/><br/>
+                Here are some highlights of the spring updates on the yuveganlife.com website:
+                <br/><br/>
+                <ul class="home-text55">
+                    <li>835 companies and organizations (<a th:href="@{|${rootPath}/resource-cats/vegan-organizations|}">676 of which are vegan</a>)</li>
+                    <li>81 stores (<a th:href="@{|${rootPath}/resources/vegan-stores|}">49 of which are vegan</a>)</li>
+                    <li>730 vegan products from 370 distinct brands</li>
+                    <li><a th:href="@{|${rootPath}/resources/vegan-recipes|}">260+ high-quality vegan recipe sites and blogs</a></li>
+                    <li>New feature added: <a th:href="@{|${rootPath}/search|}">Full-text search for the 2600+ web pages  on the website</a></li>
+                    <li>And more!</li>
+                </ul>
+            </span>
+        </div>
+    </div>
+
+
+</th:block>
+
+</body>
+</html>

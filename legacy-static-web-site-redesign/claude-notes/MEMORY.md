@@ -1,0 +1,34 @@
+- [Design work order](design-work-order.md) — grill, then REQUIREMENTS.md, then DESIGN.md, then build; one output folder per design skill
+- [YuVeganLife redesign requirements](yuveganlife-redesign-requirements.md) — info site first, opens without server, left menus, future nutrition on food type pages
+- [Hero wording](yuveganlife-hero-wording.md) — keep owner's headline and intro wording (big 84px headline is wanted); offer copy ideas as options, don't apply
+- [Top-page mockups](yuveganlife-top-page-mockups.md) — owner chose Open air for top pages and articles (Mock frontend-design); keep it
+- [Top pages opening](yuveganlife-top-pages-opening.md) — separate no-upscale/fresh-start brief, superseded by owner keeping Open air
+- [Hero direction](yuveganlife-hero-direction.md) — owner finds strip+band home flat, likes AllTrails-style big photo with text and search; summit photo only 1653px
+- [Scope of small tweaks](yuveganlife-scope-of-tweaks.md) — unnamed spacing tweak usually means the page in view; ask before changing a shared rule
+- [Photo height](yuveganlife-photo-height.md) — keep hero photos tall even if slightly stretched; 440px was "too short"
+- [Name spelling](yuveganlife-name-spelling.md) — "Yuveganlife" in text, lowercase only in the logo, never YuVeganLife; Yu = you
+- [Photo credits](yuveganlife-photo-credits.md) — what + place, city, BC, Canada; no year; no full stop at the end; own photos uncredited by name
+- [Article opening taste](yuveganlife-article-opening-taste.md) — card rejected; don't darken photos by default (only per photo, ask); wants calm like New Yorker/Emergence; since 2026-12-12 photo always above title on all articles, slow loading fade, never crop photos; dislikes photo on the right
+- [Cover header](yuveganlife-cover-header.md) — photo under a clear header on home + top pages; header words white as on live site, Services grey #9095A7 like live; tree logo over hero photos = header ink, white (Services grey), since 2026-12-12 (was green); Aubergine tree + name (like menu words) on every light header bar; hover rust #914332 on top pages and articles (owner kept it)
+- [About hero](yuveganlife-about-hero.md) — geese sky hero, text right and low; goslings = square side photo below email; goslings hero tried and rolled back; only Resources has a white layer (10%)
+- [Category case](yuveganlife-category-case.md) — category names in sentence case ("Supplements and vitamins"), Services groups included
+- [Desktop first](yuveganlife-desktop-first.md) — desktop photos and wording now, no mobile fixes; discuss first, edit after a yes; motto only in footer on home
+- [No text shadows](yuveganlife-no-text-shadows.md) — shadow on hero titles/header words tried and removed; keep plain; treatments must be consistent across all top pages
+- [Directory dropdown](yuveganlife-directory-dropdown.md) — keep original (counts, 230px, rounded); no-counts/narrow/slim square tried and rolled back; "original" = before the whole run of tweaks
+- [Live data in production](yuveganlife-live-data.md) — no data-age notes ("2023–2024 records"); footer row = one line on the left (copyright + photo line)
+- [Hover colors](yuveganlife-hover-colors.md) — one site-wide hover since 2026-12-14: --hover rust everywhere, footer Pollen, home dark cities band unchanged; never per-page hover rules
+- [Article title lines](yuveganlife-article-title-lines.md) — longest line first, then shorter (hand-set breaks); 38px on desktop; three lines at most
+- [City pages](yuveganlife-city-pages.md) — group by type then names, live site wording, Animals then Veganism first; keep live data when redesigning; no repeated lists
+- [Step by step](yuveganlife-step-by-step.md) — no unasked mock-ups; discuss one step, update the real pages after a yes, then the next
+- [Resources pages](yuveganlife-resources-pages.md) — aigc-tools.html is the model for link pages; entity pages separate; design/CSS only, ignore newer live content; no path line above title; links as live-site wrapping boxes, not columns
+- [Detail page header](yuveganlife-detail-page-header.md) — hero photos only on top-level pages; category, type, service pages open like canada.html (no photo); never group by kind ("Places to eat", "Stays")
+- [Google links](yuveganlife-google-links.md) — "Reviews and map on Google" only where prod has a Google link; never generate links
+- [Pages are samples](yuveganlife-pages-are-samples.md) — owner updates own templates from a few pages here to generate prod; no mass copying or data checks
+- [No category pages](yuveganlife-no-category-pages.md) — dropped; link to anchors on the top pages (food.html#snacks), category names plain, keep "+2 more" buttons, redirects in TODO.md
+- [Refactor updates DESIGN.md](yuveganlife-refactor-updates-design-md.md) — CSS refactor steps update DESIGN.md (tokens, header…) in the same step when it touches what it describes
+- [Test page set](yuveganlife-test-page-set.md) — refactor checks: one page per template (artisan-grains company + product, a service, resource, article, Canada, BC, Vancouver, all top pages), desktop only; never all 942 pages
+- [Test only named pages](yuveganlife-test-only-named-pages.md) — CSS checks only on pages the owner names; owner will delete the rest
+- [Refactor 2026-12-15](yuveganlife-refactor-2026-12-15.md) — full CSS/HTML/JS clean-up done; backup folder kept; category pages left alone
+- [Architecture plan](yuveganlife-architecture-plan.md) — 2026-12-15: D1, static daily build, zh subdomain, no Pagefind, PWA favourites; see "architeture design discussion.html"; record only when asked
+- [Product tables](yuveganlife-product-tables.md) — prod columns and order on product type pages, never invented columns; same table even for one product
+- [Clean up copy](yuveganlife-cleanup-copy.md) — 2026-12-15 second clean-up in "... - Clean up" copy; jumps 24px under header, World 32px, ?type=/?show= removed; hero settings via --oa-foot/--oa-align/modifiers

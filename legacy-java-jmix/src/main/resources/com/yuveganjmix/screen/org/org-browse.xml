@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://orgBrowse.caption"
+        focusComponent="orgsTable">
+    <data readOnly="true">
+        <collection id="orgsDc"
+                    class="com.yuveganjmix.entity.Org">
+            <fetchPlan extends="_base">
+                <property name="locationCountry" fetchPlan="_base"/>
+                <property name="locationState" fetchPlan="_base"/>
+                <property name="locationCity" fetchPlan="_base"/>
+                <property name="belongedOrgCat" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="orgsDl">
+                <query>
+                    <![CDATA[select e from Org e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="lookupSelectAction"
+                caption="msg:///actions.Select"
+                icon="LOOKUP_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="lookupCancelAction"
+                caption="msg:///actions.Cancel"
+                icon="LOOKUP_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="orgsTable" spacing="true">
+        <filter id="filter"
+                dataLoader="orgsDl">
+            <properties include=".*"/>
+        </filter>
+        <groupTable id="orgsTable"
+                    width="100%"
+                    dataContainer="orgsDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="id"/>
+                <column id="name"/>
+                <column id="orgUrl"/>
+                <column id="sortOrder"/>
+                <column id="orgDesc"/>
+                <column id="notes"/>
+                <column id="locationCountry"/>
+                <column id="locationState"/>
+                <column id="locationCity"/>
+                <column id="ifVeganOrg"/>
+                <column id="startYear"/>
+                <column id="generalContactEmail"/>
+                <column id="contactPersonName"/>
+                <column id="contactPersonPosition"/>
+                <column id="contactPersonLinkedIn"/>
+                <column id="orgStatus"/>
+                <column id="affiliateProgramUrl"/>
+                <column id="ifWomanOwned"/>
+                <column id="orgUrl2"/>
+                <column id="parentCompany"/>
+                <column id="boughtYear"/>
+                <column id="boughtByCompany"/>
+                <column id="belongedOrgCat"/>
+                <column id="serviceToRegions"/>
+                <column id="publicStockInfo"/>
+            </columns>
+            <simplePagination itemsPerPageDefaultValue="500" itemsPerPageVisible="true"/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <button id="createBtn" action="orgsTable.create"/>
+                <button id="editBtn" action="orgsTable.edit"/>
+                <button id="removeBtn" action="orgsTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+</window>

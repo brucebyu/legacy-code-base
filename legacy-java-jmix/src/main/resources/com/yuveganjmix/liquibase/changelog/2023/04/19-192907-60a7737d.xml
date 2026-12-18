@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="yuvgenlife-jmix-app">
+        <addColumn tableName="BRAND">
+            <column name="AFFLIATE_PROGRAM_URL" type="VARCHAR(255)"/>
+            <column name="AMAZON_PROGRAM_URL" type="VARCHAR(255)"/>
+            <column name="COUPON_CODE" type="VARCHAR(100)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="2" author="yuvgenlife-jmix-app">
+        <addColumn tableName="COMPANY">
+            <column name="BOUGHT_BY_COMPANY_ID" type="BIGINT"/>
+            <column name="BOUGHT_BY_YEAR" type="VARCHAR(4)"/>
+            <column name="COMPANY_DESC" type="VARCHAR(455)"/>
+            <column name="CONTACT_PERSON_EMAIL" type="VARCHAR(255)"/>
+            <column name="CONTACT_PERSON_NAME" type="VARCHAR(255)"/>
+            <column name="CONTACT_PERSON_POSITION" type="INT"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="3" author="yuvgenlife-jmix-app">
+        <addColumn tableName="BRAND">
+            <column name="IF_AFFLIATE_PROGRAM" type="BOOLEAN"/>
+        </addColumn>
+
+        <addNotNullConstraint columnDataType="BOOLEAN" columnName="IF_AFFLIATE_PROGRAM" defaultNullValue="false"
+                              tableName="BRAND"/>
+    </changeSet>
+    <changeSet id="4" author="yuvgenlife-jmix-app">
+        <addColumn tableName="COMPANY">
+            <column name="IF_WOMAN_OWNED" type="BOOLEAN"/>
+        </addColumn>
+
+        <addNotNullConstraint columnDataType="BOOLEAN" columnName="IF_WOMAN_OWNED" defaultNullValue="false"
+                              tableName="COMPANY"/>
+    </changeSet>
+    <changeSet id="5" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_COMPANY_BOUGHT_BY_COMPANY" tableName="COMPANY">
+            <column name="BOUGHT_BY_COMPANY_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="BOUGHT_BY_COMPANY_ID" baseTableName="COMPANY"
+                                 constraintName="FK_COMPANY_ON_BOUGHT_BY_COMPANY" referencedColumnNames="ID"
+                                 referencedTableName="COMPANY"/>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="yuvgenlife-jmix-app">
+        <createTable tableName="RELATED_INFO_URL">
+            <column autoIncrement="true" name="ID" startWith="1" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_RELATED_INFO_URL"/>
+            </column>
+            <column name="DTYPE" type="VARCHAR(100)"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="DATETIME"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="DATETIME"/>
+            <column name="NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="URL" type="VARCHAR(355)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="WEB_SITE" type="VARCHAR(75)"/>
+            <column name="PUBLISH_DATE_TIME" type="DATETIME"/>
+            <column name="NOTES" type="VARCHAR(355)"/>
+            <column name="SOR_ORDER" type="INT"/>
+            <column name="BELONGED_PRODUCT_TYPE_ID" type="INT"/>
+            <column name="BELONGED_PROD_CATE_ID" type="INT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_RELATED_INFO_URL_BELONGED_PRODUCT_TYPE" tableName="RELATED_INFO_URL">
+            <column name="BELONGED_PRODUCT_TYPE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="BELONGED_PRODUCT_TYPE_ID" baseTableName="RELATED_INFO_URL"
+                                 constraintName="FK_RELATED_INFO_URL_ON_BELONGED_PRODUCT_TYPE"
+                                 referencedColumnNames="ID" referencedTableName="PRODUCT_TYPE"/>
+    </changeSet>
+    <changeSet id="3" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_RELATED_INFO_URL_BELONGED_PROD_CATE" tableName="RELATED_INFO_URL">
+            <column name="BELONGED_PROD_CATE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="BELONGED_PROD_CATE_ID" baseTableName="RELATED_INFO_URL"
+                                 constraintName="FK_RELATED_INFO_URL_ON_BELONGED_PROD_CATE" referencedColumnNames="ID"
+                                 referencedTableName="PRODUCT_CATEGORY"/>
+    </changeSet>
+</databaseChangeLog>

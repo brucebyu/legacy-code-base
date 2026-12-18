@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+
+<body>
+<div>
+    <div class="home-container">
+        <header th:replace="fragments :: header(headerClass='white-color')"></header>
+
+        <main class="home-main">
+
+            <div class="world-hero section-container-new">
+                <div class="home-max-width max-content-container-new">
+                    <div class="home-heading-container-new-left ">
+                        <h1 class="home-text1-white Heading1-new">
+                            <span>Vegan World</span>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+
+<!--            <div class="section-container-image-top">-->
+<!--                <picture>-->
+<!--                    <source media="(max-width: 767px)" th:srcset="@{/images/world-mobile.webp}" />-->
+<!--                    <source media="(min-width: 768px)" th:srcset="@{/images/world.webp}" />-->
+<!--                    <img th:src="@{/images/world.webp}" alt="Vegan World image" data-pagefind-meta="image[src], image_alt[alt]"/>-->
+<!--                </picture>-->
+<!--                <div class="color-white overlay-text1  Heading1-new" data-pagefind-weight="9">Vegan World</div>-->
+<!--            </div>-->
+
+            <div class="section-container white-bkg-directory" id="cat">
+                <div class="home-max-width5 max-content-container">
+                    <span class="home-text51"></span>
+                    <h1 class="home-text52-new Heading2 hide-the-home">
+                        <span>Vegan Products and Services around World</span>
+                    </h1>
+
+                    <div class="home-text54-new home-showcase-container">
+
+                        <div class="home-tab-selector-header-new">
+                            <span th:each="item: ${countriesCol1}" class="home-text19 tab-selector-btn" >
+                                <a th:href="${rootPath+worldCatPath +item.getNameUrl()}">
+                                    <span th:text="${item.emoji + ' ' + item.name}">mock item col1</span>
+                                </a>
+                            </span>
+                        </div>
+
+                        <div class="home-tab-selector-header-new" >
+                            <span th:each="item: ${countriesCol3}" class="home-text19 tab-selector-btn" >
+                                <a th:href="${rootPath+worldCatPath + item.getNameUrl()}">
+                                    <span th:text="${item.emoji + ' ' + item.name}">mock item col3</span>
+                                </a>
+                            </span>
+                        </div>
+
+                        <div class="home-tab-selector-header-new" >
+                            <span th:each="item: ${countriesCol2}" class="home-text19 tab-selector-btn" >
+                                <a th:href="${rootPath+worldCatPath +item.getNameUrl()}">
+                                    <span th:text="${item.emoji + ' ' + item.name}">mock item col2</span>
+                                </a>
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+<div data-filter-tag-1="World" data-pagefind-filter="tag[data-filter-tag-1]"></div>
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+</body>
+</html>

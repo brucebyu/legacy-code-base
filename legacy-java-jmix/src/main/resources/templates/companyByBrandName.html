@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+
+<body>
+<div>
+    <div class="home-container">
+        <header th:replace="fragments :: header('black-color')"></header>
+
+        <main class="home-main">
+            <div class="section-container-new3">
+                <div class="home-max-width5 max-content-container">
+                    <div class="home-text-nav-container home-showcase-container">
+                        <span class="home-text-nav-line" data-pagefind-ignore>
+                            <span class="hide-the-home"><a href="/index.html" th:href="@{|${rootPath}/index|}">Home</a> /</span>
+                            <span th:text="${companyDto.belongedOrgCat}">mock company type</span>
+                        </span>
+                    </div>
+
+                    <div class="home-text54-new  home-showcase-container green-link">
+                        <div>
+                            <h1  class="home-text54-org"  th:text="${companyDto.companyName}"  data-pagefind-weight="9">company name</h1>
+
+                            <th:block th:if="${not #strings.isEmpty(companyDto.desc)}" >
+                                <span th:text="${companyDto.desc}">desc mock</span>
+                                <br/><br/>
+                            </th:block>
+
+                            <th:block th:if="${not #strings.isEmpty(companyDto.previousNames)}" >
+                                Previous Name: <span th:text="${companyDto.previousNames}">pre name mock</span>
+                                <br/>
+                            </th:block>
+
+                            Website:
+                            <th:block th:if="${not #strings.isEmpty(companyDto.displayUrl())}">
+                                <a th:href="${companyDto.url}" rel="noopener nofollow" target="_blank"><span  th:text="${companyDto.displayUrl()}" class="" >company url</span></a>
+                            </th:block>
+                            <th:block th:unless="${not #strings.isEmpty(companyDto.displayUrl())}">
+                                <span class="" >n/a</span>
+                            </th:block>
+                            <br/>
+
+                            <th:block th:if="${companyDto.ifEvent}">
+                                Location:
+                            </th:block>
+                            <th:block th:unless="${companyDto.ifEvent}">
+                                Headquarters:
+                            </th:block>
+                            <th:block th:if="${not #strings.isEmpty(companyDto.city)}">
+                                <a th:href="${rootPath + worldCatPath + companyDto.countryUrl + '/' + companyDto.stateUrl + '/' + companyDto.cityUrl}">
+                                    <span th:text="${companyDto.city}">city</span>
+                                </a><span>, </span>
+                            </th:block>
+
+                            <th:block th:if="${not #strings.isEmpty(companyDto.state)}">
+                                <a th:href="${rootPath + worldCatPath + companyDto.countryUrl + '/' + companyDto.stateUrl}">
+                                    <span th:text="${companyDto.state}">state</span>
+                                </a><span>, </span>
+                            </th:block>
+
+                            <th:block th:if="${not #strings.isEmpty(companyDto.country)}">
+                                <a th:href="${rootPath + worldCatPath + companyDto.countryUrl}">
+                                    <span th:text="${companyDto.country}">country</span>
+                                </a>
+                            </th:block>
+                            <br/>
+
+                            Founded Year: <span th:text="${companyDto.startYear}">mock</span>
+
+                            <th:block th:if="${not #strings.isEmpty(companyDto.veganYear)}">
+                                <br/>
+                                Fully vegan year: <span th:text="${companyDto.veganYear}">mock Vegan year</span>
+                            </th:block>
+
+                            <th:block th:if="${not #strings.isEmpty(companyDto.veganEndYear)}">
+                                <br/>
+                                Vegan End year: <span th:text="${companyDto.veganEndYear}">mock Vegan end year</span>
+                            </th:block>
+
+                            <th:block th:if="${not #strings.isEmpty(companyDto.closedYear)}">
+                                <br/>
+                                Closed year: <span class="red-link" th:text="${companyDto.closedYear}">mock closed year</span>
+                            </th:block>
+                            <th:block th:unless="${not #strings.isEmpty(companyDto.closedYear)}">
+                                <th:block th:if="${#strings.equalsIgnoreCase(companyDto.status, 'active')}">
+                                    <br/>
+                                    Status: <span th:text="${companyDto.status}">mock active year</span>
+                                </th:block>
+                                <th:block th:unless="${#strings.equalsIgnoreCase(companyDto.status, 'active')}">
+                                    <th:block th:if="${not #strings.equalsIgnoreCase(companyDto.status, 'DONOT_SHOWN')}">
+                                        <br/>
+                                        Status: <span class="red-link"  th:text="${companyDto.status}">mock inactive year</span>
+                                    </th:block>
+                                </th:block>
+                            </th:block>
+
+                            <th:block th:if="${not #strings.isEmpty(companyDto.jobListUrl) and #strings.isEmpty(companyDto.closedYear)}">
+                                <br/>
+                                Career Info: <a th:href="${companyDto.jobListUrl}" rel="noopener nofollow" target="_blank"><span>Join the team</span></a>
+                            </th:block>
+
+                            <th:block th:if="${not #strings.isEmpty(companyDto.storeFormat)}">
+                                <br/>
+                                Store format: <span th:text="${companyDto.storeFormat}">mock</span>
+                            </th:block>
+
+                            <th:block th:if="${not #strings.isEmpty(companyDto.boughtByYear)}">
+                                <br/>
+                                Acquired by
+                                <th:block th:if="${not #strings.isEmpty(companyDto.boughtByCompany)}">
+                                    <a th:href="${rootPath + companyDto.boughtByCompanyUrl}"><span th:text="${companyDto.boughtByCompany}">mock</span></a>
+                                </th:block>
+                                <th:block th:if="${not #strings.isEmpty(companyDto.parentCompany)}">
+                                    <span th:if="${not #strings.isEmpty(companyDto.parentCompany)}"  th:text="${companyDto.parentCompany}">mock</span>
+                                </th:block>
+
+                                in <span th:text="${companyDto.boughtByYear}">mock</span>
+                            </th:block>
+
+                            <th:block th:if="${companyDto.ifEvent}">
+                                <th:block th:unless="${not #strings.isEmpty(companyDto.boughtByYear)}">
+                                    <th:block th:if="${not #strings.isEmpty(companyDto.boughtByCompany)}">
+                                        <br/>
+                                        Organized by:
+                                        <a th:href="${rootPath + companyDto.boughtByCompanyUrl}"><span th:text="${companyDto.boughtByCompany}">mock</span></a>
+                                    </th:block>
+
+                                    <th:block th:if="${not #strings.isEmpty(companyDto.parentCompany)}">
+                                        <br/>
+                                        Organized by:
+                                        <th:block th:if="${not #strings.isEmpty(companyDto.parentCompanyUrl)}">
+                                            <a th:href="${companyDto.parentCompanyUrl}">
+                                                <span  th:text="${companyDto.parentCompany}">mock</span>
+                                            </a>
+                                        </th:block>
+                                        <th:block th:unless="${not #strings.isEmpty(companyDto.parentCompanyUrl)}">
+                                            <span  th:text="${companyDto.parentCompany}">mock</span>
+                                        </th:block>
+                                    </th:block>
+
+                                </th:block>
+
+                                <th:block th:if="${not #strings.isEmpty(companyDto.publicStockInfo)}">
+                                    <br/><br/>
+                                    Event Date: <span th:text="${companyDto.publicStockInfo}">mock</span>
+                                </th:block>
+
+                                <th:block th:if="${not #strings.isEmpty(companyDto.saleToRegions)}">
+                                    <br/>
+                                    Event During: <span th:text="${companyDto.saleToRegions}">mock</span>
+                                </th:block>
+
+                                <th:block th:if="${not #strings.isEmpty(companyDto.extra1)}">
+                                    <br/>
+                                    Event Fee: <span th:text="${companyDto.extra1}">mock</span>
+                                </th:block>
+
+                                <th:block th:if="${not #strings.isEmpty(companyDto.contactPersonTwitter)}">
+                                    <br/>
+                                    Event Format: <span th:text="${companyDto.contactPersonTwitter}">mock</span>
+                                </th:block>
+                            </th:block>
+                            <th:block th:unless="${companyDto.ifEvent}">
+                                <th:block th:unless="${not #strings.isEmpty(companyDto.boughtByYear)}">
+                                    <th:block th:if="${not #strings.isEmpty(companyDto.boughtByCompany)}">
+                                        <br/>
+                                        Parent company:
+                                        <a th:href="${rootPath + companyDto.boughtByCompanyUrl}"><span th:text="${companyDto.boughtByCompany}">mock</span></a>
+                                    </th:block>
+
+                                    <th:block th:if="${not #strings.isEmpty(companyDto.parentCompany)}">
+                                        <br/>
+                                        Parent company:
+                                        <th:block th:if="${not #strings.isEmpty(companyDto.parentCompanyUrl)}">
+                                            <a th:href="${companyDto.parentCompanyUrl}"  rel="noopener nofollow" target="_blank">
+                                                <span  th:text="${companyDto.parentCompany}">mock</span>
+                                            </a>
+                                        </th:block>
+                                        <th:block th:unless="${not #strings.isEmpty(companyDto.parentCompanyUrl)}">
+                                            <span  th:text="${companyDto.parentCompany}">mock</span>
+                                        </th:block>
+                                    </th:block>
+
+                                </th:block>
+
+                                <th:block th:if="${not #strings.isEmpty(companyDto.publicStockInfo)}">
+                                    <br/>
+                                    Stock Info: <span th:text="${companyDto.publicStockInfo}">mock</span>
+                                </th:block>
+                            </th:block>
+
+                            <th:block th:if="${companyDto.checkIfHasReview()}">
+                                <br/>
+                                Reviews:
+                                <th:block th:if="${not #strings.isEmpty(companyDto.companyReviewUrl1)}">
+                                    <a th:href="${companyDto.companyReviewUrl1}"  rel="noopener nofollow" target="_blank"><span class="home-link-space" th:text="${companyDto.displayUrlGeneral(companyDto.companyReviewUrl1)}">review1 mock</span></a>
+                                </th:block>
+
+                                <th:block th:if="${not #strings.isEmpty(companyDto.companyReviewUrl2)}">
+                                    <a th:href="${companyDto.companyReviewUrl2}"  rel="noopener nofollow" target="_blank"><span th:text="${companyDto.displayUrlGeneral(companyDto.companyReviewUrl2)}">review2 mock</span></a>
+                                </th:block>
+                            </th:block>
+
+                            <div th:if="${companyDto.checkIfHasSocial()}" class="social-icon-line">
+                                Connect:
+                                <span class="social-icon-space" th:if="${not #strings.isEmpty(companyDto.companySocial1)}">
+                                    <a th:href="${companyDto.companySocial1}"  rel="noopener nofollow" target="_blank">
+                                        <img alt="sm icon" height="22" width="22" th:src="@{|/images/icon1-${companyDto.getSocialDomain(companyDto.companySocial1)}.svg|}" />
+                                    </a>
+                                </span>
+
+                                <span class="social-icon-space" th:if="${not #strings.isEmpty(companyDto.companySocial2)}">
+                                    <a th:href="${companyDto.companySocial2}"  rel="noopener nofollow" target="_blank">
+                                        <img alt="sm icon" height="22" width="22" th:src="@{|/images/icon1-${companyDto.getSocialDomain(companyDto.companySocial2)}.svg|}" />
+                                    </a>
+                                </span>
+
+                                <span class="social-icon-space" th:if="${not #strings.isEmpty(companyDto.companySocial3)}">
+                                    <a th:href="${companyDto.companySocial3}"  rel="noopener nofollow" target="_blank">
+                                        <img alt="sm icon" height="22" width="22" th:src="@{|/images/icon1-${companyDto.getSocialDomain(companyDto.companySocial3)}.svg|}" />
+                                    </a>
+                                </span>
+                            </div>
+
+                            <th:block th:if="${companyDto.featureAreaList.size}> 0">
+
+                                <h2 class="home-text54-brand" >Highlights:</h2>
+                                <ul class="home-ul-product">
+                                    <li th:each="data: ${companyDto.featureAreaList}">
+                                        <span th:text="${data.name}">item</span>
+                                        <th:block th:if="${not #strings.isEmpty(data.value1)}">
+                                            <a th:href="${data.value1}"  rel="noopener nofollow" target="_blank"><img class="info-icon-img" alt="info" height="16" width="16" th:src="@{/images/icon-info.svg}"  /></a>
+                                        </th:block>
+
+                                        <th:block th:if="${not #strings.isEmpty(data.value2)}">
+                                            <span> - </span>
+                                            <th:block th:if="${not #strings.isEmpty(data.value3)}">
+                                                <span class="info-icon-text">
+                                                    <span th:text="${data.value2}" >item</span>
+                                                    <a th:href="${data.value3}" rel="noopener nofollow" target="_blank"><img class="info-icon-img" alt="info" height="16" width="16" th:src="@{/images/icon-info.svg}"  /></a>
+                                                </span>
+                                            </th:block>
+                                            <th:block th:unless="${not #strings.isEmpty(data.value3)}">
+                                                <span th:text="${data.value2}">item</span>&nbsp;
+                                            </th:block>
+                                        </th:block>
+
+                                        <th:block th:unless="${not #strings.isEmpty(data.value2)}">
+                                            <th:block th:if="${not #strings.isEmpty(data.value3)}">
+                                                <span> - </span>
+                                                <span class="info-icon-text">
+                                                    <span>Details</span>
+                                                    <a th:href="${data.value3}" rel="noopener nofollow" target="_blank"><img class="info-icon-img" alt="info" height="16" width="16" th:src="@{/images/icon-info.svg}"  /></a>
+                                                </span>
+                                            </th:block>
+                                        </th:block>
+                                    </li>
+                                </ul>
+                            </th:block>
+
+                            <th:block th:if="${companyDto.serviceAreaList.size}> 0">
+                                <th:block th:if="${companyDto.ifVeganCompany}">
+                                    <h2 class="home-text54-brand" >Specialties:</h2>
+                                </th:block>
+                                <th:block th:unless="${companyDto.ifVeganCompany}">
+                                    <h2 class="home-text54-brand" >Specialties include:</h2>
+                                </th:block>
+                                <ul class="home-ul-product">
+                                    <li th:each="data: ${companyDto.serviceAreaList}">
+                                        <a th:href="${rootPath + serviceTypePath + data.value1}" ><span th:text="${data.name}">item</span></a>
+                                        <th:block th:if="${not #strings.isEmpty(data.value2)}">
+                                            <span> - </span>
+                                            <th:block th:if="${not #strings.isEmpty(data.value3)}">
+                                                <span class="info-icon-text">
+                                                    <span th:text="${data.value2}" >item</span>
+                                                    <a th:href="${data.value3}" rel="noopener nofollow" target="_blank"><img class="info-icon-img" alt="info" height="16" width="16" th:src="@{/images/icon-info.svg}"  /></a>
+                                                </span>
+                                            </th:block>
+                                            <th:block th:unless="${not #strings.isEmpty(data.value3)}">
+                                                <span th:text="${data.value2}">item</span>&nbsp;
+                                            </th:block>
+
+                                        </th:block>
+                                        <th:block th:unless="${not #strings.isEmpty(data.value2)}">
+                                            <th:block th:if="${not #strings.isEmpty(data.value3)}">
+                                                <span> - </span>
+                                                <span class="info-icon-text">
+                                                    <span>Details</span>
+                                                    <a th:href="${data.value3}" rel="noopener nofollow" target="_blank"><img class="info-icon-img" alt="info" height="16" width="16" th:src="@{/images/icon-info.svg}"  /></a>
+                                                </span>
+                                            </th:block>
+                                        </th:block>
+
+                                    </li>
+                                </ul>
+                            </th:block>
+
+
+                            <div th:each="data: ${companyDto.brands}">
+                                <h2 class="home-text54-brand"  th:text="'Brand: ' + ${data.key}">Brand: mock</h2>
+                                 Major vegan products:
+                                <ul class="home-ul-product">
+                                    <li th:each="data2: ${data.value}">
+                                        <a th:href="${rootPath+productPath+data2.value}">
+                                            <span th:text="${data2.key}">product name</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="home-text-container1-new  home-top-margin">
+                                <span class="back-arrow "><a href="javascript: history.go(-1)">&#8592;</a></span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div  class="home-text-small" data-pagefind-ignore>
+                        <br/>
+                        Disclaimer:
+                        <br/>
+                        <span th:text="${disclaimer}">disclaimer</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+<div data-filter-tag-1="Orgs" data-pagefind-filter="tag[data-filter-tag-1]"></div>
+</body>
+</html>

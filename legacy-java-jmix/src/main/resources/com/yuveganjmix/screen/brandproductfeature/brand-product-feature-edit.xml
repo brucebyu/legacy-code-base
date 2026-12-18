@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        caption="msg://brandProductFeatureEdit.caption"
+        focusComponent="form">
+    <data>
+        <instance id="brandProductFeatureDc"
+                  class="com.yuveganjmix.entity.BrandProductFeature">
+            <fetchPlan extends="_base">
+                <property name="brand" fetch="JOIN" fetchPlan="_base"/>
+                <property name="productFeature" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+        <collection id="productFeaturesDc" class="com.yuveganjmix.entity.ProductFeature">
+            <fetchPlan extends="_base">
+                <property name="relatedInfoUrlProdFeature" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="productFeaturesDl">
+                <query>
+                    <![CDATA[select e from ProductFeature e
+                    order by e.sortOrder asc]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="windowCommitAndClose" caption="msg:///actions.Ok"
+                icon="EDITOR_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="windowClose"
+                caption="msg:///actions.Close"
+                icon="EDITOR_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout spacing="true" expand="editActions">
+        <form id="form" dataContainer="brandProductFeatureDc">
+            <column width="350px">
+                <entityPicker id="brandField" property="brand">
+                    <actions>
+                        <action id="entityLookup" type="entity_lookup"/>
+                        <action id="entityClear" type="entity_clear"/>
+                    </actions>
+                </entityPicker>
+                <entityComboBox id="productFeatureField" property="productFeature"
+                                optionsContainer="productFeaturesDc"/>
+
+                <textField id="sortOrderField" property="sortOrder"/>
+                <textField id="notesField" property="notes"/>
+            </column>
+        </form>
+        <hbox id="editActions" spacing="true">
+            <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
+            <button id="closeBtn" action="windowClose"/>
+        </hbox>
+    </layout>
+</window>

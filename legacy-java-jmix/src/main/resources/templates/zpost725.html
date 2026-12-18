@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+<body>
+<th:block  th:fragment="content">
+    <div class="section-container-post">
+        <div class="home-max-width max-content-container-post">
+            <span class="home-text51"></span>
+
+            <span class="home-text54-post">
+
+                Here are some highlights of the new updates:
+                <br/><br/>
+                <ul class="home-text55">
+                    <li>Based on user feedback, we've enhanced Yuveganlife by introducing two new features:
+                        <a th:href="@{|${rootPath}/services|}">Vegan Services</a> and
+                        <a th:href="@{|${rootPath}/world|}">Vegan World</a>.
+                        These additions simplify the process of locating vegan products, services, and advocacy resources globally as well as in your region.
+                        We have launched our coverage in cities, beginning with
+                        <a th:href="@{|${rootPath}/world/canada/british-columbia/vancouver|}">Vancouver</a>,
+                        <a th:href="@{|${rootPath}/world/canada/ontario/toronto|}">Toronto</a>,
+                        <a th:href="@{|${rootPath}/world/united-states/california/los-angeles|}">Los Angeles</a>,
+                        and <a th:href="@{|${rootPath}/world/united-states/new-york/new-york-city|}">New York City</a>.
+                        Explore the new features today!
+                    </li>
+                    <li>464 businesses and organizations (<a th:href="@{|${rootPath}/resource-cats/vegan-organizations|}">374 of which are vegan</a>)</li>
+                    <li>68 stores (<a th:href="@{|${rootPath}/resources/vegan-stores|}">37 of which are vegan</a>)</li>
+                    <li><a th:href="@{|${rootPath}/resources/vegan-recipes|}">225+ high-quality vegan recipe sites and blogs</a></li>
+                    <li>518 vegan products from 276 brands</li>
+                    <li>New resources added: <a th:href="@{|${rootPath}/resources/vegan-podcasts|}">70+ great vegan podcasts</a></li>
+                    <li>New resources added: <a th:href="@{|${rootPath}/resources/animal-advocacy-vegan-and-environmental-career-portals|}">10+ animal advocacy, vegan and environmental career portals</a></li>
+                    <li>And more!</li>
+                </ul>
+            </span>
+        </div>
+    </div>
+
+
+</th:block>
+
+</body>
+</html>

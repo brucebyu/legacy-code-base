@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+
+<body>
+<div>
+    <div class="home-container">
+        <header th:replace="fragments :: header('black-color')"></header>
+
+        <main class="home-main">
+            <div class="section-container-new3">
+                <div class="home-max-width5 max-content-container">
+                    <div class="home-text-nav-container home-showcase-container">
+                        <span class="home-text-nav-line">
+                            <span class="hide-the-home" data-pagefind-ignore><a href="/index.html" th:href="@{|${rootPath}/index|}">Home</a> / </span><a href="#" th:href="@{|${rootPath}/${subject}#cat|}"><span th:text="${#strings.capitalize(subject)}" data-pagefind-ignore></span></a> /
+                            <a href="#" th:href="@{|${rootPath}/${subject}/${countryUrl}|}"><span th:text="${countryName}" data-pagefind-ignore>country name</span></a> /
+                            <h1 class="home-text-nav-line-h1" th:text="${stateName}" data-pagefind-weight="8">state name</h1>
+                        </span>
+                    </div>
+
+                    <div class="home-text54-new home-showcase-container">
+
+                        <th:block th:if="${cities !=null }">
+                            <div class="home-tab-selector-header-new">
+                                <span th:each="city: ${cities}" class="home-text19 tab-selector-btn" >
+                                    <a th:href="${rootPath + worldCatPath + countryUrl+ '/' + stateUrl + '/' + city.getNameUrl()}" >
+                                        <span th:text="${city.name}">mock product type</span>
+                                    </a>
+                                </span>
+                            </div>
+                        </th:block>
+
+
+                        <th:block th:if="${col3List !=null }">
+                            <div class="home-tab-selector-header-new">
+                                <span th:each="city: ${col3List.get(0)}" class="home-text19 tab-selector-btn" >
+                                    <a th:href="${rootPath + worldCatPath + countryUrl+ '/' + stateUrl + '/' +city.getNameUrl()}" >
+                                        <span th:text="${city.name}">mock product type</span>
+                                    </a>
+                                </span>
+                            </div>
+
+                            <div class="home-tab-selector-header-new">
+                                <span th:each="city: ${col3List.get(1)}" class="home-text19 tab-selector-btn" >
+                                    <a th:href="${rootPath + worldCatPath + countryUrl+ '/' + stateUrl + '/' +city.getNameUrl()}" >
+                                        <span th:text="${city.name}">mock product type</span>
+                                    </a>
+                                </span>
+                            </div>
+
+                            <div class="home-tab-selector-header-new">
+                                <span th:each="city: ${col3List.get(2)}" class="home-text19 tab-selector-btn" >
+                                    <a th:href="${rootPath + worldCatPath + countryUrl+ '/' + stateUrl + '/' +city.getNameUrl()}" >
+                                        <span th:text="${city.name}">mock product type</span>
+                                    </a>
+                                </span>
+                            </div>
+                        </th:block>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+<div data-filter-tag-1="World" data-pagefind-filter="tag[data-filter-tag-1]"></div>
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+</body>
+</html>

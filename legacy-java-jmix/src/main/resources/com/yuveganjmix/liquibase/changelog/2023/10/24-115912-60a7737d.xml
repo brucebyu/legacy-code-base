@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="byu">
+        <addUniqueConstraint constraintName="IDX_COMPANY_PRODUCT_TYPE_UNQ"
+                             columnNames="COMPANY_ID, PRODUCT_TYPE_ID"
+                             tableName="COMPANY_PRODUCT_TYPE"/>
+    </changeSet>
+    <changeSet id="2" author="byu">
+        <addUniqueConstraint constraintName="IDX_STORE_PRODUCT_TYPE_UNQ"
+                             columnNames="STORE_ID, PRODUCT_TYPE_ID"
+                             tableName="STORE_PRODUCT_TYPE"/>
+    </changeSet>
+</databaseChangeLog>

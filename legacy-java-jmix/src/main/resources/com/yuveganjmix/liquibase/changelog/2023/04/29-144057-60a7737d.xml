@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="2" author="yuvgenlife-jmix-app">
+        <dropUniqueConstraint constraintName="IDX_STORE_MULTI_URL_AND_SHORT_NAME_UNQ_1"
+                              tableName="STORE_MULTI_URL_AND_SHORT_NAME"/>
+    </changeSet>
+    <changeSet id="6" author="yuvgenlife-jmix-app">
+        <dropIndex indexName="IDX_STORE_MULTI_URL_AND_SHORT_NAME_UNQ" tableName="STORE_MULTI_URL_AND_SHORT_NAME"/>
+    </changeSet>
+    <changeSet id="7" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_STORE_MULTI_URL_AND_SHORT_NAME_UNQ" tableName="STORE_MULTI_URL_AND_SHORT_NAME"
+                     unique="true">
+            <column name="SHORT_NAME"/>
+            <column name="URL_DOMAIN"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

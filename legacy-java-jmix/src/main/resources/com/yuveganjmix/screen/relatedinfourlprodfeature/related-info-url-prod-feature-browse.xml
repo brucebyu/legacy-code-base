@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://relatedInfoUrlProdFeatureBrowse.caption"
+        focusComponent="relatedInfoUrlProdFeaturesTable">
+    <data readOnly="true">
+        <collection id="relatedInfoUrlProdFeaturesDc"
+                    class="com.yuveganjmix.entity.RelatedInfoUrlProdFeature">
+            <fetchPlan extends="_base">
+                <property name="belongedProductFeature" fetchPlan="_base"/>
+                <property name="pageSubTitle" fetchPlan="_base"/>
+                <property name="relatedInfoUrlType" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="relatedInfoUrlProdFeaturesDl">
+                <query>
+                    <![CDATA[select e from RelatedInfoUrlProdFeature e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="lookupSelectAction"
+                caption="msg:///actions.Select"
+                icon="LOOKUP_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="lookupCancelAction"
+                caption="msg:///actions.Cancel"
+                icon="LOOKUP_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="relatedInfoUrlProdFeaturesTable" spacing="true">
+        <filter id="filter"
+                dataLoader="relatedInfoUrlProdFeaturesDl">
+            <properties include=".*"/>
+        </filter>
+        <groupTable id="relatedInfoUrlProdFeaturesTable"
+                    width="100%"
+                    dataContainer="relatedInfoUrlProdFeaturesDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="id"/>
+                <column id="name"/>
+                <column id="url"/>
+                <column id="webSite"/>
+                <column id="author"/>
+                <column id="desc"/>
+                <column id="publishDateTime"/>
+                <column id="notes"/>
+                <column id="sorOrder"/>
+                <column id="belongedProductFeature"/>
+                <column id="pageSubTitle"/>
+                <column id="relatedInfoUrlType"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <button id="createBtn" action="relatedInfoUrlProdFeaturesTable.create"/>
+                <button id="editBtn" action="relatedInfoUrlProdFeaturesTable.edit"/>
+                <button id="removeBtn" action="relatedInfoUrlProdFeaturesTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+</window>

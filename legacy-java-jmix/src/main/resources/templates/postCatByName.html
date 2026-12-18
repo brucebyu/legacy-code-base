@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+
+<body>
+<div>
+    <div class="home-container">
+        <header th:replace="fragments :: header('black-color')"></header>
+
+        <main class="home-main">
+            <div class="section-container-new3">
+                <div class="home-max-width5 max-content-container">
+                    <div class="home-text-nav-container home-showcase-container">
+                        <span class="home-text-nav-line">
+                            <span class="hide-the-home" data-pagefind-ignore><a href="/index.html" th:href="@{|${rootPath}/index|}">Home</a> /</span>
+                            <a href="#" th:href="@{|${rootPath}/${subject}#cat|}"><span th:text="${#strings.capitalize(subject)}" data-pagefind-ignore></span></a> /
+                            <h1 class="home-text-nav-line-h1" th:text="${postsCatName}">mock resource cat name</h1>
+                        </span>
+                    </div>
+
+                    <div class="home-text54-new home-showcase-container">
+
+                        <th:block th:if="${postsTypes !=null }">
+
+                            <div class="home-blog-cards-container">
+                                <div class="blog-card-blog-card blog-card-root-class-name" th:each="item: ${postsTypes}" >
+                                    <a th:href="${rootPath+postTypePath+item.pageUrl}" >
+                                        <img
+                                                alt="image"
+                                                th:src="@{'/images/post' + ${item.id} + 's.webp'}"
+                                                class="blog-card-image"
+                                        />
+                                    </a>
+
+                                    <div class="blog-card-container">
+                                        <button class="blog-card-button button-secondary button">
+                                            <a th:href="${rootPath+postsCatPath +item.productCategoryUrl}">
+                                                <span th:text="${item.belongedProductCategoryName}">Mock Post Cat Name</span>
+                                            </a>
+                                        </button>
+                                        <span class="blog-card-text"><span th:text="${item.publishDate}">Mock date</span></span>
+                                    </div>
+
+                                    <span class="blog-card-text1">
+                                        <a th:href="${rootPath+postTypePath+item.pageUrl}" >
+                                            <span th:text="${item.productTypeName}">Mock post name</span>
+                                        </a>
+                                    </span>
+
+                                </div>
+                            </div>
+
+                        </th:block>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+<div data-filter-tag-1="Posts" data-pagefind-filter="tag[data-filter-tag-1]"></div>
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="yuvgenlife-jmix-app">
+        <addColumn tableName="RELATED_INFO_URL">
+            <column name="BELONGED_PRODUCT_FEATURE_ID" type="INT"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="2" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_RELATED_INFO_URL_BELONGED_PRODUCT_FEATURE" tableName="RELATED_INFO_URL">
+            <column name="BELONGED_PRODUCT_FEATURE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="BELONGED_PRODUCT_FEATURE_ID" baseTableName="RELATED_INFO_URL"
+                                 constraintName="FK_RELATED_INFO_URL_ON_BELONGED_PRODUCT_FEATURE"
+                                 referencedColumnNames="ID" referencedTableName="PRODUCT_FEATURE"/>
+    </changeSet>
+</databaseChangeLog>

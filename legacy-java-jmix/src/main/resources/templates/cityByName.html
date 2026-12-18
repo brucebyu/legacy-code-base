@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+
+<body>
+<div>
+    <div class="home-container">
+        <header th:replace="fragments :: header('black-color')"></header>
+
+        <main class="home-main">
+            <div class="section-container-new3">
+                <div class="home-max-width5 max-content-container">
+                    <div class="home-text-nav-container home-showcase-container" data-pagefind-ignore>
+                        <span class="home-text-nav-line">
+                            <span class="hide-the-home"><a href="/index.html" th:href="@{|${rootPath}/index|}">Home</a> / </span>
+                            <a href="#" th:href="@{|${rootPath}/${subject}#cat|}"><span th:text="${#strings.capitalize(subject)}"></span></a> /
+                            <a href="#" th:href="@{|${rootPath}/${subject}/${countryUrl}|}"><span th:text="${countryName}">country name</span></a> /
+                            <a href="#" th:href="@{|${rootPath}/${subject}/${countryUrl}/${stateUrl}|}"><span th:text="${stateName}">state name</span></a>
+                        </span>
+                    </div>
+
+                    <h1 class="home-text52-new Heading2-new" th:data-pagefind-weight="${cityWeight}">
+                        <span>Vegan </span><span th:text="${cityName}">city name</span>
+                    </h1>
+
+                    <span class="home-text54">
+                        <th:block th:if="${citySubTitlesMap != null and citySubTitlesMap.size()>1}">
+                            <span th:each="item, iterStat: ${citySubTitlesMap}">
+                                <a th:href="${'#' +item.key}">
+                                    <span th:text="${item.key}" class=" vegan-symbol"> </span>
+                                </a>
+                                <span th:unless="${iterStat.last}"> | </span>
+                            </span>
+                        </th:block>
+                    </span>
+
+                    <th:block th:if="${citySubTitlesMap != null }">
+                        <th:block th:each="item, iterStat: ${citySubTitlesMap}">
+                            <div class="home-text54-new sortable-container home-showcase-container">
+
+                                <div class="home-text100">
+                                    <h3 th:id="${item.key}" class="Heading3 home-text110"><span th:text="${item.value}">sub title</span></h3>
+
+                                        <th:block th:if="${item.key eq T(com.yuveganjmix.app.utils.CityVeganBizCatEnum).City_Vegan_Cat_Animals.getId()}">
+                                            <table class="sortable">
+                                                <thead>
+                                                <tr>
+                                                    <th>Service Type</th>
+                                                    <th>Provider Info</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr th:each="item: ${cityProdsAndServices.getAnimals()}">
+                                                        <td>
+                                                            <span th:text="${item.key}">mock service type</span>
+                                                        </td>
+                                                        <td>
+                                                            <span th:each="provider: ${item.value}">
+                                                                <a th:href="${rootPath+ companyPath + provider.value2 }"><span th:text="${provider.name}" class="vegan-symbol">mock service type</span></a><br/>
+                                                            </span>
+
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </th:block>
+
+                                        <th:block th:if="${item.key eq T(com.yuveganjmix.app.utils.CityVeganBizCatEnum).City_Vegan_Cat_Veganism.getId() }">
+                                            <table class="sortable">
+                                                <thead>
+                                                <tr>
+                                                    <th>Service Type</th>
+                                                    <th>Provider Info</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr th:each="item: ${cityProdsAndServices.getVeganism()}">
+                                                    <td>
+                                                        <span th:text="${item.key}">mock service type</span>
+                                                    </td>
+                                                    <td>
+                                                            <span th:each="provider: ${item.value}">
+                                                                <a th:href="${rootPath+ companyPath + provider.value2 }" ><span th:text="${provider.name}" class="vegan-symbol">mock service type</span></a><br/>
+                                                            </span>
+
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </th:block>
+
+                                    <th:block th:if="${item.key eq T(com.yuveganjmix.app.utils.CityVeganBizCatEnum).City_Vegan_Cat_Environment.getId() }">
+                                        <table class="sortable">
+                                            <thead>
+                                            <tr>
+                                                <th>Service Type</th>
+                                                <th>Provider Info</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr th:each="item: ${cityProdsAndServices.getEnvironment()}">
+                                                <td>
+                                                    <span th:text="${item.key}">mock service type</span>
+                                                </td>
+                                                <td>
+                                                            <span th:each="provider: ${item.value}">
+                                                                <a th:href="${rootPath+ companyPath + provider.value2 }" ><span th:text="${provider.name}" class="vegan-symbol">mock service type</span></a><br/>
+                                                            </span>
+
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </th:block>
+
+                                    <th:block th:if="${item.key eq T(com.yuveganjmix.app.utils.CityVeganBizCatEnum).City_Vegan_Cat_Health.getId() }">
+                                        <table class="sortable">
+                                            <thead>
+                                            <tr>
+                                                <th>Service Type</th>
+                                                <th>Provider Info</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr th:each="item: ${cityProdsAndServices.getHealth()}">
+                                                <td>
+                                                    <span th:text="${item.key}">mock service type</span>
+                                                </td>
+                                                <td>
+                                                            <span th:each="provider: ${item.value}">
+                                                                <a th:href="${rootPath+ companyPath + provider.value2 }" ><span th:text="${provider.name}" class="vegan-symbol">mock service type</span></a><br/>
+                                                            </span>
+
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </th:block>
+
+                                    <th:block th:if="${item.key eq T(com.yuveganjmix.app.utils.CityVeganBizCatEnum).City_Vegan_Cat_Farms.getId() }">
+                                        <table class="sortable">
+                                            <thead>
+                                            <tr>
+                                                <th>Service Type</th>
+                                                <th>Provider Info</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr th:each="item: ${cityProdsAndServices.getFarms()}">
+                                                <td>
+                                                    <span th:text="${item.key}">mock service type</span>
+                                                </td>
+                                                <td>
+                                                            <span th:each="provider: ${item.value}">
+                                                                <a th:href="${rootPath+ companyPath + provider.value2 }" ><span th:text="${provider.name}" class="vegan-symbol">mock service type</span></a><br/>
+                                                            </span>
+
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </th:block>
+
+
+                                    <th:block th:if="${item.key eq T(com.yuveganjmix.app.utils.CityVeganBizCatEnum).City_Vegan_Cat_Events.getId() }">
+                                        <table class="sortable">
+                                            <thead>
+                                            <tr>
+                                                <th>Event Name</th>
+                                                <th>Event Time</th>
+                                                <th>Event Period</th>
+                                                <th>Event Fee</th>
+                                                <th>Started Year</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr th:each="item: ${cityProdsAndServices.getEvents()}">
+                                                <td>
+                                                    <a th:href="${rootPath + companyPath + item.pageUrl}"><span th:text="${item.companyName}" class="vegan-symbol">mock event name</span></a>
+                                                </td>
+                                                <td>
+                                                    <span th:text="${item.getTimeMonthForEvent()}" >mock event time</span>
+                                                </td>
+                                                <td>
+                                                    <span th:text="${item.saleToRegions}" >mock event period</span>
+                                                </td>
+                                                <td>
+                                                    <span th:text="${item.extra1}" >mock event fee</span>
+                                                </td>
+                                                <td>
+                                                    <span th:text="${item.startYear}" >mock event started year</span>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </th:block>
+
+                                    <th:block th:if="${item.key eq T(com.yuveganjmix.app.utils.CityVeganBizCatEnum).City_Vegan_Cat_Eats.getId() }">
+                                        <table class="sortable">
+                                            <thead>
+                                            <tr>
+                                                <th>Service Type</th>
+                                                <th>Provider Info</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr th:each="item: ${cityProdsAndServices.getEats()}">
+                                                <td>
+                                                    <span th:text="${item.key}">mock service type</span>
+                                                </td>
+                                                <td>
+                                                            <span th:each="provider: ${item.value}">
+                                                                <a th:href="${rootPath+ companyPath + provider.value2 }" ><span th:text="${provider.name}" class="vegan-symbol">mock service type</span></a><br/>
+                                                            </span>
+
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </th:block>
+
+
+                                    <th:block th:if="${item.key eq T(com.yuveganjmix.app.utils.CityVeganBizCatEnum).City_Vegan_Cat_Shops.getId() }">
+                                        <table class="sortable">
+                                            <thead>
+                                            <tr>
+                                                <th>Shop Type</th>
+                                                <th>Provider Info</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr th:each="item: ${cityProdsAndServices.getShops()}">
+                                                <td>
+                                                    <span th:text="${item.key}">mock service type</span>
+                                                </td>
+                                                <td>
+                                                            <span th:each="provider: ${item.value}">
+                                                                <a th:href="${rootPath+ storePath + provider.value2 }" ><span th:text="${provider.name}" class="vegan-symbol">mock service type</span></a><br/>
+                                                            </span>
+
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </th:block>
+
+                                    <th:block th:if="${item.key eq T(com.yuveganjmix.app.utils.CityVeganBizCatEnum).City_Vegan_Cat_Hotels.getId() }">
+                                        <table class="sortable">
+                                            <thead>
+                                            <tr>
+                                                <th>Service Type</th>
+                                                <th>Provider Info</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr th:each="item: ${cityProdsAndServices.getHotels()}">
+                                                <td>
+                                                    <span th:text="${item.key}">mock service type</span>
+                                                </td>
+                                                <td>
+                                                            <span th:each="provider: ${item.value}">
+                                                                <a th:href="${rootPath+ companyPath + provider.value2 }" ><span th:text="${provider.name}" class="vegan-symbol">mock service type</span></a><br/>
+                                                            </span>
+
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </th:block>
+
+
+                                    <th:block th:if="${item.key eq T(com.yuveganjmix.app.utils.CityVeganBizCatEnum).City_Vegan_Cat_Products.getId() }">
+                                        <table class="sortable">
+                                            <thead>
+                                            <tr>
+                                                <th>Product Category</th>
+                                                <th>Brand</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr th:each="item: ${cityProdsAndServices.getProducts()}">
+                                                <td>
+                                                    <span th:text="${item.key}">mock service type</span>
+                                                </td>
+                                                <td>
+                                                            <span th:each="provider: ${item.value}">
+                                                                <a th:href="${rootPath+ companyPath + provider.value2 }" ><span th:text="${provider.name}" class="vegan-symbol">mock service type</span></a><br/>
+                                                            </span>
+
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </th:block>
+
+                                    <th:block th:if="${item.key eq T(com.yuveganjmix.app.utils.CityVeganBizCatEnum).City_Vegan_Cat_Services.getId() }">
+                                        <table class="sortable">
+                                            <thead>
+                                            <tr>
+                                                <th>Service Type</th>
+                                                <th>Service Provider</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr th:each="item: ${cityProdsAndServices.getServices()}">
+                                                <td>
+                                                    <span th:text="${item.key}">mock service type</span>
+                                                </td>
+                                                <td>
+                                                            <span th:each="provider: ${item.value}">
+                                                                <a th:href="${rootPath+ companyPath + provider.value2 }" ><span th:text="${provider.name}" class="vegan-symbol">mock service type</span></a><br/>
+                                                            </span>
+
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </th:block>
+
+
+                                    <script type="text/javascript" src="../static/js/sortable.js"  th:src="@{/js/sortable.js}"></script>
+
+                                </div>
+                            </div>
+                        </th:block>
+                    </th:block>
+
+                </div>
+            </div>
+
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+<div data-filter-tag-1="World" data-pagefind-filter="tag[data-filter-tag-1]"></div>
+</body>
+</html>

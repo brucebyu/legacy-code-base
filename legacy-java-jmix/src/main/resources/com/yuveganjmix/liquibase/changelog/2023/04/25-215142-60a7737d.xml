@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="yuvgenlife-jmix-app">
+        <createTable tableName="STORE_MULTI_URL_AND_SHORT_NAME">
+            <column autoIncrement="true" name="ID" startWith="1" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_STORE_MULTI_URL_AND_SHORT_NAME"/>
+            </column>
+            <column name="SHORT_NAME" type="VARCHAR(155)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="URL_DOMAIN" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DEFAULT_SORT_ORDER" type="INT"/>
+            <column name="STORE_ID" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="DATETIME"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="yuvgenlife-jmix-app">
+        <addColumn tableName="STORE_CARRY_PRODUCT">
+            <column name="STORE_MULITI_URL_AND_SHORT_NAME_ID" type="INT"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="3" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_STORE_CARRY_PRODUCT_STORE_MULITI_URL_AND_SHORT_NAME"
+                     tableName="STORE_CARRY_PRODUCT">
+            <column name="STORE_MULITI_URL_AND_SHORT_NAME_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="STORE_MULITI_URL_AND_SHORT_NAME_ID"
+                                 baseTableName="STORE_CARRY_PRODUCT"
+                                 constraintName="FK_STORE_CARRY_PRODUCT_ON_STORE_MULITI_URL_AND_SHORT_NAME"
+                                 referencedColumnNames="ID" referencedTableName="STORE_MULTI_URL_AND_SHORT_NAME"/>
+    </changeSet>
+    <changeSet id="4" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_STORE_MULTI_URL_AND_SHORT_NAME_STORE" tableName="STORE_MULTI_URL_AND_SHORT_NAME">
+            <column name="STORE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="STORE_ID" baseTableName="STORE_MULTI_URL_AND_SHORT_NAME"
+                                 constraintName="FK_STORE_MULTI_URL_AND_SHORT_NAME_ON_STORE" referencedColumnNames="ID"
+                                 referencedTableName="STORE"/>
+    </changeSet>
+    <changeSet id="5" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_STORE_MULTI_URL_AND_SHORT_NAME_UNQ" tableName="STORE_MULTI_URL_AND_SHORT_NAME"
+                     unique="true">
+            <column name="SHORT_NAME"/>
+        </createIndex>
+    </changeSet>
+    <changeSet id="6" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_STORE_MULTI_URL_AND_SHORT_NAME_UNQ_1" tableName="STORE_MULTI_URL_AND_SHORT_NAME"
+                     unique="true">
+            <column name="URL_DOMAIN"/>
+        </createIndex>
+    </changeSet>
+    <changeSet id="11" author="yuvgenlife-jmix-app">
+        <dropNotNullConstraint columnDataType="int" columnName="STORE_SELL_URL_ORDER" tableName="STORE_CARRY_PRODUCT"/>
+    </changeSet>
+</databaseChangeLog>

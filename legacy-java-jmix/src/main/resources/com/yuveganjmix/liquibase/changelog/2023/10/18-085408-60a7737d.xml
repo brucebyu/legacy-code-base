@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="byu">
+        <dropIndex indexName="IDX_PRODUCT_CATEGORY_UNQ1"
+                   tableName="PRODUCT_CATEGORY"/>
+    </changeSet>
+    <changeSet id="2" author="byu">
+        <addUniqueConstraint constraintName="IDX_PRODUCT_CATEGORY_UNQ"
+                             columnNames="PRODUCT_CATEGORY_NAME"
+                             tableName="PRODUCT_CATEGORY"/>
+    </changeSet>
+    <changeSet id="3" author="byu">
+        <dropIndex indexName="IDX_PRODUCT_TYPE_UNQ1"
+                   tableName="PRODUCT_TYPE"/>
+    </changeSet>
+    <changeSet id="4" author="byu">
+        <addUniqueConstraint constraintName="IDX_PRODUCT_TYPE_UNQ"
+                             columnNames="PRODUCT_TYPE_NAME"
+                             tableName="PRODUCT_TYPE"/>
+    </changeSet>
+</databaseChangeLog>

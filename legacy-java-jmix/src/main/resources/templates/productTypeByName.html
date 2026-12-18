@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+
+<body>
+<div>
+    <div class="home-container">
+        <header th:replace="fragments :: header('black-color')"></header>
+
+        <main class="home-main">
+            <div class="section-container-new3">
+                <div class="home-max-width5 max-content-container">
+                    <div class="home-text-nav-container home-showcase-container">
+                        <span class="home-text-nav-line">
+                            <span class="hide-the-home" data-pagefind-ignore><a href="/index.html" th:href="@{|${rootPath}/index|}">Home</a> / </span>
+                            <a href="#" th:href="@{|${rootPath}/${subject}#cat|}"><span th:text="${#strings.capitalize(subject)}" data-pagefind-ignore></span></a> /
+                            <a href="#" th:href="${rootPath+productCatPath +productCatUrl}"><span th:text="${productCatName}" data-pagefind-ignore>product cat name</span></a> /
+                            <h1 class="home-text-nav-line-h1" th:text="${productTypeName}" data-pagefind-weight="9">product type name</h1>
+                        </span>
+                    </div>
+
+                    <div class="home-text54-new sortable-container home-showcase-container">
+                        <table class="sortable">
+                            <caption>Tap the table headers to sort columns<span id="mobile-text"><br/> Swipe left for more content</span></caption>
+                            <thead>
+                            <tr>
+                                <th>Brand</th>
+                                <th>Product Name</th>
+                                <th>Country</th>
+                                <th>Vegan</th>
+                                <th>Organic</th>
+
+                                <th:block th:if="${ subject eq 'food' }">
+                                    <th>Non-GMO</th>
+                                    <th>Gluten-Free</th>
+                                </th:block>
+                                <th:block th:unless="${ subject eq 'food' }">
+                                    <th>Cruelty-free </th>
+                                    <th>Packaging</th>
+                                </th:block>
+
+                            </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="item: ${products}">
+                                    <td>
+                                        <a th:href="${rootPath + companyPath + item.brandUrl}"> <span th:text="${item.brandName}">mock brand name</span></a>
+                                    </td>
+                                    <td>
+                                        <a th:href="${rootPath+productPath+item.url}" ><span th:text="${item.productName}" class="vegan-symbol">mock product name</span></a>
+                                    </td>
+                                    <td>
+                                        <span th:text="${item.prodCountry.name}">mock country code</span>
+                                    </td>
+                                    <td>
+                                        <span th:text="${item.vegan}">mock vegan status</span>
+                                    </td>
+                                    <td>
+                                        <span th:text="${item.organic}">mock organic status</span>
+                                    </td>
+                                    <th:block th:if="${ subject eq 'food' }">
+                                        <td>
+                                            <span th:text="${item.nonGmo}">mock non gmo status</span>
+                                        </td>
+                                        <td>
+                                            <span th:text="${item.glutenFree}">mock gluten free status</span>
+                                        </td>
+                                    </th:block>
+                                    <th:block th:unless="${ subject eq 'food' }">
+                                        <td>
+                                            <span th:text="${item.crueltyFree}">mock cruelty free status</span>
+                                        </td>
+                                        <td>
+                                            <span th:text="${item.recyclablePack}">mock recyclablePack status</span>
+                                        </td>
+                                    </th:block>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+
+                            </tfoot>
+                        </table>
+
+                        <script type="text/javascript" src="../static/js/sortable.js"  th:src="@{/js/sortable.js}"></script>
+
+                    </div>
+                    <div  class="home-text-small" data-pagefind-ignore >
+                        <br/>
+                        Disclaimer:
+                        <br/>
+                        <span th:text="${disclaimer}">disclaimer</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+<div th:data-filter-tag-1="${#strings.capitalize(subject)+' products'}" data-pagefind-filter="tag[data-filter-tag-1]"></div>
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+</body>
+</html>

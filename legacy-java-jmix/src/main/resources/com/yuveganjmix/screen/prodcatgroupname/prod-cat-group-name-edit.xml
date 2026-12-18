@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        caption="msg://prodCatGroupNameEdit.caption"
+        focusComponent="form">
+    <data>
+        <instance id="prodCatGroupNameDc"
+                  class="com.yuveganjmix.entity.ProdCatGroupName">
+            <fetchPlan extends="_base">
+                <property name="groupTypes" fetchPlan="_base"/>
+                <property name="productCategories" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+            <collection id="groupTypesDc" property="groupTypes"/>
+            <collection id="productCategoriesDc" property="productCategories"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="windowCommitAndClose" caption="msg:///actions.Ok"
+                icon="EDITOR_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="windowClose"
+                caption="msg:///actions.Close"
+                icon="EDITOR_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout spacing="true" expand="editActions">
+        <form id="form" dataContainer="prodCatGroupNameDc">
+            <column width="350px">
+                <textField id="nameField" property="name"/>
+                <textField id="sortOrderField" property="sortOrder"/>
+                <textField id="notesField" property="notes"/>
+            </column>
+        </form>
+        <groupBox id="groupTypesBox" caption="msg://com.yuveganjmix.entity/ProdCatGroupName.groupTypes">
+            <table id="groupTypesTable" dataContainer="groupTypesDc" width="100%" height="100%">
+                <actions>
+                    <action id="create" type="create"/>
+                    <action id="edit" type="edit"/>
+                    <action id="remove" type="remove"/>
+                </actions>
+                <columns>
+                    <column id="name"/>
+                    <column id="sortOrder"/>
+                    <column id="lastModifiedDate"/>
+                    <column id="lastModifiedBy"/>
+                </columns>
+                <buttonsPanel>
+                    <button action="groupTypesTable.create"/>
+                    <button action="groupTypesTable.edit"/>
+                    <button action="groupTypesTable.remove"/>
+                </buttonsPanel>
+            </table>
+        </groupBox>
+        <groupBox id="productCategoriesBox" caption="msg://com.yuveganjmix.entity/ProdCatGroupName.productCategories">
+            <table id="productCategoriesTable" dataContainer="productCategoriesDc" width="100%" height="100%">
+                <actions>
+                    <action id="create" type="create"/>
+                    <action id="edit" type="edit"/>
+                    <action id="remove" type="remove"/>
+                </actions>
+                <columns>
+                    <column id="productCategoryName"/>
+                    <column id="entityGroupName"/>
+                    <column id="sortOrder"/>
+                    <column id="version"/>
+                    <column id="createdBy"/>
+                    <column id="createdDate"/>
+                    <column id="lastModifiedBy"/>
+                    <column id="lastModifiedDate"/>
+                </columns>
+                <buttonsPanel>
+                    <button action="productCategoriesTable.create"/>
+                    <button action="productCategoriesTable.edit"/>
+                    <button action="productCategoriesTable.remove"/>
+                </buttonsPanel>
+            </table>
+        </groupBox>
+        <hbox id="editActions" spacing="true">
+            <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
+            <button id="closeBtn" action="windowClose"/>
+        </hbox>
+    </layout>
+</window>

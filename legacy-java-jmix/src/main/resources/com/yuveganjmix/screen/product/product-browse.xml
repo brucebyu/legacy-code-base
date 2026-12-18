@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://productBrowse.caption"
+        focusComponent="productsTable">
+    <data readOnly="true">
+        <collection id="productsDc"
+                    class="com.yuveganjmix.entity.Product">
+            <fetchPlan extends="_base">
+                <property name="belongedBrand" fetchPlan="_instance_name"/>
+                <property name="belongedProductType" fetchPlan="_instance_name"/>
+                <property name="productFeatures" fetchPlan="_base"/>
+                <property name="storeSellUrls" fetchPlan="_base"/>
+                <property name="prodCatGroupType" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="productsDl">
+                <query>
+                    <![CDATA[select e from Product e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <screenSettings id="settingsFacet" auto="true"/>
+    </facets>
+    <actions>
+        <action id="lookupSelectAction"
+                caption="msg:///actions.Select"
+                icon="LOOKUP_OK"
+                primary="true"
+                shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="lookupCancelAction"
+                caption="msg:///actions.Cancel"
+                icon="LOOKUP_CANCEL"/>
+    </actions>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="productsTable" spacing="true">
+        <filter id="filter"
+                dataLoader="productsDl">
+            <properties include=".*"/>
+        </filter>
+        <groupTable id="productsTable"
+                    width="100%"
+                    dataContainer="productsDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="id"/>
+                <column id="productName"/>
+                <column id="pageUrl"/>
+                <column id="belongedBrand"/>
+                <column id="belongedProductType"/>
+                <column id="prodCatGroupType"/>
+                <column id="sortOrder"/>
+                <column id="openFoodFactsUrl"/>
+                <column id="directDescUrl"/>
+                <column id="directSellUrl"/>
+                <column id="amazonUrl"/>
+                <column id="amazonCaUrl"/>
+                <column id="amazonUkUrl"/>
+                <column id="amazonAusUrl"/>
+                <column id="productFeatures"/>
+                <column id="storeSellUrls"/>
+                <column id="abillionReviewUrl"/>
+                <column id="directSellUrl2"/>
+                <column id="notes"/>
+            </columns>
+            <simplePagination  itemsPerPageDefaultValue="500" itemsPerPageVisible="true"/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <button id="createBtn" action="productsTable.create"/>
+                <button id="editBtn" action="productsTable.edit"/>
+                <button id="removeBtn" action="productsTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+</window>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="yuvgenlife-jmix-app">
+        <createTable tableName="BRAND">
+            <column autoIncrement="true" name="ID" startWith="1" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_BRAND"/>
+            </column>
+            <column name="BRAND_NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="BELONGED_COMPANY_ID" type="BIGINT"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="DATETIME"/>
+            <column name="DELETED_BY" type="VARCHAR(255)"/>
+            <column name="DELETED_DATE" type="DATETIME"/>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="yuvgenlife-jmix-app">
+        <createTable tableName="COMPANY">
+            <column autoIncrement="true" name="ID" startWith="1" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_COMPANY"/>
+            </column>
+            <column name="COMPANY_NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="DATETIME"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="DATETIME"/>
+            <column name="DELETED_BY" type="VARCHAR(255)"/>
+            <column name="DELETED_DATE" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="yuvgenlife-jmix-app">
+        <createTable tableName="PRODUCT">
+            <column autoIncrement="true" name="ID" startWith="1" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_PRODUCT"/>
+            </column>
+            <column name="PRODUCT_NAME" type="VARCHAR(355)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="BELONGED_BRAND_ID" type="BIGINT"/>
+            <column name="BELONGED_PRODUCT_TYPE_ID" type="INT"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="DATETIME"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="DATETIME"/>
+            <column name="DELETED_BY" type="VARCHAR(255)"/>
+            <column name="DELETED_DATE" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="4" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_BRAND_BELONGED_COMPANY" tableName="BRAND">
+            <column name="BELONGED_COMPANY_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="BELONGED_COMPANY_ID" baseTableName="BRAND"
+                                 constraintName="FK_BRAND_ON_BELONGED_COMPANY" referencedColumnNames="ID"
+                                 referencedTableName="COMPANY"/>
+    </changeSet>
+    <changeSet id="5" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_PRODUCT_BELONGED_BRAND" tableName="PRODUCT">
+            <column name="BELONGED_BRAND_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="BELONGED_BRAND_ID" baseTableName="PRODUCT"
+                                 constraintName="FK_PRODUCT_ON_BELONGED_BRAND" referencedColumnNames="ID"
+                                 referencedTableName="BRAND"/>
+    </changeSet>
+    <changeSet id="6" author="yuvgenlife-jmix-app">
+        <createIndex indexName="IDX_PRODUCT_BELONGED_PRODUCT_TYPE" tableName="PRODUCT">
+            <column name="BELONGED_PRODUCT_TYPE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="BELONGED_PRODUCT_TYPE_ID" baseTableName="PRODUCT"
+                                 constraintName="FK_PRODUCT_ON_BELONGED_PRODUCT_TYPE" referencedColumnNames="ID"
+                                 referencedTableName="PRODUCT_TYPE"/>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="byu">
+        <addColumn tableName="COMPANY">
+            <column name="PREVIOUS_NAMES" type="VARCHAR(255)"  defaultValue=""/>
+            <column name="IF_CONTACTED" type="BOOLEAN"/>
+            <column name="COMPANY_SOCIAL1" type="VARCHAR(155)"  defaultValue=""/>
+            <column name="COMPANY_SOCIAL2" type="VARCHAR(155)"  defaultValue=""/>
+            <column name="COMPANY_SOCIAL3" type="VARCHAR(155)"  defaultValue=""/>
+            <column name="COMPANY_REVIEW_URL1" type="VARCHAR(255)"  defaultValue=""/>
+            <column name="COMPANY_REVIEW_URL2" type="VARCHAR(255)"  defaultValue=""/>
+        </addColumn>
+        <addColumn tableName="STORE">
+            <column name="PREVIOUS_NAMES" type="VARCHAR(255)"  defaultValue=""/>
+            <column name="IF_CONTACTED" type="BOOLEAN"/>
+            <column name="COMPANY_SOCIAL1" type="VARCHAR(155)"  defaultValue=""/>
+            <column name="COMPANY_SOCIAL2" type="VARCHAR(155)"  defaultValue=""/>
+            <column name="COMPANY_SOCIAL3" type="VARCHAR(155)"  defaultValue=""/>
+            <column name="COMPANY_REVIEW_URL1" type="VARCHAR(255)"  defaultValue=""/>
+            <column name="COMPANY_REVIEW_URL2" type="VARCHAR(255)"  defaultValue=""/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

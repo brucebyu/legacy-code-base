@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="byu">
+        <addColumn tableName="BRAND">
+            <column name="DIRECT_DESC_URL" type="VARCHAR(200)"/>
+        </addColumn>
+        <addColumn tableName="BRAND">
+            <column name="NOTES" type="VARCHAR(350)"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

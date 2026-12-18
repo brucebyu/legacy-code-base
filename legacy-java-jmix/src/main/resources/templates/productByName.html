@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head"></head>
+
+<body>
+<div>
+    <div class="home-container">
+        <header th:replace="fragments :: header('black-color')"></header>
+
+        <main class="home-main">
+            <div class="section-container-new3">
+                <div class="home-max-width5 max-content-container">
+                    <div class="home-text-nav-container home-showcase-container">
+                        <span class="home-text-nav-line" data-pagefind-ignore>
+                            <span class="hide-the-home"><a href="/index.html" th:href="@{|${rootPath}/index|}">Home</a> / </span><a href="#" th:href="@{|${rootPath}/${subject}#cat|}"><span th:text="${#strings.capitalize(subject)}"></span></a> /
+                            <a href="#" th:href="${rootPath+productCatPath +productCatUrl}"><span th:text="${productCatName}">product cat name</span></a> /
+                            <a href="#" th:href="${rootPath+productTypePath+productTypeUrl}"><span th:text="${productTypeName}">product type name</span></a>
+                        </span>
+                    </div>
+
+                    <div class="home-text54-new  home-showcase-container green-link">
+                        <div>
+                            <h1  class="home-text54-new" th:text="${productDto2.brandName + ' ' + productDto2.productName}" data-pagefind-weight="8">product name</h1>
+
+                            <span>
+                                Manufacturer:
+                            </span>
+                            <a th:href="${rootPath + companyPath+ productDto2.brandUrl}"><span class="vegan-symbol" th:text="${productDto2.companyName}">company name</span></a>
+
+                            <br/>
+                            <span>
+                                Brand Country of Origin:
+                            </span>
+                            <a th:href="${ rootPath + worldCatPath + productDto2.prodCountry.getNameUrl()}"><span th:text="${productDto2.prodCountry.name}">country name</span></a>
+
+                            <br/>
+                            <span>
+                                Official Product Description:
+                            </span>
+                            <a th:href="${productDto2.directDescUrl}" rel="noopener nofollow" target="_blank"> 🔗 </a>
+                            <br/>
+
+                            <th:block th:if="${not #strings.isEmpty(productDto2.productFormat)}">
+                                <span>
+                                    Product Format:
+                                </span>
+                                <span th:text="${productDto2.productFormat}">format</span>
+                                <br/>
+                            </th:block>
+
+                            <th:block th:if="${productDto2.openFoodFactsUrl != null and productDto2.openFoodFactsUrl  != ''}">
+                                <span>
+                                    Open Food Facts Info:
+                                </span>
+                                <span>
+                                    <a th:href="${productDto2.openFoodFactsUrl}" rel="noopener nofollow" target="_blank">🔗 </a>
+                                </span>
+                                <br/>
+                            </th:block>
+
+                            <th:block  th:if="${productDto2.abillionReviewUrl != null and productDto2.abillionReviewUrl !=''}">
+                                <span>
+                                    abillion Review:
+                                </span>
+                                <span>
+                                    <a th:href="${productDto2.abillionReviewUrl}" rel="noopener nofollow" target="_blank">🔗 </a>
+                                </span>
+                                <br/>
+                            </th:block>
+
+                            <th:block th:if="${productDto2.featureAreaList.size}> 0">
+                                <br/>
+                                <span>
+                                    Major Product Features:
+                                </span>
+                                <ul class="home-ul-product">
+                                    <li th:each="data: ${productDto2.featureAreaList}">
+                                        <span th:text="${data.name}">item</span>
+                                        <th:block th:if="${not #strings.isEmpty(data.value1)}">
+                                            <a th:href="${data.value1}"  rel="noopener nofollow" target="_blank"><img class="info-icon-img" alt="info" height="16" width="16" th:src="@{/images/icon-info.svg}"  /></a>
+                                        </th:block>
+                                        <th:block th:if="${not #strings.isEmpty(data.value2)}">
+                                            <span> - </span>
+                                            <span th:text="${data.value2}">item</span>&nbsp;
+                                        </th:block>
+                                    </li>
+                                </ul>
+                            </th:block>
+
+                            <th:block th:if="${not #strings.isEmpty(productDto2.directSellUrl )}">
+                                <br/>
+                                <span>Buy Direct From Manufacturer's website:  </span><a th:href="${productDto2.directSellUrl}" rel="noopener nofollow" target="_blank">🔗 </a>
+                                <br/>
+                                <th:block th:if="${productDto2.directSellRegion != null and productDto2.directSellRegion != ''}">
+                                    <span>Shipping to:  </span><span th:text="${productDto2.directSellRegion}">regions</span>
+                                    <br/>
+                                </th:block>
+                                <br/>
+                            </th:block>
+
+                            <th:block th:if="${productDto2.hasAmazonStore}">
+                                <br/>
+                                <span>Buy Direct From Manufacturer's Online Market Places:</span>
+                                <ul class="home-ul-product">
+                                    <li th:if="${productDto2.amazonUsUrl != null and productDto2.amazonUsUrl !=''}">
+                                        <a th:href="${productDto2.amazonUsUrl}" rel="noopener" target="_blanTindivanamk"><span th:text="${productDto2.getMarketPlaceName(productDto2.amazonUsUrl)}">Default Market Place</span> </a>
+                                    </li>
+                                    <li th:if="${productDto2.amazonCaUrl != null and productDto2.amazonCaUrl !=''}">
+                                        <a th:href="${productDto2.amazonCaUrl}" rel="noopener nofollow" target="_blank"><span th:text="${productDto2.getMarketPlaceName(productDto2.amazonCaUrl)}">Default Market Place</span> </a>
+                                    </li>
+                                    <li th:if="${productDto2.amazonUkUrl != null and productDto2.amazonUkUrl !=''}">
+                                        <a th:href="${productDto2.amazonUkUrl}" rel="noopener nofollow" target="_blank"><span th:text="${productDto2.getMarketPlaceName(productDto2.amazonUkUrl)}">Default Market Place</span> </a>
+                                    </li>
+                                    <li th:if="${productDto2.amazonAuUrl != null and productDto2.amazonAuUrl !=''}">
+                                        <a th:href="${productDto2.amazonAuUrl}" rel="noopener nofollow" target="_blank"><span th:text="${productDto2.getMarketPlaceName(productDto2.amazonAuUrl)}">Default Market Place</span> </a>
+                                    </li>
+                                </ul>
+                            </th:block>
+
+                            <th:block th:if="${!#maps.isEmpty(productDto2.storeSellUrlMap)}">
+                                <br/>
+                                 <span>Buy from Retailers:</span>
+                                <ul class="home-ul-product">
+                                    <li th:each="data: ${productDto2.storeSellUrlMap}">
+                                        <a th:href="${data.value}" rel="noopener nofollow" target="_blank"> <span th:text="${data.key}">item</span></a>
+                                    </li>
+                                </ul>
+                            </th:block>
+                        </div>
+                    </div>
+                    <div  class="home-text-small" data-pagefind-ignore >
+                        <br/>
+                        Disclaimer:
+                        <br/>
+                        <span th:text="${disclaimer}">disclaimer</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <div  th:replace="fragments :: footer"></div>
+    </div>
+</div>
+<div th:data-filter-tag-1="${#strings.capitalize(subject)+' products'}" data-pagefind-filter="tag[data-filter-tag-1]"></div>
+<div th:replace="fragments :: scripts">
+    <script src="../static/js/responsive-menu.js"></script>
+</div>
+</body>
+</html>
