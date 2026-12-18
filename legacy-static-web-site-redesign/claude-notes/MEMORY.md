@@ -18,7 +18,7 @@
 - [Live data in production](yuveganlife-live-data.md) — no data-age notes ("2023–2024 records"); footer row = one line on the left (copyright + photo line)
 - [Hover colors](yuveganlife-hover-colors.md) — one site-wide hover since 2026-12-14: --hover rust everywhere, footer Pollen, home dark cities band unchanged; never per-page hover rules
 - [Article title lines](yuveganlife-article-title-lines.md) — longest line first, then shorter (hand-set breaks); 38px on desktop; three lines at most
-- [City pages](yuveganlife-city-pages.md) — group by type then names, live site wording, Animals then Veganism first; keep live data when redesigning; no repeated lists
+- [City pages](yuveganlife-city-pages.md) — group by type then names, live site wording, Animals then Veganism first; keep live data when redesigning; no repeated lists; a business with company + store page counts once (BR-1)
 - [Step by step](yuveganlife-step-by-step.md) — no unasked mock-ups; discuss one step, update the real pages after a yes, then the next
 - [Resources pages](yuveganlife-resources-pages.md) — aigc-tools.html is the model for link pages; entity pages separate; design/CSS only, ignore newer live content; no path line above title; links as live-site wrapping boxes, not columns
 - [Detail page header](yuveganlife-detail-page-header.md) — hero photos only on top-level pages; category, type, service pages open like canada.html (no photo); never group by kind ("Places to eat", "Stays")
@@ -29,6 +29,6 @@
 - [Test page set](yuveganlife-test-page-set.md) — refactor checks: one page per template (artisan-grains company + product, a service, resource, article, Canada, BC, Vancouver, all top pages), desktop only; never all 942 pages
 - [Test only named pages](yuveganlife-test-only-named-pages.md) — CSS checks only on pages the owner names; owner will delete the rest
 - [Refactor 2026-12-15](yuveganlife-refactor-2026-12-15.md) — full CSS/HTML/JS clean-up done; backup folder kept; category pages left alone
-- [Architecture plan](yuveganlife-architecture-plan.md) — 2026-12-15: D1, static daily build, zh subdomain, no Pagefind, PWA favourites; see "architeture design discussion.html"; record only when asked
+- [Architecture plan](yuveganlife-architecture-plan.md) — 2026-12-15: D1, static build every 3 h, Hono SSG + JSX in TypeScript on GitHub Actions, two D1 databases content/users, skip empty builds (2026-12-17), zh subdomain, no Pagefind, user portal in the site instead of PWA (2026-12-17); see "architeture design discussion.html"; record only when asked
 - [Product tables](yuveganlife-product-tables.md) — prod columns and order on product type pages, never invented columns; same table even for one product
 - [Clean up copy](yuveganlife-cleanup-copy.md) — 2026-12-15 second clean-up in "... - Clean up" copy; jumps 24px under header, World 32px, ?type=/?show= removed; hero settings via --oa-foot/--oa-align/modifiers

@@ -11,4 +11,6 @@ On 2026-12-12 the owner chose for city pages: group by type first, then business
 
 **How to apply:** before redesigning a page type, compare with the live page and keep its grouping, wording and data. Avoid showing the same list twice on a page. See [[yuveganlife-hover-colors]], [[yuveganlife-live-data]].
 
+On 2026-12-17 the owner made it a business rule (BR-1 in `legacy-code-base/Docs/REQUIREMENTS.md`): a business counts once in a city's total and in a section count, even with both a company page and a store page (Eternal Abundance; Vancouver = 122).
+
 On 2026-12-13 the owner had every "Vegan options" label removed: only fully vegan companies get a mark (Ⓥ, "Fully vegan"); no mark means not fully vegan, and nothing else is shown.

@@ -1,0 +1,1323 @@
+{
+  "source": "Extracted from the approved new-design sample world/canada/british-columbia/vancouver.html (2026-12-17). Stand-in for D1.",
+  "site": {
+    "directory": {
+      "food": 640,
+      "lifestyle": 261,
+      "services": 1181
+    }
+  },
+  "place": {
+    "country": {
+      "name": "Canada",
+      "listings": 383
+    },
+    "state": {
+      "name": "British Columbia",
+      "listings": 230
+    },
+    "city": {
+      "name": "Vancouver"
+    }
+  },
+  "rows": [
+    {
+      "section": "animals",
+      "type": "Animal advocacy data analysis and research",
+      "kind": "org",
+      "slug": "vancouver-humane-society",
+      "name": "Vancouver Humane Society"
+    },
+    {
+      "section": "animals",
+      "type": "Animal advocacy education and training",
+      "kind": "org",
+      "slug": "vancouver-humane-society",
+      "name": "Vancouver Humane Society"
+    },
+    {
+      "section": "animals",
+      "type": "Animal care service",
+      "kind": "org",
+      "slug": "the-bunny-cafe",
+      "name": "The Bunny Cafe"
+    },
+    {
+      "section": "animals",
+      "type": "Animal right activities and campaigns",
+      "kind": "org",
+      "slug": "liberation-bc",
+      "name": "Liberation BC"
+    },
+    {
+      "section": "animals",
+      "type": "Animal right activities and campaigns",
+      "kind": "org",
+      "slug": "vancouver-humane-society",
+      "name": "Vancouver Humane Society"
+    },
+    {
+      "section": "animals",
+      "type": "Animal right grant and funding",
+      "kind": "org",
+      "slug": "liberation-bc",
+      "name": "Liberation BC"
+    },
+    {
+      "section": "animals",
+      "type": "Veterinary assistance service",
+      "kind": "org",
+      "slug": "vancouver-humane-society",
+      "name": "Vancouver Humane Society"
+    },
+    {
+      "section": "veganism",
+      "type": "Free vegan meal, food, veggies, and services",
+      "kind": "org",
+      "slug": "sprouts-cafe",
+      "name": "Sprouts Cafe"
+    },
+    {
+      "section": "veganism",
+      "type": "Vegan outreach, events and programs",
+      "kind": "org",
+      "slug": "earthsave-canada",
+      "name": "Earthsave Canada"
+    },
+    {
+      "section": "veganism",
+      "type": "Vegan outreach, events and programs",
+      "kind": "org",
+      "slug": "ecoluxluv-communications",
+      "name": "EcoLuxLuv Communications"
+    },
+    {
+      "section": "veganism",
+      "type": "Vegan outreach, events and programs",
+      "kind": "org",
+      "slug": "liberation-bc",
+      "name": "Liberation BC"
+    },
+    {
+      "section": "veganism",
+      "type": "Vegan outreach, events and programs",
+      "kind": "org",
+      "slug": "peace",
+      "name": "Peace"
+    },
+    {
+      "section": "veganism",
+      "type": "Vegan outreach, events and programs",
+      "kind": "org",
+      "slug": "vegan-family-kitchen",
+      "name": "Vegan Family Kitchen"
+    },
+    {
+      "section": "veganism",
+      "type": "Vegan social and networking",
+      "kind": "org",
+      "slug": "iskovychcom",
+      "name": "ISKOVYCH.COM"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan bakeries",
+      "kind": "org",
+      "slug": "breathe-kitchen",
+      "name": "brEAThe Kitchen"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan bakeries",
+      "kind": "org",
+      "slug": "contrarian-bakehouse",
+      "name": "Contrarian Bakehouse"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan bakeries",
+      "kind": "org",
+      "slug": "darling-bakery",
+      "name": "Darling Bakery"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan bakeries",
+      "kind": "org",
+      "slug": "dough-and-co",
+      "name": "Dough & Co"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan bakeries",
+      "kind": "org",
+      "slug": "edible-flours",
+      "name": "Edible Flours"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan bakeries",
+      "kind": "org",
+      "slug": "la-bakeria-bakeshop",
+      "name": "La Bakeria Bakeshop"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan bakeries",
+      "kind": "org",
+      "slug": "level-v-bakery",
+      "name": "Level V Bakery"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan bakeries",
+      "kind": "org",
+      "slug": "rika-plant-kitchen",
+      "name": "Rika Plant Kitchen"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan bakeries",
+      "kind": "org",
+      "slug": "to-live-for-bakery",
+      "name": "To Live For Bakery"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan bakeries",
+      "kind": "org",
+      "slug": "vogue-cakes",
+      "name": "Vogue Cakes"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "am-cafe",
+      "name": "AM Cafe"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "catfe",
+      "name": "Catfe"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "eternal-abundance",
+      "name": "Eternal Abundance"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "feast-and-fallow",
+      "name": "Feast & Fallow"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "kokomo",
+      "name": "Kokomo"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "kokomo-kitsilano",
+      "name": "Kokomo Kitsilano"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "nuttea",
+      "name": "Nuttea"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "sprouts-cafe",
+      "name": "Sprouts Cafe"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "the-bunny-cafe",
+      "name": "The Bunny Cafe"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "the-juice-truck-cambie",
+      "name": "The Juice Truck, Cambie"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "the-juice-truck-main-street",
+      "name": "The Juice Truck, Main Street"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "the-juice-truck-mount-pleasant",
+      "name": "The Juice Truck, Mount Pleasant"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "the-juice-truck-yaletown",
+      "name": "The Juice Truck, Yaletown"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "whisk-premium-matcha",
+      "name": "Whisk Premium Matcha"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cafe, tea, and juice bar",
+      "kind": "org",
+      "slug": "zimt-chocolates",
+      "name": "Zimt Chocolates"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan dessert shops",
+      "kind": "org",
+      "slug": "me-tarts",
+      "name": "Me Tarts"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan food stands",
+      "kind": "org",
+      "slug": "planetary-kitchen",
+      "name": "Planetary Kitchen"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan food trucks",
+      "kind": "org",
+      "slug": "chickpea-food-truck",
+      "name": "Chickpea Food Truck"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan food trucks",
+      "kind": "org",
+      "slug": "coco-van-ice-cream-rolls",
+      "name": "Coco Van Ice Cream Rolls"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan food trucks",
+      "kind": "org",
+      "slug": "cofu-vegan-ramen",
+      "name": "COFU Vegan Ramen"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan food trucks",
+      "kind": "org",
+      "slug": "good-dogs-plant-foods",
+      "name": "Good Dogs Plant Foods"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan food trucks",
+      "kind": "org",
+      "slug": "planted-love-food-truck",
+      "name": "Planted Love Food Truck"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan ice cream shops",
+      "kind": "org",
+      "slug": "softie-and-co",
+      "name": "Softie & Co"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan pop-up",
+      "kind": "org",
+      "slug": "baen-burger-bar",
+      "name": "Baen Burger Bar"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "chickpea",
+      "name": "Chickpea"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "cofu-pressed-sushi",
+      "name": "Cofu Pressed Sushi"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "cofu-pressed-sushi-chinatown",
+      "name": "Cofu Pressed Sushi, Chinatown"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "folke",
+      "name": "Folke"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "meet-in-gastown",
+      "name": "Meet in Gastown"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "meet-in-yaletown",
+      "name": "Meet in Yaletown"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "meet-on-main",
+      "name": "Meet on Main"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "mila",
+      "name": "MILA"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "odd-burger-on-main",
+      "name": "Odd Burger on Main"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "the-cider-house",
+      "name": "The Cider House"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "the-hestia-veggie",
+      "name": "The Hestia Veggie"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "the-pizza-castle-and-indian-curry",
+      "name": "The Pizza Castle and Indian Curry"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "vegan-pizza-house",
+      "name": "Vegan Pizza House"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "vegan-shoku",
+      "name": "Vegan Shoku"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "viet-family",
+      "name": "Viet Family"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan restaurants",
+      "kind": "org",
+      "slug": "virtuous-pie",
+      "name": "Virtuous Pie"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan takeout",
+      "kind": "org",
+      "slug": "khoe",
+      "name": "Khoe"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan takeout",
+      "kind": "org",
+      "slug": "operation-sunshine",
+      "name": "Operation Sunshine"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan takeout",
+      "kind": "org",
+      "slug": "tama-organic-life",
+      "name": "Tama Organic Life"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan takeout",
+      "kind": "org",
+      "slug": "vegan-pudding-and-co",
+      "name": "Vegan Pudding & Co."
+    },
+    {
+      "section": "eats",
+      "type": "Vegan meal delivery",
+      "kind": "org",
+      "slug": "long-live-mac--cheeze",
+      "name": "Long Live Mac + Cheeze"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan meal delivery",
+      "kind": "org",
+      "slug": "planted-meals",
+      "name": "Planted Meals"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan meal prep delivery",
+      "kind": "org",
+      "slug": "chomp-vegan-eatery",
+      "name": "Chomp Vegan Eatery"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan meal prep delivery",
+      "kind": "org",
+      "slug": "terracotta-tummy",
+      "name": "Terracotta Tummy"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan pet meal delivery",
+      "kind": "org",
+      "slug": "virchew",
+      "name": "Virchew"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan catering",
+      "kind": "org",
+      "slug": "chickpea",
+      "name": "Chickpea"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan catering",
+      "kind": "org",
+      "slug": "cofu-pressed-sushi",
+      "name": "Cofu Pressed Sushi"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan catering",
+      "kind": "org",
+      "slug": "good-dogs-plant-foods",
+      "name": "Good Dogs Plant Foods"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan catering",
+      "kind": "org",
+      "slug": "khoe",
+      "name": "Khoe"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan catering",
+      "kind": "org",
+      "slug": "kokomo",
+      "name": "Kokomo"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan catering",
+      "kind": "org",
+      "slug": "kulas-kitchen",
+      "name": "Kula's Kitchen"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan catering",
+      "kind": "org",
+      "slug": "the-juice-truck-mount-pleasant",
+      "name": "The Juice Truck, Mount Pleasant"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan catering",
+      "kind": "org",
+      "slug": "viet-family",
+      "name": "Viet Family"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan meal prep service",
+      "kind": "org",
+      "slug": "veggilicious-catering",
+      "name": "Veggilicious Catering"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan meal planning",
+      "kind": "org",
+      "slug": "vegan-family-kitchen",
+      "name": "Vegan Family Kitchen"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cooking education and training programs",
+      "kind": "org",
+      "slug": "vegan-family-kitchen",
+      "name": "Vegan Family Kitchen"
+    },
+    {
+      "section": "eats",
+      "type": "Vegan cooking education and training programs",
+      "kind": "org",
+      "slug": "veggilicious-catering",
+      "name": "Veggilicious Catering"
+    },
+    {
+      "section": "shops",
+      "type": "Vegan ethical stores",
+      "kind": "store",
+      "slug": "friend-and-faux",
+      "name": "Friend and Faux"
+    },
+    {
+      "section": "shops",
+      "type": "Vegan grocery stores",
+      "kind": "store",
+      "slug": "eternal-abundance",
+      "name": "Eternal Abundance"
+    },
+    {
+      "section": "shops",
+      "type": "Vegan grocery stores",
+      "kind": "store",
+      "slug": "the-juice-truck-market",
+      "name": "The Juice Truck Market"
+    },
+    {
+      "section": "shops",
+      "type": "Vegan grocery stores",
+      "kind": "store",
+      "slug": "vegan-supply",
+      "name": "Vegan Supply"
+    },
+    {
+      "section": "shops",
+      "type": "Vegan grocery stores",
+      "kind": "store",
+      "slug": "vegano-foods",
+      "name": "Vegano Foods"
+    },
+    {
+      "section": "shops",
+      "type": "Vegan pet food store",
+      "kind": "store",
+      "slug": "the-bunny-cafe-store",
+      "name": "The Bunny Cafe Store"
+    },
+    {
+      "section": "products",
+      "type": "Breakfast cereals",
+      "kind": "org",
+      "slug": "the-juice-truck",
+      "name": "The Juice Truck"
+    },
+    {
+      "section": "products",
+      "type": "Condiments",
+      "kind": "org",
+      "slug": "cofu-pressed-sushi",
+      "name": "Cofu"
+    },
+    {
+      "section": "products",
+      "type": "Condiments",
+      "kind": "org",
+      "slug": "ms-lees-natural-foods",
+      "name": "Ms Lee’s Natural Foods"
+    },
+    {
+      "section": "products",
+      "type": "Condiments",
+      "kind": "org",
+      "slug": "habibis-mediterranean-foods",
+      "name": "Habibi's"
+    },
+    {
+      "section": "products",
+      "type": "Dairy alternatives",
+      "kind": "org",
+      "slug": "yoggu",
+      "name": "Yoggu!"
+    },
+    {
+      "section": "products",
+      "type": "Dairy alternatives",
+      "kind": "org",
+      "slug": "bettermood-food-corporation",
+      "name": "Bettermoo(d)"
+    },
+    {
+      "section": "products",
+      "type": "Desserts",
+      "kind": "org",
+      "slug": "me-tarts",
+      "name": "Me Tarts"
+    },
+    {
+      "section": "products",
+      "type": "Desserts",
+      "kind": "org",
+      "slug": "noras",
+      "name": "Nora’s"
+    },
+    {
+      "section": "products",
+      "type": "Desserts",
+      "kind": "org",
+      "slug": "say-hello-sweets",
+      "name": "Say Hello"
+    },
+    {
+      "section": "products",
+      "type": "Desserts",
+      "kind": "org",
+      "slug": "vegan-pudding-and-co",
+      "name": "Vegan Pudding & Co."
+    },
+    {
+      "section": "products",
+      "type": "Drinks",
+      "kind": "org",
+      "slug": "the-juice-truck",
+      "name": "The Juice Truck"
+    },
+    {
+      "section": "products",
+      "type": "Herbs and teas",
+      "kind": "org",
+      "slug": "whisk-premium-matcha",
+      "name": "Whisk Premium Matcha"
+    },
+    {
+      "section": "products",
+      "type": "Meat alternatives",
+      "kind": "org",
+      "slug": "big-mountain-foods-ltd",
+      "name": "Big Mountain"
+    },
+    {
+      "section": "products",
+      "type": "Meat alternatives",
+      "kind": "org",
+      "slug": "kulas-kitchen",
+      "name": "Kula"
+    },
+    {
+      "section": "products",
+      "type": "Meat alternatives",
+      "kind": "org",
+      "slug": "planetary-kitchen",
+      "name": "Planetary"
+    },
+    {
+      "section": "products",
+      "type": "Meat alternatives",
+      "kind": "org",
+      "slug": "yumasoy-foods-ltd",
+      "name": "Om Noms"
+    },
+    {
+      "section": "products",
+      "type": "Pet food",
+      "kind": "org",
+      "slug": "no-furries-delights",
+      "name": "No Furries Delights"
+    },
+    {
+      "section": "products",
+      "type": "Pet food",
+      "kind": "org",
+      "slug": "root-and-tail-pet-nutrition",
+      "name": "Root & Tail Pet Nutrition"
+    },
+    {
+      "section": "products",
+      "type": "Pet food",
+      "kind": "org",
+      "slug": "virchew",
+      "name": "Virchew"
+    },
+    {
+      "section": "products",
+      "type": "Pet food",
+      "kind": "org",
+      "slug": "vivus-pets-inc",
+      "name": "Vivus"
+    },
+    {
+      "section": "products",
+      "type": "Seasonings and spices",
+      "kind": "org",
+      "slug": "kove-ocean-foods",
+      "name": "Kove"
+    },
+    {
+      "section": "products",
+      "type": "Snacks",
+      "kind": "org",
+      "slug": "chella-foods",
+      "name": "Chella"
+    },
+    {
+      "section": "products",
+      "type": "Snacks",
+      "kind": "org",
+      "slug": "kove-ocean-foods",
+      "name": "Kove"
+    },
+    {
+      "section": "products",
+      "type": "Snacks",
+      "kind": "org",
+      "slug": "level-v-bakery",
+      "name": "Level V Bakery"
+    },
+    {
+      "section": "products",
+      "type": "Snacks",
+      "kind": "org",
+      "slug": "panela-lemon",
+      "name": "Panela Lemon"
+    },
+    {
+      "section": "products",
+      "type": "Snacks",
+      "kind": "org",
+      "slug": "rebel-food-company",
+      "name": "Rebel"
+    },
+    {
+      "section": "products",
+      "type": "Snacks",
+      "kind": "org",
+      "slug": "saviour",
+      "name": "Saviour"
+    },
+    {
+      "section": "products",
+      "type": "Snacks",
+      "kind": "org",
+      "slug": "smart-bites-snacks",
+      "name": "Smart Bites"
+    },
+    {
+      "section": "products",
+      "type": "Soy and wheat protein",
+      "kind": "org",
+      "slug": "big-mountain-foods-ltd",
+      "name": "Big Mountain"
+    },
+    {
+      "section": "products",
+      "type": "Sport nutrition",
+      "kind": "org",
+      "slug": "plantfuel",
+      "name": "PLANTFUEL"
+    },
+    {
+      "section": "products",
+      "type": "Sugar and natural sweetener",
+      "kind": "org",
+      "slug": "panela-lemon",
+      "name": "Panela Lemon"
+    },
+    {
+      "section": "products",
+      "type": "Supplements and vitamins",
+      "kind": "org",
+      "slug": "nested-naturals-supplements",
+      "name": "Nested Naturals"
+    },
+    {
+      "section": "products",
+      "type": "Supplements and vitamins",
+      "kind": "org",
+      "slug": "naturelo-premium-supplements",
+      "name": "NATURELO"
+    },
+    {
+      "section": "products",
+      "type": "Supplements and vitamins",
+      "kind": "org",
+      "slug": "senzu-health",
+      "name": "Senzu"
+    },
+    {
+      "section": "products",
+      "type": "Sweets and chocolates",
+      "kind": "org",
+      "slug": "glow-chocolate",
+      "name": "GLOW"
+    },
+    {
+      "section": "products",
+      "type": "Sweets and chocolates",
+      "kind": "org",
+      "slug": "karmavore-superfoods",
+      "name": "Karmavore Superfoods"
+    },
+    {
+      "section": "products",
+      "type": "Sweets and chocolates",
+      "kind": "org",
+      "slug": "living-lotus-chocolate",
+      "name": "Living Lotus Chocolate"
+    },
+    {
+      "section": "products",
+      "type": "Sweets and chocolates",
+      "kind": "org",
+      "slug": "whisk-premium-matcha",
+      "name": "Whisk Premium Matcha"
+    },
+    {
+      "section": "products",
+      "type": "Sweets and chocolates",
+      "kind": "org",
+      "slug": "zimt-chocolates",
+      "name": "Zimt Chocolates"
+    },
+    {
+      "section": "products",
+      "type": "Vegan nutrition",
+      "kind": "org",
+      "slug": "naturelo-premium-supplements",
+      "name": "NATURELO"
+    },
+    {
+      "section": "products",
+      "type": "Veggies",
+      "kind": "org",
+      "slug": "san-remo-food-importers-ltd",
+      "name": "San Remo"
+    },
+    {
+      "section": "products",
+      "type": "Wraps",
+      "kind": "org",
+      "slug": "brightside-foods",
+      "name": "Brightside Foods"
+    },
+    {
+      "section": "products",
+      "type": "Bags",
+      "kind": "org",
+      "slug": "kokomo",
+      "name": "Kokomo"
+    },
+    {
+      "section": "products",
+      "type": "Bags",
+      "kind": "org",
+      "slug": "say-hello-sweets",
+      "name": "Say Hello"
+    },
+    {
+      "section": "products",
+      "type": "Bags",
+      "kind": "org",
+      "slug": "vancouver-humane-society",
+      "name": "Vancouver Humane Society"
+    },
+    {
+      "section": "products",
+      "type": "Body care",
+      "kind": "org",
+      "slug": "hello-sunday",
+      "name": "Hello Sunday"
+    },
+    {
+      "section": "products",
+      "type": "Clothing",
+      "kind": "org",
+      "slug": "kokomo",
+      "name": "Kokomo"
+    },
+    {
+      "section": "products",
+      "type": "Makeup",
+      "kind": "org",
+      "slug": "tintery-brow",
+      "name": "Tintery"
+    },
+    {
+      "section": "products",
+      "type": "Shoes",
+      "kind": "org",
+      "slug": "vessi",
+      "name": "Vessi"
+    },
+    {
+      "section": "products",
+      "type": "Shoes",
+      "kind": "org",
+      "slug": "voes-and-co",
+      "name": "Voes & Co"
+    },
+    {
+      "section": "products",
+      "type": "Skin care",
+      "kind": "org",
+      "slug": "hello-sunday",
+      "name": "Hello Sunday"
+    },
+    {
+      "section": "products",
+      "type": "Fashion makers",
+      "kind": "org",
+      "slug": "grounded-people-apparel-inc",
+      "name": "Grounded People Apparel Inc."
+    },
+    {
+      "section": "services",
+      "type": "Marketing and content writing",
+      "kind": "org",
+      "slug": "ecoluxluv-communications",
+      "name": "EcoLuxLuv Communications"
+    },
+    {
+      "section": "services",
+      "type": "Marketing and content writing",
+      "kind": "org",
+      "slug": "sandra-nomoto",
+      "name": "Sandra Nomoto"
+    },
+    {
+      "section": "services",
+      "type": "Marketing and content writing",
+      "kind": "org",
+      "slug": "piquant-marketing",
+      "name": "Piquant Marketing"
+    },
+    {
+      "section": "services",
+      "type": "PR and Communication",
+      "kind": "org",
+      "slug": "sandra-nomoto",
+      "name": "Sandra Nomoto"
+    },
+    {
+      "section": "services",
+      "type": "Professional coaching",
+      "kind": "org",
+      "slug": "piquant-marketing",
+      "name": "Piquant Marketing"
+    },
+    {
+      "section": "services",
+      "type": "Services for authors",
+      "kind": "org",
+      "slug": "sandra-nomoto",
+      "name": "Sandra Nomoto"
+    },
+    {
+      "section": "services",
+      "type": "Social media service",
+      "kind": "org",
+      "slug": "ecoluxluv-communications",
+      "name": "EcoLuxLuv Communications"
+    },
+    {
+      "section": "services",
+      "type": "Social media service",
+      "kind": "org",
+      "slug": "plnt-life",
+      "name": "Plnt Life"
+    },
+    {
+      "section": "services",
+      "type": "Social media service",
+      "kind": "org",
+      "slug": "piquant-marketing",
+      "name": "Piquant Marketing"
+    },
+    {
+      "section": "services",
+      "type": "Vegan beauty salons",
+      "kind": "org",
+      "slug": "lily-and-roo",
+      "name": "Lily & Roo"
+    },
+    {
+      "section": "services",
+      "type": "Vegan business and professional networking",
+      "kind": "org",
+      "slug": "iskovychcom",
+      "name": "ISKOVYCH.COM"
+    },
+    {
+      "section": "services",
+      "type": "Vegan business and professional networking",
+      "kind": "org",
+      "slug": "veg-networking-canada",
+      "name": "VEG Networking Canada"
+    },
+    {
+      "section": "services",
+      "type": "Vegan business consulting",
+      "kind": "org",
+      "slug": "iskovychcom",
+      "name": "ISKOVYCH.COM"
+    },
+    {
+      "section": "services",
+      "type": "Vegan business consulting",
+      "kind": "org",
+      "slug": "plnt-life",
+      "name": "Plnt Life"
+    },
+    {
+      "section": "services",
+      "type": "Vegan business consulting",
+      "kind": "org",
+      "slug": "veggilicious-catering",
+      "name": "Veggilicious Catering"
+    },
+    {
+      "section": "services",
+      "type": "Vegan business consulting",
+      "kind": "org",
+      "slug": "vancouver-humane-society",
+      "name": "Vancouver Humane Society"
+    },
+    {
+      "section": "services",
+      "type": "Vegan cleaning service",
+      "kind": "org",
+      "slug": "leo-clean",
+      "name": "Leo Clean"
+    },
+    {
+      "section": "services",
+      "type": "Vegan event planning and organizing",
+      "kind": "org",
+      "slug": "planted-expo",
+      "name": "Planted Expo"
+    },
+    {
+      "section": "services",
+      "type": "Vegan graphic design",
+      "kind": "org",
+      "slug": "joy-lopes",
+      "name": "Joy Lopes"
+    },
+    {
+      "section": "services",
+      "type": "Vegan graphic design",
+      "kind": "org",
+      "slug": "plnt-life",
+      "name": "Plnt Life"
+    },
+    {
+      "section": "services",
+      "type": "Vegan graphic design",
+      "kind": "org",
+      "slug": "piquant-marketing",
+      "name": "Piquant Marketing"
+    },
+    {
+      "section": "services",
+      "type": "Vegan informational sites",
+      "kind": "org",
+      "slug": "vancouver-humane-society",
+      "name": "Vancouver Humane Society"
+    },
+    {
+      "section": "services",
+      "type": "Vegan media production",
+      "kind": "org",
+      "slug": "plnt-life",
+      "name": "Plnt Life"
+    },
+    {
+      "section": "services",
+      "type": "Vegan nail salons",
+      "kind": "org",
+      "slug": "line-spa-and-polish",
+      "name": "Line Spa & Polish"
+    },
+    {
+      "section": "services",
+      "type": "Vegan news and magazines",
+      "kind": "org",
+      "slug": "ecoluxluv-communications",
+      "name": "EcoLuxLuv Communications"
+    },
+    {
+      "section": "services",
+      "type": "Vegan real estate service",
+      "kind": "org",
+      "slug": "kit-brown-realtor",
+      "name": "Kit Brown Realtor"
+    },
+    {
+      "section": "services",
+      "type": "Vegan tv shows and podcasts",
+      "kind": "org",
+      "slug": "earthsave-canada",
+      "name": "Earthsave Canada"
+    },
+    {
+      "section": "services",
+      "type": "Vegan tv shows and podcasts",
+      "kind": "org",
+      "slug": "veg-networking-canada",
+      "name": "VEG Networking Canada"
+    },
+    {
+      "section": "services",
+      "type": "Vegan tv shows and podcasts",
+      "kind": "org",
+      "slug": "vancouver-humane-society",
+      "name": "Vancouver Humane Society"
+    },
+    {
+      "section": "services",
+      "type": "Vegan web design",
+      "kind": "org",
+      "slug": "joy-lopes",
+      "name": "Joy Lopes"
+    },
+    {
+      "section": "health",
+      "type": "Health coaching",
+      "kind": "org",
+      "slug": "back-to-balance-nutrition",
+      "name": "Back to Balance Nutrition"
+    },
+    {
+      "section": "health",
+      "type": "Naturopathic services",
+      "kind": "org",
+      "slug": "dr-matthew-nagra",
+      "name": "Dr. Matthew Nagra"
+    },
+    {
+      "section": "health",
+      "type": "Plant-based healthcare and nutrition education",
+      "kind": "org",
+      "slug": "back-to-balance-nutrition",
+      "name": "Back to Balance Nutrition"
+    },
+    {
+      "section": "health",
+      "type": "Plant-based healthcare and nutrition education",
+      "kind": "org",
+      "slug": "planted-expo",
+      "name": "Planted Expo"
+    },
+    {
+      "section": "health",
+      "type": "Plant-based nutrition and health counselling",
+      "kind": "org",
+      "slug": "dr-matthew-nagra",
+      "name": "Dr. Matthew Nagra"
+    },
+    {
+      "section": "health",
+      "type": "Vegan nutrition coaching",
+      "kind": "org",
+      "slug": "back-to-balance-nutrition",
+      "name": "Back to Balance Nutrition"
+    },
+    {
+      "section": "health",
+      "type": "Vegan nutrition coaching",
+      "kind": "org",
+      "slug": "gorilla-food-coaching",
+      "name": "Gorilla Food Coaching"
+    }
+  ],
+  "events": [
+    {
+      "slug": "meatless-meetup",
+      "name": "Meatless Meetup",
+      "fullyVegan": true,
+      "month": "",
+      "duration": "Lunch",
+      "fee": "Paid",
+      "since": "2013"
+    },
+    {
+      "slug": "the-vegan-night-market",
+      "name": "The Vegan Night Market",
+      "fullyVegan": true,
+      "month": "Mar",
+      "duration": "1 night",
+      "fee": "Free",
+      "since": "2017"
+    },
+    {
+      "slug": "planted-expo-vancouver",
+      "name": "Planted Expo Vancouver",
+      "fullyVegan": true,
+      "month": "Jun",
+      "duration": "2 days",
+      "fee": "Paid",
+      "since": "2014"
+    },
+    {
+      "slug": "vancouver-vegan-festival",
+      "name": "Vancouver Vegan Festival",
+      "fullyVegan": true,
+      "month": "Sep",
+      "duration": "1 day",
+      "fee": "Free",
+      "since": "2016"
+    }
+  ]
+}

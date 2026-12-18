@@ -1,0 +1,3 @@
+# Copy to .dev.vars (not committed). Who is signed in when running locally without Cloudflare Access.
+# owner@localhost is an admin in the trial data; try editor@localhost or helper@localhost (moderator) too.
+DEV_USER_EMAIL=owner@localhost

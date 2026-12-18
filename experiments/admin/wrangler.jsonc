@@ -1,0 +1,15 @@
+// Trial only: runs locally with `wrangler dev` and a local D1. Never deployed.
+{
+  "name": "yuveganlife-admin-trial",
+  "main": "src/api/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "d1_databases": [
+    {
+      "binding": "CONTENT_DB",
+      "database_name": "yuveganlife-content",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
