@@ -1,0 +1,71 @@
+how to export all the data from table 
+
+When the user only clicks "Export" once and downloads a single combined CSV file. The 1,000-record chunking happens invisibly in the background inside the browser before triggering that one download.
+
+1. How It Works Under the Hood
+
+Instead of making the user click 10 times or making one giant request that could hit the 10 ms Worker CPU limit, React Admin's custom exporter function orchestrates the loop in the browser:
+1. User clicks "Export" once.
+2. Browser fetches in chunks: Your React Admin code requests page 1 (records 1–1,000), page 2 (records 1,001–2,000), up to page 10 (records 9,001–10,000) from your Worker API.
+3. Worker stays fast: Each of those 10 API calls only queries and serializes 1,000 rows from D1, taking ~1–2 ms of Worker CPU each (well below the 10 ms Free tier limit).
+4. Browser merges & downloads once: The browser combines all 10,000 records in memory, converts them to CSV using jsonexport, and triggers one single table.csv file download.
+
+2. Drop-In React Admin Exporter Example
+
+You can pass a custom exporter function to your React Admin <List> (or <Datagrid>) component to automate this for any large table:
+tsx
+import { List, Datagrid, TextField, downloadCSV } from 'react-admin';
+import jsonExport from 'jsonexport/dist';
+
+const chunkedExporter = async (
+  records: any[],
+  fetchRelatedRecords: any,
+  dataProvider: any,
+  resource: string
+) => {
+  const PAGE_SIZE = 1000;
+  let allData: any[] = [];
+  let page = 1;
+  let total = Infinity;
+
+  // Automatically loop in 1,000-row chunks until all records are fetched
+  while (allData.length < total) {
+    const { data, total: serverTotal } = await dataProvider.getList(resource, {
+      pagination: { page, perPage: PAGE_SIZE },
+      sort: { field: 'id', order: 'ASC' },
+      filter: {},
+    });
+
+    allData = allData.concat(data);
+    total = serverTotal ?? data.length;
+
+    if (data.length < PAGE_SIZE) break;
+    page++;
+  }
+
+  // Convert all 10,000 combined rows to CSV in the browser and download 1 file
+  jsonExport(allData, (err: Error, csv: string) => {
+    if (err) throw err;
+    downloadCSV(csv, `${resource}-export`);
+  });
+};
+
+export const OrdersList = () => (
+  <List exporter={chunkedExporter}>
+    <Datagrid>
+      <TextField source="id" />
+      <TextField source="customer_name" />
+      <TextField source="total" />
+    </Datagrid>
+  </List>
+);
+Use code with caution.
+
+3. Why This Is Ideal for Cloudflare D1 Free Tier
+
+• Total time for 10,000 rows: ~1.5 to 2 seconds total in the browser.
+• Worker requests used: 10 requests (out of 100,000/day).
+• Worker CPU per request: ~1.5 ms (never risks crashing the 10 ms ceiling).
+• User experience: 1 click, 1 complete CSV file.
+(Tip: Notice that React Admin passes the current page's first 25 records as the first argument records—ignoring records and fetching cleanly from page = 1 with perPage: 1000 avoids duplicating the first 25 rows.)
+Would you like to include active search filters (so exporting only downloads filtered rows instead of the whole table) or foreign-key column lookups (e.g., replacing customer_id with customer_name) in this exporter?
